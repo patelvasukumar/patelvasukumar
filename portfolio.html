@@ -324,26 +324,6 @@ button.share-tile { border: 0; text-align: left; cursor: pointer; width: 100%; f
 .video-item h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; }
 .video-item video { display: block; width: 100%; max-height: 520px; border-radius: 14px; background: #000; }
 .punchline { margin: -6px 4px 8px; max-width: 60ch; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--muted); animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: 120ms; }
-
-.cat { margin-top: 14px; }
-.cat-head { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 0; border-radius: 22px; background: var(--tile); color: var(--text); cursor: pointer; text-align: left; font: inherit; transition: background-color 250ms ease, color 250ms ease, transform 250ms cubic-bezier(.2,.8,.2,1); }
-.cat-head:hover { background: var(--tile-soft); transform: translateY(-2px); }
-.cat.open .cat-head { background: var(--strong); color: var(--on-strong); }
-.cat-text { flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
-.cat-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(21px, 2.4vw, 27px); letter-spacing: -0.025em; }
-.cat-count { font-size: 14px; font-weight: 600; color: var(--muted); }
-.cat.open .cat-count { color: var(--on-strong-muted); }
-.cat-thumbs { display: flex; flex: none; }
-.cat-thumbs img { width: 46px; height: 46px; object-fit: cover; border-radius: 12px; border: 3px solid var(--tile); margin-left: -14px; background: var(--tile-soft); transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
-.cat-thumbs img:first-child { margin-left: 0; }
-.cat.open .cat-thumbs img { border-color: var(--strong); }
-.cat-head:hover .cat-thumbs img:nth-child(1) { transform: rotate(-6deg) translateY(-2px); }
-.cat-head:hover .cat-thumbs img:nth-child(3) { transform: rotate(6deg) translateY(-2px); }
-.cat-chev { width: 22px; height: 22px; flex: none; transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
-.cat.open .cat-chev { transform: rotate(180deg); }
-.cat-panel { padding-top: 16px; }
-.cat-panel[hidden] { display: none; }
-@media (max-width: 560px) { .cat-thumbs { display: none; } .cat-head { padding: 14px 16px; } }
 .group-title { margin: 28px 4px 14px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--muted); }
 .project.accent .label, .project.accent .more { color: var(--on-accent); }
 .dlg .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -477,14 +457,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="section-head"><h2>Engineered</h2></div>
   <p class="punchline">From an idea to a working system: circuits, compilers and code, built from scratch.</p>
 
-    <div class="cat open">
-    <button class="cat-head" type="button" aria-expanded="true" aria-controls="cat-embedded-systems">
-      <span class="cat-text"><span class="cat-title">Embedded Systems</span><span class="cat-count">4 projects</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/project-janus.jpg" alt="" loading="lazy"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-embedded-systems">
-
+  <h3 class="group-title">Embedded Systems</h3>
   <div class="bento">
     <button class="tile strong project c4 has-cover" type="button" data-project="janus" style="min-height: 300px">
       <div class="cover"><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></div>
@@ -531,16 +504,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-  <div class="cat">
-    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-systems-programming-in-c">
-      <span class="cat-text"><span class="cat-title">Systems Programming in C</span><span class="cat-count">2 projects</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/karma-compiler.jpg" alt="" loading="lazy"><img src="assets/images/signal-handling.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-systems-programming-in-c" hidden>
 
+  <h3 class="group-title">Systems Programming in C</h3>
   <div class="bento">
     <button class="tile strong project c2 has-cover" type="button" data-project="karma">
       <div class="cover"><img src="assets/images/karma-compiler.jpg" alt="Karma language and compiler overview" loading="lazy"></div>
@@ -565,16 +530,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-  <div class="cat">
-    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-assembly-language">
-      <span class="cat-text"><span class="cat-title">Assembly Language</span><span class="cat-count">2 projects</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/digit-checksum.jpg" alt="" loading="lazy"><img src="assets/images/bcd-counter.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-assembly-language" hidden>
 
+  <h3 class="group-title">Assembly Language</h3>
   <div class="bento">
     <button class="tile strong project c2 has-cover" type="button" data-project="checksum">
       <div class="cover contain dark"><img src="assets/images/digit-checksum.jpg" alt="HCS12 assembly code for the digit checksum calculator" loading="lazy"></div>
@@ -599,16 +556,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-  <div class="cat">
-    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-full-stack-web-development">
-      <span class="cat-text"><span class="cat-title">Full-Stack Web Development</span><span class="cat-count">2 projects</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/vayu-cover.jpg" alt="" loading="lazy"><img src="assets/images/paintings-portal-cover.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-full-stack-web-development" hidden>
 
+  <h3 class="group-title">Full-Stack Web Development</h3>
   <div class="bento">
     <button class="tile strong project c4 has-cover" type="button" data-project="vayu">
       <div class="cover"><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></div>
@@ -633,16 +582,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-  <div class="cat">
-    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-databases-and-sql">
-      <span class="cat-text"><span class="cat-title">Databases &amp; SQL</span><span class="cat-count">1 project</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/student-records.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-databases-and-sql" hidden>
 
+  <h3 class="group-title">Databases &amp; SQL</h3>
   <div class="bento">
     <button class="tile project c4 has-cover" type="button" data-project="records">
       <div class="cover contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></div>
@@ -656,16 +597,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-  <div class="cat">
-    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-programming-and-scripting">
-      <span class="cat-text"><span class="cat-title">Programming &amp; Scripting</span><span class="cat-count">2 projects</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/tax-calculator.jpg" alt="" loading="lazy"><img src="assets/images/linux-scripts.jpg" alt="" loading="lazy"></span>
-      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-    <div class="cat-panel" id="cat-programming-and-scripting" hidden>
 
+  <h3 class="group-title">Programming &amp; Scripting</h3>
   <div class="bento">
     <button class="tile project c2 has-cover" type="button" data-project="tax">
       <div class="cover contain dark"><img src="assets/images/tax-calculator.jpg" alt="Tax filing calculator running in the console" loading="lazy"></div>
@@ -690,9 +623,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-    </div>
-  </div>
-</section>
+  </section>
 
     <section class="view" id="view-posts" aria-label="Famous Posts" hidden>
   <div class="section-head"><h2>Famous Posts</h2></div>
@@ -1279,25 +1210,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
   dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVideos').textContent = ''; if (lastBtn) lastBtn.focus(); });
 
-    var cats = document.querySelectorAll('.cat');
-  cats.forEach(function (cat) {
-    var btn = cat.querySelector('.cat-head'), panel = cat.querySelector('.cat-panel');
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      cat.classList.toggle('open', !open);
-      panel.hidden = open;
-      if (!open) {
-        panel.querySelectorAll(':scope > .bento > .tile').forEach(function (t, n) { t.style.setProperty('--i', String(n)); });
-        if (!reduce) setTimeout(function () {
-          var top = btn.getBoundingClientRect().top + scrollY - 80;
-          if (top < scrollY) window.scrollTo({ top: top, behavior: 'smooth' });
-        }, 30);
-      }
-    });
-  });
-
-  var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
+    var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
   if (ot && op) {
     ot.addEventListener('click', function () {
       var open = ot.getAttribute('aria-expanded') === 'true';
