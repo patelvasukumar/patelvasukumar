@@ -8,6 +8,12 @@
 <meta property="og:title" content="Vasu Patel · Portfolio">
 <meta property="og:description" content="An engineer in Canada who builds with hardware and software.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111418'/%3E%3Ctext x='12' y='45' font-family='Arial' font-weight='800' font-size='34' fill='%23f4f6f8'%3Ev%3C/text%3E%3Ccircle cx='44' cy='40' r='6' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#111418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vasu Patel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -324,6 +330,164 @@ button.share-tile { border: 0; text-align: left; cursor: pointer; width: 100%; f
 .video-item h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; }
 .video-item video { display: block; width: 100%; max-height: 520px; border-radius: 14px; background: #000; }
 .punchline { margin: -6px 4px 8px; max-width: 60ch; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--muted); animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: 120ms; }
+
+.cat { margin-top: 14px; }
+.all-title + .cat { margin-top: 0; }
+.cat-head { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 0; border-radius: 22px; background: var(--tile); color: var(--text); cursor: pointer; text-align: left; font: inherit; transition: background-color 250ms ease, color 250ms ease, transform 250ms cubic-bezier(.2,.8,.2,1); }
+.cat-head:hover { background: var(--tile-soft); transform: translateY(-2px); }
+.cat.open .cat-head { background: var(--strong); color: var(--on-strong); }
+.cat-text { flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.cat-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(21px, 2.4vw, 27px); letter-spacing: -0.025em; }
+.cat-count { font-size: 14px; font-weight: 600; color: var(--muted); }
+.cat.open .cat-count { color: var(--on-strong-muted); }
+.cat-thumbs { display: flex; flex: none; }
+.cat-thumbs img { width: 46px; height: 46px; object-fit: cover; border-radius: 12px; border: 3px solid var(--tile); margin-left: -14px; background: var(--tile-soft); transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+.cat-thumbs img:first-child { margin-left: 0; }
+.cat.open .cat-thumbs img { border-color: var(--strong); }
+.cat-head:hover .cat-thumbs img:nth-child(1) { transform: rotate(-6deg) translateY(-2px); }
+.cat-head:hover .cat-thumbs img:nth-child(3) { transform: rotate(6deg) translateY(-2px); }
+.cat-chev { width: 22px; height: 22px; flex: none; transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
+.cat.open .cat-chev { transform: rotate(180deg); }
+.cat-panel { padding-top: 16px; }
+.cat-panel[hidden] { display: none; }
+@media (max-width: 560px) { .cat-thumbs { display: none; } .cat-head { padding: 14px 16px; } }
+
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-list[hidden] { display: none; }
+.bar { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto auto; align-items: center; gap: 16px; width: 100%; padding: 10px 18px 10px 10px; border: 0; border-radius: 18px; background: var(--tile); color: var(--text); font: inherit; text-align: left; cursor: pointer; animation: rise 600ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); transition: transform 250ms cubic-bezier(.2,.8,.2,1), box-shadow 250ms ease, background-color 250ms ease; }
+.bar:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(17, 20, 24, 0.45); }
+.bar:active { transform: scale(0.985); }
+.bar-img { width: 76px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--tile-soft); display: block; }
+.bar-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms cubic-bezier(.2,.8,.2,1); }
+.bar-img.top img { object-position: left top; }
+.bar-img.contain img { object-fit: contain; padding: 4px; }
+.bar-img.light { background: #ffffff; }
+.bar-img.dark { background: #0d1014; }
+.bar:hover .bar-img img { transform: scale(1.08); }
+.bar:hover .bar-img.contain img { transform: none; }
+.bar-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(17px, 1.8vw, 20px); letter-spacing: -0.015em; line-height: 1.2; }
+.bar .badge { justify-self: end; }
+.bar-arrow { width: 20px; height: 20px; color: var(--muted); transition: transform 250ms ease, color 250ms ease; }
+.bar:hover .bar-arrow { transform: translateX(4px); color: var(--accent); }
+.bar-list .others-toggle { margin: 2px 0 0; align-self: flex-start; }
+@media (max-width: 560px) { .bar { grid-template-columns: 60px minmax(0, 1fr) auto auto; gap: 10px; } .bar-img { width: 60px; height: 48px; } .bar .badge { display: none; } }
+dialog.popping[open] { animation: pop-from 520ms cubic-bezier(.2,1.25,.35,1) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+@keyframes pop-from { from { opacity: 0; transform: scale(0.25); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+dialog.popping[open]::backdrop { animation: fade-in 400ms ease both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+.featured { margin: 18px 0 8px; }
+.feat-head { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; }
+.feat-head h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.feat-star { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 17px; animation: star-spin 6s ease-in-out infinite; }
+@keyframes star-spin { 0%, 80%, 100% { transform: rotate(0); } 88% { transform: rotate(72deg) scale(1.12); } }
+.feat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.feat-card { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--tile); color: var(--text); font: inherit; text-align: left; cursor: pointer; animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; transition: transform 300ms cubic-bezier(.2,.8,.2,1), box-shadow 300ms ease; }
+.feat-card:nth-child(1) { animation-delay: 150ms; } .feat-card:nth-child(2) { animation-delay: 220ms; } .feat-card:nth-child(3) { animation-delay: 290ms; } .feat-card:nth-child(4) { animation-delay: 360ms; } .feat-card:nth-child(5) { animation-delay: 430ms; }
+.feat-card:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -24px rgba(17, 20, 24, 0.5); }
+.feat-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tile-soft); }
+.feat-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
+.feat-card:hover .feat-img img { transform: scale(1.07); }
+.feat-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
+.feat-cat { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.feat-title { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 1.1; }
+.feat-sub { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.all-title { margin: 30px 4px 14px; font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.badge.star { background: var(--accent); color: var(--on-accent); white-space: nowrap; }
+@media (max-width: 1060px) { .feat-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px, 42%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .feat-card { scroll-snap-align: start; } }
+@media (max-width: 560px) { .feat-row { grid-auto-columns: 78%; } .bar .badge.star { display: inline-block; font-size: 0; padding: 5px 8px; } .bar .badge.star::first-letter { font-size: 12px; } }
+
+.lede { margin-top: 16px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; font-weight: 500; max-width: 40ch; }
+.stat-tile { text-decoration: none; }
+.stat-num { font-size: 64px; font-variant-numeric: tabular-nums; }
+.stat-plus { color: var(--accent); }
+.skills-tile { gap: 18px; }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
+.skill-group h4 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-chips .chip { padding: 6px 11px; font-size: 13.5px; transition: background-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.skill-chips .chip:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+@media (max-width: 920px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .skill-grid { grid-template-columns: minmax(0, 1fr); } }
+.tl-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
+.ongoing { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 2px; white-space: nowrap; }
+.ongoing-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.ongoing-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--good); animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.stat-tile { justify-content: space-between; }
+.stat-stage { position: relative; flex: 1; min-height: 104px; }
+.stat-slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; opacity: 0; transform: translateY(22px); transition: opacity 550ms ease, transform 600ms cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.stat-slide.is-on { opacity: 1; transform: none; }
+.stat-slide.is-off { opacity: 0; transform: translateY(-22px); }
+.stat-slide .stat-num { font-size: clamp(46px, 4.6vw, 60px); }
+.stat-dots { display: flex; gap: 6px; }
+.stat-dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--on-strong-muted); opacity: 0.5; transition: width 400ms ease, opacity 400ms ease, background-color 400ms ease; }
+.stat-dots span.on { width: 18px; opacity: 1; background: var(--accent); }
+.ongoing.calm { background: color-mix(in srgb, #3b82f6 14%, transparent); color: #3b82f6; padding: 3px 10px; }
+@media (prefers-reduced-motion: reduce) { .stat-slide { transition: none; } }
+
+.stat-slide { gap: 8px; }
+.stat-slide.c-orange { --c: #ff7a3d; } .stat-slide.c-green { --c: #34d399; } .stat-slide.c-blue { --c: #60a5fa; } .stat-slide.c-purple { --c: #c084fc; }
+.stat-slide .stat-plus { color: var(--c); }
+.stat-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
+.stat-pill i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.stat-pill i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c); animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+.stat-note { font-size: 13.5px; color: var(--on-strong-muted); line-height: 1.35; }
+.stat-stage { min-height: 128px; }
+:root[data-theme="dark"] .stat-slide.c-orange { --c: #c2410c; } :root[data-theme="dark"] .stat-slide.c-green { --c: #047857; } :root[data-theme="dark"] .stat-slide.c-blue { --c: #1d4ed8; } :root[data-theme="dark"] .stat-slide.c-purple { --c: #7e22ce; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stat-slide.c-orange { --c: #c2410c; } :root:not([data-theme="light"]) .stat-slide.c-green { --c: #047857; } :root:not([data-theme="light"]) .stat-slide.c-blue { --c: #1d4ed8; } :root:not([data-theme="light"]) .stat-slide.c-purple { --c: #7e22ce; } }
+
+.stat-slide { pointer-events: none; }
+.stat-slide.is-on { pointer-events: auto; }
+.stat-slide.from-left:not(.is-on) { transform: translateY(0) translateX(-26px); }
+.stat-slide.is-off-r { opacity: 0; transform: translateX(26px); }
+.stat-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--on-strong-muted); border-radius: 8px; transition: color 200ms ease; }
+.stat-go:hover { color: var(--on-strong); }
+.stat-arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #111418; transition: transform 250ms cubic-bezier(.2,.8,.2,1); }
+:root[data-theme="dark"] .stat-arrow { color: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stat-arrow { color: #ffffff; } }
+.stat-arrow svg { width: 13px; height: 13px; }
+.stat-go:hover .stat-arrow { transform: translateX(3px) scale(1.08); }
+.stat-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stat-dots { display: flex; gap: 2px; }
+.stat-dots button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.stat-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--on-strong-muted); opacity: 0.55; transition: width 400ms ease, opacity 400ms ease, background-color 400ms ease; }
+.stat-dots button.on::before { width: 18px; opacity: 1; background: var(--accent); }
+.stat-dots button.on { width: 30px; }
+.stat-btns { display: flex; gap: 4px; }
+.stat-btn { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: color-mix(in srgb, var(--on-strong) 12%, transparent); color: var(--on-strong); transition: background-color 200ms ease, transform 200ms ease; }
+.stat-btn:hover { background: color-mix(in srgb, var(--on-strong) 22%, transparent); transform: scale(1.08); }
+.stat-btn svg { width: 14px; height: 14px; }
+.stat-btn .i-play { display: none; }
+.stat-tile.paused .stat-btn .i-play { display: block; }
+.stat-tile.paused .stat-btn .i-pause { display: none; }
+.stat-tile { outline-offset: 4px; }
+.stat-hl { color: var(--on-strong); font-weight: 800; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--c) 28%, transparent); box-shadow: inset 0 -2px 0 var(--c); }
+
+.meta-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mpill { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--on-strong) 14%, transparent); color: var(--on-strong); white-space: nowrap; }
+.mpill.dark { background: var(--on-accent); color: var(--accent); }
+.more-li { display: flex; justify-content: center; margin-top: 22px; }
+.more-li .btn svg { width: 16px; height: 16px; }
+.btn.on-dark { background: var(--on-strong); color: var(--strong); border-color: var(--on-strong); }
+.btn.on-dark:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.ghost.on-dark { background: transparent; color: var(--on-strong); border-color: color-mix(in srgb, var(--on-strong) 45%, transparent); }
+.gh-tile .actions { margin-top: 4px; }
+.gh-tile .big { overflow-wrap: anywhere; }
+button.save-tile { border: 0; text-align: left; cursor: pointer; width: 100%; font: inherit; color: var(--on-strong); }
+.save-tile .arrow-circle svg { width: 22px; height: 22px; }
+.save-tile:hover .arrow-circle { transform: scale(1.1) rotate(-6deg); }
+.qr-tile { flex-direction: row; align-items: center; gap: 28px; flex-wrap: wrap; }
+.qr-box { width: 168px; height: 168px; flex: none; padding: 10px; border-radius: 18px; background: #ffffff; box-shadow: 0 12px 26px -20px rgba(17, 20, 24, 0.6); }
+.qr-box svg { width: 100%; height: 100%; display: block; }
+.qr-box svg rect[fill="black"], .qr-box svg path { fill: #111418; }
+.qr-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 260px; }
+.qr-text .sub { overflow-wrap: anywhere; }
+dialog.a2hs { width: min(440px, calc(100% - 32px)); }
+.a2hs-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 16.5px; }
+.a2hs-steps svg { width: 18px; height: 18px; vertical-align: -3px; color: #2563eb; }
+.a2hs-icon { width: 64px; height: 64px; border-radius: 16px; align-self: center; box-shadow: 0 10px 22px -14px rgba(0,0,0,.5); }
 .group-title { margin: 28px 4px 14px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--muted); }
 .project.accent .label, .project.accent .more { color: var(--on-accent); }
 .dlg .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -351,8 +515,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <nav class="main" aria-label="Main">
       <a class="pill tab" href="#home" data-view="home">Vasu Patel</a>
       <a class="pill tab" href="#projects" data-view="projects">Engineered</a>
-      <a class="pill tab" href="#posts" data-view="posts">Famous Posts</a>
-      <a class="pill tab" href="#thoughts" data-view="thoughts">My Thoughts</a>
+      <a class="pill tab" href="#posts" data-view="posts">Popular Thoughts</a>
       <a class="pill tab" href="#contact" data-view="contact">Contact &amp; Links</a>
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
@@ -374,6 +537,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <span class="w" style="--d:0">Hi,</span> <span class="w" style="--d:1">I'm</span><br>
           <span class="w name" style="--d:2">Vasu</span> <span class="w name" style="--d:3">Patel.</span>
         </h1>
+        <p class="lede">I turn ideas into working technology: hardware, software and everything in between.</p>
         <p class="typed" aria-live="off">An engineer who believes in <b id="typed">learning every day</b><span class="caret" aria-hidden="true"></span></p>
       </div>
       <div class="actions">
@@ -393,10 +557,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <span class="photo-cap">Canada</span>
     </div>
 
-    <div class="tile strong" aria-label="My local time">
-      <span class="label">Canada · local time</span>
-      <div class="big clock-time" id="clock"><span id="hh">--</span><span class="colon">:</span><span id="mm">--</span><span class="secs-wrap"><span class="secs" id="ss">--</span></span><span class="ampm" id="ampm"></span></div>
-      <span class="sub">Eastern Time</span>
+    <div class="tile strong stat-tile" id="statTile">
+      <span class="label">By the numbers</span>
+      <div class="stat-stage" aria-live="off">
+        <div class="stat-slide c-orange is-on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <span class="big stat-num">50K<span class="stat-plus">+</span></span>
+          <span class="stat-pill"><i></i>Lines of code</span>
+          <a class="stat-note stat-go" href="https://github.com/patelvasukumar/SharedFolder" target="_blank" rel="noopener"><span>written in <strong class="stat-hl">10+ languages</strong></span> <span class="stat-arrow" aria-label="See my code on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        </div>
+        <div class="stat-slide c-green" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+          <span class="big stat-num">100<span class="stat-plus">+</span></span>
+          <span class="stat-pill"><i></i>Programs built</span>
+          <a class="stat-note stat-go" href="#projects" tabindex="-1">from microcontrollers to web apps <span class="stat-arrow" aria-label="See what I&#8217;ve engineered"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        </div>
+        <div class="stat-slide c-blue" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+          <span class="big stat-num">11.8K<span class="stat-plus">+</span></span>
+          <span class="stat-pill"><i></i>Post views</span>
+          <a class="stat-note stat-go" href="#posts" data-open="post-remote" tabindex="-1">on my most popular post <span class="stat-arrow" aria-label="Read my popular thoughts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        </div>
+        <div class="stat-slide c-purple" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+          <span class="big stat-num"><span id="skillCount">180</span></span>
+          <span class="stat-pill"><i></i>Skills</span>
+          <a class="stat-note stat-go" href="#skills-tile" tabindex="-1">across hardware and software <span class="stat-arrow" aria-label="See all my skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        </div>
+      </div>
+      <div class="stat-controls">
+        <div class="stat-dots" role="group" aria-label="Choose a stat">
+          <button type="button" class="on" aria-label="Show stat 1" aria-pressed="true"></button><button type="button" aria-label="Show stat 2" aria-pressed="false"></button><button type="button" aria-label="Show stat 3" aria-pressed="false"></button><button type="button" aria-label="Show stat 4" aria-pressed="false"></button>
+        </div>
+        <div class="stat-btns">
+          <button type="button" class="stat-btn" id="statPrev" aria-label="Previous stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <button type="button" class="stat-btn" id="statPause" aria-label="Pause rotating stats" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"></rect><rect x="13.5" y="5" width="3.5" height="14" rx="1"></rect></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg></button>
+          <button type="button" class="stat-btn" id="statNext" aria-label="Next stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+      </div>
     </div>
 
     <div class="tile accent">
@@ -419,34 +613,76 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="tl-item">
           <span class="tl-dot" aria-hidden="true"></span>
           <div>
-            <div class="tl-title">Software Engineering Intern · Backend Systems, Database &amp; Security</div>
+            <div class="tl-title">Software Engineering Intern · Backend Systems, Database &amp; Security <span class="ongoing"><span class="ongoing-dot" aria-hidden="true"></span>Ongoing</span></div>
             <div class="sub">Advanced Biomechatronics and Locomotion Laboratory, Carleton University</div>
+            <div class="tl-desc">Built secure, role-based backend features for a driver-monitoring platform, giving managers a live view of their fleet every 5 seconds while keeping drivers&#8217; private data protected.</div>
           </div>
         </div>
         <div class="tl-item">
           <span class="tl-dot" aria-hidden="true"></span>
           <div>
-            <div class="tl-title">Freelancer · Upwork</div>
+            <div class="tl-title">Freelancer · Upwork <span class="ongoing calm">Project-based</span></div>
             <div class="sub">Testing, data entry and more</div>
+            <div class="tl-desc">Testing software and automating client data entry on Upwork, writing Python scripts that extract data from websites into Excel sheets for accurate, on-time delivery.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="tile c4">
+    <div class="tile c4 skills-tile" id="skills-tile">
       <span class="label">Skills &amp; tools</span>
-      <div class="marquee">
-        <div class="track">
-          <span class="chip"><i></i>Python</span><span class="chip"><i></i>C / C++</span><span class="chip"><i></i>SQL</span><span class="chip"><i></i>JavaScript</span><span class="chip"><i></i>HTML &amp; CSS</span><span class="chip"><i></i>FastAPI</span><span class="chip"><i></i>PostgreSQL</span><span class="chip"><i></i>pgvector</span>
-          <span class="chip" aria-hidden="true"><i></i>Python</span><span class="chip" aria-hidden="true"><i></i>C / C++</span><span class="chip" aria-hidden="true"><i></i>SQL</span><span class="chip" aria-hidden="true"><i></i>JavaScript</span><span class="chip" aria-hidden="true"><i></i>HTML &amp; CSS</span><span class="chip" aria-hidden="true"><i></i>FastAPI</span><span class="chip" aria-hidden="true"><i></i>PostgreSQL</span><span class="chip" aria-hidden="true"><i></i>pgvector</span>
-          <span class="chip" aria-hidden="true"><i></i>Python</span><span class="chip" aria-hidden="true"><i></i>C / C++</span><span class="chip" aria-hidden="true"><i></i>SQL</span><span class="chip" aria-hidden="true"><i></i>JavaScript</span><span class="chip" aria-hidden="true"><i></i>HTML &amp; CSS</span><span class="chip" aria-hidden="true"><i></i>FastAPI</span><span class="chip" aria-hidden="true"><i></i>PostgreSQL</span><span class="chip" aria-hidden="true"><i></i>pgvector</span>
-          <span class="chip" aria-hidden="true"><i></i>Python</span><span class="chip" aria-hidden="true"><i></i>C / C++</span><span class="chip" aria-hidden="true"><i></i>SQL</span><span class="chip" aria-hidden="true"><i></i>JavaScript</span><span class="chip" aria-hidden="true"><i></i>HTML &amp; CSS</span><span class="chip" aria-hidden="true"><i></i>FastAPI</span><span class="chip" aria-hidden="true"><i></i>PostgreSQL</span><span class="chip" aria-hidden="true"><i></i>pgvector</span>
+      <div class="skill-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="skill-chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">R</span><span class="chip">Assembly (HCS12)</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Batch</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span><span class="chip">JSON</span></div>
         </div>
-        <div class="track rev">
-          <span class="chip"><i></i>Embeddings</span><span class="chip"><i></i>Playwright</span><span class="chip"><i></i>Arduino Mega</span><span class="chip"><i></i>Sensors</span><span class="chip"><i></i>Fritzing</span><span class="chip"><i></i>Git &amp; GitHub</span><span class="chip"><i></i>Vercel</span>
-          <span class="chip" aria-hidden="true"><i></i>Embeddings</span><span class="chip" aria-hidden="true"><i></i>Playwright</span><span class="chip" aria-hidden="true"><i></i>Arduino Mega</span><span class="chip" aria-hidden="true"><i></i>Sensors</span><span class="chip" aria-hidden="true"><i></i>Fritzing</span><span class="chip" aria-hidden="true"><i></i>Git &amp; GitHub</span><span class="chip" aria-hidden="true"><i></i>Vercel</span>
-          <span class="chip" aria-hidden="true"><i></i>Embeddings</span><span class="chip" aria-hidden="true"><i></i>Playwright</span><span class="chip" aria-hidden="true"><i></i>Arduino Mega</span><span class="chip" aria-hidden="true"><i></i>Sensors</span><span class="chip" aria-hidden="true"><i></i>Fritzing</span><span class="chip" aria-hidden="true"><i></i>Git &amp; GitHub</span><span class="chip" aria-hidden="true"><i></i>Vercel</span>
-          <span class="chip" aria-hidden="true"><i></i>Embeddings</span><span class="chip" aria-hidden="true"><i></i>Playwright</span><span class="chip" aria-hidden="true"><i></i>Arduino Mega</span><span class="chip" aria-hidden="true"><i></i>Sensors</span><span class="chip" aria-hidden="true"><i></i>Fritzing</span><span class="chip" aria-hidden="true"><i></i>Git &amp; GitHub</span><span class="chip" aria-hidden="true"><i></i>Vercel</span>
+        <div class="skill-group">
+          <h4>Embedded &amp; IoT</h4>
+          <div class="skill-chips"><span class="chip">Arduino</span><span class="chip">Microcontrollers</span><span class="chip">Firmware</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">I2C</span><span class="chip">Serial / UART</span><span class="chip">Interrupts</span><span class="chip">Timers</span><span class="chip">EEPROM</span><span class="chip">Bluetooth (HC-08)</span><span class="chip">Sensors (PIR, Ultrasonic, DHT11, LDR, Thermistor)</span><span class="chip">LCD &amp; 7-Segment Displays</span><span class="chip">Keypads</span><span class="chip">Shift Registers</span><span class="chip">Motor Drivers (L293D)</span><span class="chip">Breadboarding</span><span class="chip">Node-RED</span><span class="chip">HCS12 / Dragon12</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Backend &amp; APIs</h4>
+          <div class="skill-chips"><span class="chip">FastAPI</span><span class="chip">Jakarta EE 10</span><span class="chip">EJB</span><span class="chip">JAX-RS</span><span class="chip">REST APIs</span><span class="chip">Servlets</span><span class="chip">JDBC</span><span class="chip">Jakarta Persistence (JPA)</span><span class="chip">CDI</span><span class="chip">Bean Validation</span><span class="chip">JTA Transactions</span><span class="chip">SQLAlchemy</span><span class="chip">PHP PDO</span><span class="chip">Java Sockets (Client–Server)</span><span class="chip">Java Serialization</span><span class="chip">Internationalization (i18n)</span><span class="chip">WAR Deployment</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Frontend, GUI &amp; Mobile</h4>
+          <div class="skill-chips"><span class="chip">React</span><span class="chip">JSX</span><span class="chip">AngularJS</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">Bootstrap</span><span class="chip">HTML Canvas</span><span class="chip">Jakarta Faces (JSF)</span><span class="chip">JavaFX</span><span class="chip">GluonFX</span><span class="chip">Java Swing</span><span class="chip">AWT</span><span class="chip">Qt (C++)</span><span class="chip">Vite</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Databases</h4>
+          <div class="skill-chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Apache Derby</span><span class="chip">Supabase</span><span class="chip">Alembic</span><span class="chip">Database Design</span><span class="chip">ER Modelling</span><span class="chip">Keys &amp; Constraints</span><span class="chip">Joins &amp; Aggregation</span><span class="chip">Views &amp; Indexes</span><span class="chip">Transactions</span><span class="chip">Backup &amp; Restore</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Security</h4>
+          <div class="skill-chips"><span class="chip">Authentication</span><span class="chip">Role-Based Access</span><span class="chip">JWT</span><span class="chip">Password Hashing (PBKDF2)</span><span class="chip">Jakarta Security</span><span class="chip">API Keys</span><span class="chip">Vigenère Cipher</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Systems &amp; Low-Level</h4>
+          <div class="skill-chips"><span class="chip">Linux</span><span class="chip">POSIX</span><span class="chip">Signal Handling</span><span class="chip">Memory Management</span><span class="chip">Pointers &amp; Dynamic Memory</span><span class="chip">File I/O</span><span class="chip">Compiler Construction</span><span class="chip">Regular Expressions</span><span class="chip">Shell Scripting</span><span class="chip">Multithreading</span><span class="chip">C++ STL</span><span class="chip">Smart Pointers</span><span class="chip">Generics</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Data Structures &amp; Algorithms</h4>
+          <div class="skill-chips"><span class="chip">Linked Lists</span><span class="chip">Stacks &amp; Queues</span><span class="chip">Hash Tables</span><span class="chip">Trees</span><span class="chip">Recursion</span><span class="chip">Sorting</span><span class="chip">Searching</span><span class="chip">Big-O Analysis</span><span class="chip">Algorithm Implementation</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Networking</h4>
+          <div class="skill-chips"><span class="chip">TCP/IP</span><span class="chip">OSI Model</span><span class="chip">Subnetting</span><span class="chip">IPv6</span><span class="chip">Static Routing</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">NAT</span><span class="chip">ARP</span><span class="chip">ICMP</span><span class="chip">Ethernet &amp; Switching</span><span class="chip">Wireless Networks</span><span class="chip">Network Protocols</span><span class="chip">Packet Analysis</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Software &amp; Platforms</h4>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Build, Test &amp; Debug</h4>
+          <div class="skill-chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Maven</span><span class="chip">CMake</span><span class="chip">Ninja</span><span class="chip">Make</span><span class="chip">GCC</span><span class="chip">Clang</span><span class="chip">MSVC</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">pytest</span><span class="chip">Javadoc</span><span class="chip">UML</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Math &amp; Data</h4>
+          <div class="skill-chips"><span class="chip">Web Scraping (Python)</span><span class="chip">Excel Data Automation</span><span class="chip">Numerical Methods</span><span class="chip">Taylor Series</span><span class="chip">Numerical Integration (Simpson, Trapezoid)</span><span class="chip">Regression</span><span class="chip">Statistics</span><span class="chip">Data Visualization (R)</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Ways of working</h4>
+          <div class="skill-chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Design Patterns</span><span class="chip">Flowcharts &amp; Pseudocode</span><span class="chip">Debugging</span><span class="chip">Software Testing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Technical Writing</span><span class="chip">Presentations</span></div>
         </div>
       </div>
     </div>
@@ -456,182 +692,215 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <section class="view" id="view-projects" aria-label="Engineered" hidden>
   <div class="section-head"><h2>Engineered</h2></div>
   <p class="punchline">From an idea to a working system: circuits, compilers and code, built from scratch.</p>
-
-  <h3 class="group-title">Embedded Systems</h3>
-  <div class="bento">
-    <button class="tile strong project c4 has-cover" type="button" data-project="janus" style="min-height: 300px">
-      <div class="cover"><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></div>
-      <div class="tile-body">
-      <div class="project-top"><span class="label">IoT · 2× Arduino MEGA 2560 · Bluetooth · Node-RED</span><span class="badge">New · 2 videos</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Project Janus: IoT Smart Room Monitoring &amp; Control</h3>
-        <p class="desc" style="max-width: 66ch">A room that knows when you walk in, cools itself down, stops the fan before your hand reaches the blade, and can be controlled from your phone or a live Wi-Fi dashboard.</p>
-      </div>
-      <span class="more">View details &amp; watch both videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
+  <div class="featured">
+    <div class="feat-head"><span class="feat-star" aria-hidden="true">★</span><h3>Featured</h3></div>
+    <div class="feat-row">
+      <button class="feat-card project" type="button" data-project="janus">
+        <span class="feat-img"><img src="assets/images/project-janus.jpg" alt="Project Janus" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Embedded Systems</span>
+          <span class="feat-title">Project Janus</span>
+          <span class="feat-sub">IoT Smart Room Monitoring & Control</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="karma">
+        <span class="feat-img"><img src="assets/images/karma-compiler.jpg" alt="Karma" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Systems in C</span>
+          <span class="feat-title">Karma</span>
+          <span class="feat-sub">My own programming language & compiler</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="vayu">
+        <span class="feat-img"><img src="assets/images/vayu-cover.jpg" alt="Vayu" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Full-Stack Web</span>
+          <span class="feat-title">Vayu</span>
+          <span class="feat-sub">Live physics simulation with three clients</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="artcart">
+        <span class="feat-img"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Full-Stack Web</span>
+          <span class="feat-title">Paintings Portal</span>
+          <span class="feat-sub">Online art store with cart & checkout</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="signals">
+        <span class="feat-img"><img src="assets/images/signal-handling.jpg" alt="Signal Handling" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Systems in C</span>
+          <span class="feat-title">Signal Handling</span>
+          <span class="feat-sub">2,129 bytes leaked → 0, tested with Valgrind</span>
+        </span>
+      </button>
+    </div>
   </div>
+  <h3 class="all-title">All projects</h3>
+
+    <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-assembly-language">
+      <span class="cat-text"><span class="cat-title">Assembly Language</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/digit-checksum.jpg" alt="" loading="lazy"><img src="assets/images/bcd-counter.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <div class="cat-panel" id="cat-assembly-language" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="checksum">
+        <span class="bar-img contain dark"><img src="assets/images/digit-checksum.jpg" alt="HCS12 assembly code for the digit checksum calculator" loading="lazy"></span>
+        <span class="bar-title">Digit Checksum Calculator</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="bcd">
+        <span class="bar-img contain light"><img src="assets/images/bcd-counter.jpg" alt="Flowchart of the BCD counter program" loading="lazy"></span>
+        <span class="bar-title">BCD Counter &amp; Secret Message</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
+  </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-databases-and-sql">
+      <span class="cat-text"><span class="cat-title">Databases &amp; SQL</span><span class="cat-count">1 project</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/student-records.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <div class="cat-panel" id="cat-databases-and-sql" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="records">
+        <span class="bar-img contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></span>
+        <span class="bar-title">Student Records Management Database</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
+  </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-embedded-systems">
+      <span class="cat-text"><span class="cat-title">Embedded Systems</span><span class="cat-count">4 projects</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/project-janus.jpg" alt="" loading="lazy"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <div class="cat-panel" id="cat-embedded-systems" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="janus">
+        <span class="bar-img "><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></span>
+        <span class="bar-title">Project Janus: IoT Smart Room Monitoring &amp; Control</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
   <button class="others-toggle" type="button" id="othersToggle" aria-expanded="false" aria-controls="othersPanel">
     Others <span class="others-count">3</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
-  <div class="bento others-panel" id="othersPanel" hidden>
-    <button class="tile project has-cover" type="button" data-project="p7">
-      <div class="cover"><img src="assets/images/project7-cover.jpg" alt="Arduino Project 7 sensors and buzzers" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">Arduino · Project 7 · Video</span>
-      <h3>Sensors &amp; Buzzers</h3>
-      <p class="desc">Light, distance and motion sensors driving buzzers, including a proximity alarm.</p>
-      <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
-    <button class="tile project has-cover" type="button" data-project="p6">
-      <div class="cover"><img src="assets/images/project6-cover.jpg" alt="Arduino Project 6 temperature and humidity" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">Arduino · Project 6 · Video</span>
-      <h3>Temperature &amp; Humidity</h3>
-      <p class="desc">DHT11 and NTC thermistor readings shown live on an LCD and 7-segment display.</p>
-      <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
-    <button class="tile project has-cover" type="button" data-project="p5">
-      <div class="cover"><img src="assets/images/project5-cover.jpg" alt="Arduino Project 5 shift registers" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">Arduino · Project 5 · Video</span>
-      <h3>Displays with Shift Registers</h3>
-      <p class="desc">Four programs on one circuit, using shift registers and 7-segment displays.</p>
-      <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
+    <div class="bar-list others-panel" id="othersPanel" hidden>
+      <button class="bar project" type="button" data-project="p7">
+        <span class="bar-img "><img src="assets/images/project7-cover.jpg" alt="Arduino Project 7 sensors and buzzers" loading="lazy"></span>
+        <span class="bar-title">Sensors &amp; Buzzers</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="p6">
+        <span class="bar-img "><img src="assets/images/project6-cover.jpg" alt="Arduino Project 6 temperature and humidity" loading="lazy"></span>
+        <span class="bar-title">Temperature &amp; Humidity</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="p5">
+        <span class="bar-img "><img src="assets/images/project5-cover.jpg" alt="Arduino Project 5 shift registers" loading="lazy"></span>
+        <span class="bar-title">Displays with Shift Registers</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
   </div>
-
-  <h3 class="group-title">Systems Programming in C</h3>
-  <div class="bento">
-    <button class="tile strong project c2 has-cover" type="button" data-project="karma">
-      <div class="cover"><img src="assets/images/karma-compiler.jpg" alt="Karma language and compiler overview" loading="lazy"></div>
-      <div class="tile-body">
-      <div class="project-top"><span class="label">C · Compiler construction · CMake</span><span class="badge">New</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Karma: My Own Programming Language</h3>
-        <p class="desc">A language I designed from scratch, with a 5-stage compiler written in C: coder, reader, scanner, parser and writer.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-full-stack-web-development">
+      <span class="cat-text"><span class="cat-title">Full-Stack Web Development</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/vayu-cover.jpg" alt="" loading="lazy"><img src="assets/images/paintings-portal-cover.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
-    <button class="tile project c2 has-cover" type="button" data-project="signals">
-      <div class="cover"><img src="assets/images/signal-handling.jpg" alt="Signal handling and memory cleanup case study cover" loading="lazy"></div>
-      <div class="tile-body">
-      <div class="project-top"><span class="label">C · Valgrind · signal.h</span><span class="badge">New</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Signal Handling &amp; Memory Cleanup</h3>
-        <p class="desc">A Valgrind case study: pressing Ctrl+C leaked 2,129 bytes. Signal handlers brought it to 0 on every exit path.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
+    <div class="cat-panel" id="cat-full-stack-web-development" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="vayu">
+        <span class="bar-img "><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></span>
+        <span class="bar-title">Vayu: Live Physics Simulation</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="artcart">
+        <span class="bar-img "><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal home page" loading="lazy"></span>
+        <span class="bar-title">Paintings Portal (ArtCart)</span>
+        <span class="badge star">★ Featured</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
   </div>
-
-  <h3 class="group-title">Assembly Language</h3>
-  <div class="bento">
-    <button class="tile strong project c2 has-cover" type="button" data-project="checksum">
-      <div class="cover contain dark"><img src="assets/images/digit-checksum.jpg" alt="HCS12 assembly code for the digit checksum calculator" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">HCS12 Assembly · Dragon12-Plus</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Digit Checksum Calculator</h3>
-        <p class="desc">The Luhn algorithm (the one that checks credit card numbers) in assembly, shown on 7-segment displays.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-programming-and-scripting">
+      <span class="cat-text"><span class="cat-title">Programming &amp; Scripting</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/tax-calculator.jpg" alt="" loading="lazy"><img src="assets/images/linux-scripts.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
-    <button class="tile project c2 has-cover" type="button" data-project="bcd">
-      <div class="cover contain light"><img src="assets/images/bcd-counter.jpg" alt="Flowchart of the BCD counter program" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">HCS12 Assembly · Dragon12</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>BCD Counter &amp; Secret Message</h3>
-        <p class="desc">A 00–15 BCD counter on 7-segment displays, and a program that decrypts a hidden message in memory.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
+    <div class="cat-panel" id="cat-programming-and-scripting" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="tax">
+        <span class="bar-img contain dark"><img src="assets/images/tax-calculator.jpg" alt="Tax filing calculator running in the console" loading="lazy"></span>
+        <span class="bar-title">Tax Filing Calculator</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="linux">
+        <span class="bar-img cover top"><img src="assets/images/linux-scripts.jpg" alt="Linux user management script menu" loading="lazy"></span>
+        <span class="bar-title">Linux User Management Scripts</span>
+        
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
   </div>
-
-  <h3 class="group-title">Full-Stack Web Development</h3>
-  <div class="bento">
-    <button class="tile strong project c4 has-cover" type="button" data-project="vayu">
-      <div class="cover"><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></div>
-      <div class="tile-body">
-      <div class="project-top"><span class="label">Java · Jakarta EE · React · JavaFX · ngrok</span><span class="badge">New</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Vayu: Live Physics Simulation</h3>
-        <p class="desc">Bouncing balls simulated on a Jakarta EE server and shown live on a JSF web app, a React canvas and a JavaFX mobile app, shared with any phone through a free tunnel.</p>
-      </div>
-      <span class="more">View details &amp; watch the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-systems-programming-in-c">
+      <span class="cat-text"><span class="cat-title">Systems Programming in C</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/karma-compiler.jpg" alt="" loading="lazy"><img src="assets/images/signal-handling.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
-    <button class="tile strong project c4 has-cover" type="button" data-project="artcart">
-      <div class="cover"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal home page" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">PHP · PostgreSQL · Supabase · Replit</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Paintings Portal (ArtCart)</h3>
-        <p class="desc">An online art store where people browse paintings by style, sign in, fill a cart and check out, with their order history saved.</p>
-      </div>
-      <span class="more">View details &amp; watch the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
+    <div class="cat-panel" id="cat-systems-programming-in-c" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="karma">
+        <span class="bar-img "><img src="assets/images/karma-compiler.jpg" alt="Karma language and compiler overview" loading="lazy"></span>
+        <span class="bar-title">Karma: My Own Programming Language</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <button class="bar project" type="button" data-project="signals">
+        <span class="bar-img "><img src="assets/images/signal-handling.jpg" alt="Signal handling and memory cleanup case study cover" loading="lazy"></span>
+        <span class="bar-title">Signal Handling &amp; Memory Cleanup</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
   </div>
+</section>
 
-  <h3 class="group-title">Databases &amp; SQL</h3>
-  <div class="bento">
-    <button class="tile project c4 has-cover" type="button" data-project="records">
-      <div class="cover contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">SQL · MySQL Workbench</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Student Records Management Database</h3>
-        <p class="desc">A 13-table database for a high school's students, parents, courses, grades, test results and activities.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
-  </div>
-
-  <h3 class="group-title">Programming &amp; Scripting</h3>
-  <div class="bento">
-    <button class="tile project c2 has-cover" type="button" data-project="tax">
-      <div class="cover contain dark"><img src="assets/images/tax-calculator.jpg" alt="Tax filing calculator running in the console" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">Java · OOP</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Tax Filing Calculator</h3>
-        <p class="desc">A Java console app that works out monthly income, tax and take-home pay for each person.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
-    <button class="tile strong project c2 has-cover" type="button" data-project="linux">
-      <div class="cover cover top"><img src="assets/images/linux-scripts.jpg" alt="Linux user management script menu" loading="lazy"></div>
-      <div class="tile-body">
-      <span class="label">Bash · Linux · WSL</span>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3>Linux User Management Scripts</h3>
-        <p class="desc">Menu-driven Bash scripts that create, change and inspect Linux user accounts.</p>
-      </div>
-      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </div>
-    </button>
-  </div>
-  </section>
-
-    <section class="view" id="view-posts" aria-label="Famous Posts" hidden>
-  <div class="section-head"><h2>Famous Posts</h2></div>
+    <section class="view" id="view-posts" aria-label="Popular Thoughts" hidden>
+  <div class="section-head"><h2>Popular Thoughts</h2></div>
+  <p class="punchline">Lessons and ideas from my work, shared with thousands of readers.</p>
+  <h3 class="all-title">Most Popular</h3>
   <div class="bento">
     <button class="tile accent project c4 has-cover" type="button" data-project="post-remote" style="min-height: 300px">
       <div class="cover"><img src="assets/images/remote-laptop-cover.jpg" alt="Laptop running with the lid closed" loading="lazy"></div>
       <div class="tile-body">
-      <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="badge" style="background: var(--on-accent); color: var(--accent)">11.8K+ views</span></div>
+      <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="meta-pills"><span class="mpill dark">Nov 2026</span><span class="mpill dark">11.8K+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(30px, 3.8vw, 48px)">How to control your Windows laptop remotely, even with the lid closed</h3>
         <p class="desc" style="color: var(--on-accent); opacity: 0.85; max-width: 64ch">How I kept working on a group assignment from my phone during breaks at my part-time job, and the four steps to set it up yourself.</p>
@@ -640,19 +909,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </button>
   </div>
-  </section>
-
-    <section class="view" id="view-thoughts" aria-label="My Thoughts" hidden>
-  <div class="section-head"><h2>My Thoughts</h2></div>
+  <h3 class="all-title">My Thoughts</h3>
   <div class="bento">
-    <button class="tile strong project c4" type="button" data-project="thought-tokens" style="min-height: 300px">
-      <div class="project-top"><span class="label">Opinion · AI · Software engineering</span><span class="badge">Latest</span></div>
+    <button class="tile strong project c4 has-cover" type="button" data-project="thought-tokens" style="min-height: 300px">
+      <div class="cover"><img src="assets/images/thoughts-tokens-cover.jpg" alt="Chat messages using more and more tokens next to a rising usage curve" loading="lazy"></div>
+      <div class="tile-body">
+      <div class="project-top"><span class="label">Opinion · AI · Software engineering</span><span class="meta-pills"><span class="mpill">Nov 2026</span><span class="mpill">560+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
-        <h3 style="font-size: clamp(30px, 3.8vw, 48px)">What if AI models are designed to maximize token consumption?</h3>
+        <h3 style="font-size: clamp(28px, 3.2vw, 42px)">What if AI models are designed to maximize token consumption?</h3>
         <p class="desc" style="max-width: 66ch">Looking at the business models of OpenAI and Anthropic, and asking whether financial incentives could shape how AI models behave, the same way engagement shaped social media feeds.</p>
       </div>
       <span class="more">Read my thoughts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
+  </div>
+  <div class="more-li">
+    <a class="btn magnetic" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener">More on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
   </div>
   </section>
 
@@ -674,21 +946,33 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
     </a>
 
-    <a class="tile strong c4" href="https://github.com/patelvasukumar/SharedFolder">
-      <span class="label">GitHub portfolio</span>
-      <span class="big" style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">github.com/patelvasukumar/SharedFolder</span>
-      <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
-    </a>
-    <a class="tile c4" href="https://github.com/patelvasukumar">
-      <span class="label">GitHub profile</span>
-      <span class="big" style="font-size: 30px; line-height: 1.1">github.com/patelvasukumar</span>
-      <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
-    </a>
-    <button class="tile accent c4 share-tile" type="button" id="shareProfile">
+    <div class="tile strong c4 gh-tile">
+      <span class="label">GitHub</span>
+      <span class="big" style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">github.com/patelvasukumar</span>
+      <div class="actions">
+        <a class="btn on-dark magnetic" href="https://github.com/patelvasukumar/SharedFolder" target="_blank" rel="noopener">Portfolio repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+        <a class="btn ghost on-dark magnetic" href="https://github.com/patelvasukumar" target="_blank" rel="noopener">Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+      </div>
+    </div>
+    <button class="tile strong c2 save-tile" type="button" id="saveContact">
+      <span class="label">Save my contact</span>
+      <span class="big" style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1">Add me to your contacts</span>
+      <span class="sub" id="saveHint">Saves my details to your phone, and adds this site to your home screen.</span>
+      <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M19 8v6M16 11h6"></path></svg></span>
+    </button>
+    <button class="tile accent c2 share-tile" type="button" id="shareProfile">
       <span class="label">Share profile</span>
       <span class="big" style="font-size: 30px; line-height: 1.1" id="shareText">Share my portfolio with someone</span>
       <span class="arrow-circle" aria-hidden="true" style="background: var(--on-accent); color: var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg></span>
     </button>
+    <div class="tile c4 qr-tile">
+      <div class="qr-box" id="qrBox" role="img" aria-label="QR code that opens this website"></div>
+      <div class="qr-text">
+        <span class="label">Scan to visit</span>
+        <span class="big" style="font-size: clamp(24px, 2.8vw, 34px); line-height: 1.1">Open my portfolio on your phone</span>
+        <span class="sub" id="qrUrl"></span>
+      </div>
+    </div>
   </div>
   </section>
 </main>
@@ -718,8 +1002,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
 </dialog>
 
+<dialog id="a2hs" class="a2hs" aria-labelledby="a2hsTitle">
+  <div class="dlg">
+    <div class="dlg-top">
+      <h3 id="a2hsTitle">Add my site to your home screen</h3>
+      <button class="close" type="button" id="a2hsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <p style="color: var(--muted)">My contact is saved. One more step puts this site on your home screen like an app:</p>
+    <ol class="a2hs-steps">
+      <li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 12v8h14v-8"></path></svg> in your browser.</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+    <img class="a2hs-icon" src="assets/icons/icon-192.png" alt="The icon you will see on your home screen">
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/qrcode.js"></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -780,21 +1080,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }, 2200);
   }
 
-    var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
-  var hh = document.getElementById('hh'), mm = document.getElementById('mm'), ss = document.getElementById('ss'), ampm = document.getElementById('ampm');
-  var lastS = '';
-  function clock() {
-    var p = {};
-    fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    hh.textContent = p.hour; mm.textContent = p.minute;
-    ampm.textContent = (p.dayPeriod || '').replace(/\./g, '').toUpperCase();
-    if (p.second !== lastS) {
-      ss.textContent = p.second; lastS = p.second;
-      if (!reduce) { ss.classList.remove('tick'); void ss.offsetWidth; ss.classList.add('tick'); }
-    }
-  }
-  clock(); setInterval(clock, 1000);
-
     var gpa = document.getElementById('gpa');
   function runGpa() {
     if (reduce) return;
@@ -810,7 +1095,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }, 600);
   }
 
-    var VIEWS = ['home', 'projects', 'posts', 'thoughts', 'contact'];
+    var VIEWS = ['home', 'projects', 'posts', 'contact'];
   var tabs = document.querySelectorAll('.tab');
   var countUp = runGpa;
   function showView(name) {
@@ -829,7 +1114,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     window.scrollTo(0, 0);
     if (name === 'home') countUp();
   }
-  function fromHash() { showView((location.hash || '#home').slice(1)); }
+  function fromHash() { var h = (location.hash || '#home').slice(1); showView(h === 'thoughts' ? 'posts' : h); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -1202,7 +1487,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     p.addEventListener('click', function () {
       lastBtn = p;
       fill(p.getAttribute('data-project'));
+      var pr = p.getBoundingClientRect();
+      dlg.classList.toggle('popping', !reduce);
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      var dr = dlg.getBoundingClientRect();
+      dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
+      dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
     });
   });
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
@@ -1210,13 +1500,160 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
   dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVideos').textContent = ''; if (lastBtn) lastBtn.focus(); });
 
-    var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
+    var cats = document.querySelectorAll('.cat');
+  cats.forEach(function (cat) {
+    var btn = cat.querySelector('.cat-head'), panel = cat.querySelector('.cat-panel');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      cat.classList.toggle('open', !open);
+      panel.hidden = open;
+      if (!open) {
+        panel.querySelectorAll('.bar').forEach(function (t, n) { t.style.setProperty('--i', String(n)); });
+        if (!reduce) setTimeout(function () {
+          var top = btn.getBoundingClientRect().top + scrollY - 80;
+          if (top < scrollY) window.scrollTo({ top: top, behavior: 'smooth' });
+        }, 30);
+      }
+    });
+  });
+
+  var statTile = document.getElementById('statTile');
+  if (statTile) {
+    var nSk = document.querySelectorAll('.skill-chips .chip').length;
+    document.getElementById('skillCount').textContent = nSk;
+    var slides = statTile.querySelectorAll('.stat-slide'), dots = statTile.querySelectorAll('.stat-dots button');
+    var pauseBtn = document.getElementById('statPause'), si = 0, hover = false, stopped = reduce, timer = null;
+    function setPaused(v) { stopped = v; statTile.classList.toggle('paused', v); pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.setAttribute('aria-label', v ? 'Play rotating stats' : 'Pause rotating stats'); }
+    function showStat(k, dir) {
+      if (k === si) return;
+      var old = slides[si];
+      old.classList.remove('is-on'); old.classList.add(dir < 0 ? 'is-off-r' : 'is-off'); old.setAttribute('aria-hidden', 'true');
+      old.querySelector('a').setAttribute('tabindex', '-1');
+      setTimeout(function () { old.classList.remove('is-off', 'is-off-r'); }, 600);
+      dots[si].classList.remove('on'); dots[si].setAttribute('aria-pressed', 'false');
+      si = (k + slides.length) % slides.length;
+      var cur = slides[si];
+      cur.classList.toggle('from-left', dir < 0); void cur.offsetWidth;
+      cur.classList.add('is-on'); cur.removeAttribute('aria-hidden'); cur.querySelector('a').removeAttribute('tabindex');
+      dots[si].classList.add('on'); dots[si].setAttribute('aria-pressed', 'true');
+    }
+    function userMove(k, dir) { setPaused(true); showStat(k, dir); }
+    document.getElementById('statNext').addEventListener('click', function () { userMove(si + 1, 1); });
+    document.getElementById('statPrev').addEventListener('click', function () { userMove(si - 1, -1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { userMove(k, k > si ? 1 : -1); }); });
+    pauseBtn.addEventListener('click', function () { setPaused(!stopped); });
+    setPaused(stopped);
+    timer = setInterval(function () { if (!stopped && !hover && !document.hidden) showStat(si + 1, 1); }, 3600);
+    statTile.addEventListener('pointerenter', function () { hover = true; });
+    statTile.addEventListener('pointerleave', function () { hover = false; });
+    statTile.addEventListener('focusin', function () { hover = true; });
+    statTile.addEventListener('focusout', function () { hover = false; });
+    var sx = null;
+    statTile.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    statTile.addEventListener('touchend', function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) userMove(dx < 0 ? si + 1 : si - 1, dx < 0 ? 1 : -1);
+    });
+    statTile.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { userMove(si + 1, 1); }
+      if (e.key === 'ArrowLeft') { userMove(si - 1, -1); }
+    });
+    statTile.querySelectorAll('.stat-go').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var h = a.getAttribute('href');
+        if (h === '#skills-tile') { e.preventDefault(); document.getElementById('skills-tile').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+        var openKey = a.getAttribute('data-open');
+        if (openKey) {
+          setTimeout(function () {
+            var target = document.querySelector('#view-posts [data-project="' + openKey + '"]');
+            if (target) target.click();
+          }, reduce ? 0 : 450);
+        }
+      });
+    });
+  }
+
+  var siteUrl = (location.origin && location.origin !== 'null' ? location.origin : location.href.split('#')[0].replace(/[^/]*$/, '')) + '/';
+  siteUrl = siteUrl.replace(/\/+$/, '/');
+
+  var qrBox = document.getElementById('qrBox');
+  if (qrBox && typeof qrcode === 'function') {
+    try {
+      var qr = qrcode(0, 'M'); qr.addData(siteUrl); qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    } catch (e) {}
+    document.getElementById('qrUrl').textContent = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  }
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || isIOS;
+
+  function buildVCard(photo) {
+    var lines = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'N:Patel;Vasu;;;', 'FN:Vasu Patel', 'TITLE:Engineer',
+      'EMAIL;TYPE=INTERNET:patelvasukumar@gmail.com',
+      'URL;TYPE=Portfolio:' + siteUrl,
+      'item1.URL:https://www.linkedin.com/in/vasukumar-patel/', 'item1.X-ABLabel:LinkedIn',
+      'item2.URL:https://github.com/patelvasukumar', 'item2.X-ABLabel:GitHub'
+    ];
+    if (photo) lines.push('PHOTO;ENCODING=b;TYPE=JPEG:' + photo);
+    lines.push('END:VCARD');
+    return lines.join('\r\n');
+  }
+  function getPhoto(cb) {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var c = document.createElement('canvas'), sz = 240, s = Math.min(img.naturalWidth, img.naturalHeight);
+        c.width = sz; c.height = sz;
+        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 4, s, s, 0, 0, sz, sz);
+        cb(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+      } catch (e) { cb(null); }
+    };
+    img.onerror = function () { cb(null); };
+    img.src = 'assets/images/photo.jpg';
+  }
+  function downloadVCard(text) {
+    var blob = new Blob([text], { type: 'text/vcard;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'Vasu-Patel.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  var saveBtn = document.getElementById('saveContact');
+  if (saveBtn) {
+    if (!isPhone) document.getElementById('saveHint').textContent = 'Downloads my contact card, ready to import into any contacts app.';
+    saveBtn.addEventListener('click', function () {
+      var promptNow = installEvt;
+      getPhoto(function (photo) {
+        downloadVCard(buildVCard(photo));
+        showToast('Contact card downloaded');
+        if (isStandalone) return;
+        if (promptNow) { promptNow.prompt(); installEvt = null; }
+        else if (isIOS) {
+          var d = document.getElementById('a2hs');
+          setTimeout(function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }, 900);
+        }
+      });
+    });
+    document.getElementById('a2hsClose').addEventListener('click', function () { var d = document.getElementById('a2hs'); if (d.close) d.close(); else d.removeAttribute('open'); });
+  }
+
+  var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
   if (ot && op) {
     ot.addEventListener('click', function () {
       var open = ot.getAttribute('aria-expanded') === 'true';
       ot.setAttribute('aria-expanded', String(!open));
       op.hidden = open;
-      if (!open) op.querySelectorAll('.tile').forEach(function (t, n) { t.style.setProperty('--i', String(n)); });
+      if (!open) op.querySelectorAll('.bar, .tile').forEach(function (t, n) { t.style.setProperty('--i', String(n)); });
     });
   }
 
