@@ -323,6 +323,7 @@ button.share-tile { border: 0; text-align: left; cursor: pointer; width: 100%; f
 .video-list:empty { display: none; }
 .video-item h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; }
 .video-item video { display: block; width: 100%; max-height: 520px; border-radius: 14px; background: #000; }
+.punchline { margin: -6px 4px 8px; max-width: 60ch; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--muted); animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: 120ms; }
 .group-title { margin: 28px 4px 14px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--muted); }
 .project.accent .label, .project.accent .more { color: var(--on-accent); }
 .dlg .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -349,7 +350,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="logo" href="#home" aria-label="Vasu Patel, home">vasu<span>.</span></a>
     <nav class="main" aria-label="Main">
       <a class="pill tab" href="#home" data-view="home">Vasu Patel</a>
-      <a class="pill tab" href="#projects" data-view="projects">Projects</a>
+      <a class="pill tab" href="#projects" data-view="projects">Engineered</a>
       <a class="pill tab" href="#posts" data-view="posts">Famous Posts</a>
       <a class="pill tab" href="#thoughts" data-view="thoughts">My Thoughts</a>
       <a class="pill tab" href="#contact" data-view="contact">Contact &amp; Links</a>
@@ -376,7 +377,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p class="typed" aria-live="off">An engineer who believes in <b id="typed">learning every day</b><span class="caret" aria-hidden="true"></span></p>
       </div>
       <div class="actions">
-        <a class="btn magnetic" href="#projects">See my projects
+        <a class="btn magnetic" href="#projects">See what I&#8217;ve engineered
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
         <a class="btn ghost magnetic" href="#contact">Get in touch</a>
@@ -452,8 +453,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
   </section>
 
-    <section class="view" id="view-projects" aria-label="Projects" hidden>
-  <div class="section-head"><h2>Things I&#8217;ve Built</h2></div>
+    <section class="view" id="view-projects" aria-label="Engineered" hidden>
+  <div class="section-head"><h2>Engineered</h2></div>
+  <p class="punchline">From an idea to a working system: circuits, compilers and code, built from scratch.</p>
 
   <h3 class="group-title">Embedded Systems</h3>
   <div class="bento">
