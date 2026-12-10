@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vasu Patel</title>
-<meta name="description" content="Vasu Patel: an engineer in Canada who builds with hardware, software and AI.">
+<meta name="description" content="Vasu Patel: an engineer in Canada who builds with hardware and software.">
 <meta property="og:title" content="Vasu Patel · Portfolio">
-<meta property="og:description" content="An engineer in Canada who builds with hardware, software and AI.">
+<meta property="og:description" content="An engineer in Canada who builds with hardware and software.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111418'/%3E%3Ctext x='12' y='45' font-family='Arial' font-weight='800' font-size='34' fill='%23f4f6f8'%3Ev%3C/text%3E%3Ccircle cx='44' cy='40' r='6' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a bento board of tiles. Big intro tile, small fact tiles, then a project board. Tiles lift and glow under the cursor. */
 :root {
   --bg: #eceff3;
   --tile: #ffffff;
@@ -86,10 +85,8 @@ p { margin: 0; }
 button { font: inherit; color: inherit; }
 .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
 
-/* Scroll progress */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
 
-/* Header */
 header.top { position: sticky; top: 0; z-index: 40; padding: 14px 0; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; text-decoration: none; }
@@ -116,7 +113,6 @@ nav.main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 }
 @media (max-width: 560px) { .hide-sm { display: none; } }
 
-/* Bento grid */
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(190px, auto); gap: 16px; }
 .c2 { grid-column: span 2; }
 .c4 { grid-column: span 4; }
@@ -163,7 +159,6 @@ nav.main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .strong .sub { color: var(--on-strong-muted); }
 .accent .sub { color: var(--on-accent); opacity: 0.85; }
 
-/* Intro tile */
 .intro { padding: 34px; }
 .status { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 999px; background: var(--bg); }
 .status .dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
@@ -193,7 +188,6 @@ nav.main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .accent .btn:hover { background: var(--tile); color: var(--text); border-color: var(--tile); }
 .accent .btn.ghost { background: transparent; color: var(--on-accent); }
 
-/* Photo tile */
 .photo { padding: 0; background: var(--tile-soft); min-height: 300px; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .mono-wrap { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -202,7 +196,6 @@ nav.main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .initials { position: absolute; font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 7vw, 92px); letter-spacing: -0.05em; }
 .photo-cap { position: absolute; left: 18px; bottom: 16px; z-index: 2; font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--tile); }
 
-/* Clock */
 .clock-time { font-size: 54px; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 2px; }
 .clock-time .colon { animation: caret 1s steps(1) infinite; }
 .clock-time .ampm { font-size: 20px; margin-left: 6px; color: var(--on-strong-muted); letter-spacing: 0; }
@@ -211,16 +204,14 @@ nav.main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 @keyframes tick { from { transform: translateY(-40%); opacity: 0.2; } to { transform: none; opacity: 1; } }
 .secs-wrap { font-size: 24px; color: var(--on-strong-muted); overflow: hidden; display: inline-block; height: 1em; line-height: 1; margin-left: 4px; }
 
-/* GPA */
 .gpa { font-size: 64px; font-variant-numeric: tabular-nums; }
+.gpa-of { font-size: 28px; opacity: 0.7; letter-spacing: -0.01em; }
 
-/* GitHub tile */
 a.tile { text-decoration: none; }
 .arrow-circle { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
 .arrow-circle svg { width: 20px; height: 20px; }
 a.tile:hover .arrow-circle { transform: rotate(-45deg) scale(1.08); }
 
-/* Marquee */
 .marquee { display: flex; flex-direction: column; gap: 10px; margin-inline: -24px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .track { display: flex; gap: 10px; width: max-content; animation: slide 34s linear infinite; }
 .track.rev { animation-direction: reverse; animation-duration: 40s; }
@@ -229,7 +220,6 @@ a.tile:hover .arrow-circle { transform: rotate(-45deg) scale(1.08); }
 .chip { white-space: nowrap; padding: 9px 15px; border-radius: 999px; background: var(--bg); font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-/* Timeline */
 .timeline { display: flex; flex-direction: column; gap: 0; }
 .tl-item { display: grid; grid-template-columns: 18px 1fr; gap: 14px; padding-bottom: 18px; position: relative; }
 .tl-item:last-child { padding-bottom: 0; }
@@ -239,13 +229,11 @@ a.tile:hover .arrow-circle { transform: rotate(-45deg) scale(1.08); }
 .tl-title { font-weight: 600; font-size: 16.5px; }
 .tag { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); }
 
-/* Now tile */
 .now-list { display: flex; flex-direction: column; gap: 10px; }
 .now-row { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 16.5px; }
 .live { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(255, 90, 31, 0); } }
 
-/* Work */
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 20px 4px 18px; animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; }
 .view { padding-bottom: 64px; }
 .view[hidden] { display: none; }
@@ -269,16 +257,13 @@ button.tile { border: 0; text-align: left; cursor: pointer; width: 100%; font: i
 .project.dim { opacity: 0.28; filter: grayscale(1); transform: scale(0.97); }
 .project.dim:hover { --lift: 0px; }
 
-/* Contact */
 .contact { padding: 40px; flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; }
 .email { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.035em; text-decoration: none; overflow-wrap: anywhere; background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 400ms cubic-bezier(.2,.8,.2,1); padding-bottom: 6px; }
 .email:hover { background-size: 100% 3px; }
 
-/* Toast */
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); padding: 12px 18px; border-radius: 999px; background: var(--strong); color: var(--on-strong); font-weight: 600; font-size: 15px; z-index: 60; transition: transform 400ms cubic-bezier(.2,.8,.2,1), opacity 300ms ease, visibility 0s linear 400ms; box-shadow: 0 16px 30px -18px rgba(0,0,0,.5); opacity: 0; visibility: hidden; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
 
-/* Dialog */
 dialog { border: 0; padding: 0; border-radius: 28px; width: min(640px, calc(100% - 32px)); max-height: calc(100% - 48px); overflow: auto; background: var(--tile); color: var(--text); box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); }
 dialog[open] { animation: pop 420ms cubic-bezier(.2,.8,.2,1); }
 dialog::backdrop { background: rgba(11, 13, 16, 0.55); backdrop-filter: blur(4px); }
@@ -314,6 +299,30 @@ button.share-tile { border: 0; text-align: left; cursor: pointer; width: 100%; f
 .others-panel { margin-top: 14px; }
 @media (min-width: 921px) { .others-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .others-panel[hidden] { display: none; }
+
+.project.has-cover { padding: 0; justify-content: flex-start; gap: 0; }
+.cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--tile-soft); flex: none; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms cubic-bezier(.2,.8,.2,1); }
+.cover.top img { object-position: left top; }
+.cover.contain img { object-fit: contain; padding: 14px; }
+.cover.light { background: #ffffff; }
+.cover.dark { background: #0d1014; }
+.project.has-cover:hover .cover img { transform: scale(1.04); }
+.cover.contain img, .project.has-cover:hover .cover.contain img { transform: none; }
+.tile-body { padding: 22px 24px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }
+.project.c4.has-cover { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.project.c4.has-cover .cover { aspect-ratio: auto; min-height: 300px; height: 100%; }
+.project.c4.has-cover .tile-body { padding: 30px; }
+@media (max-width: 760px) { .project.c4.has-cover { display: flex; } .project.c4.has-cover .cover { aspect-ratio: 16 / 9; min-height: 0; height: auto; } }
+.others-panel .cover { aspect-ratio: 4 / 3; }
+.dlg-figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg); }
+.dlg-figure img { display: block; width: 100%; max-height: 420px; object-fit: contain; background: var(--bg); }
+.dlg-figure a { display: block; }
+.dlg-figure figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; }
+.video-list { display: grid; gap: 16px; }
+.video-list:empty { display: none; }
+.video-item h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; }
+.video-item video { display: block; width: 100%; max-height: 520px; border-radius: 14px; background: #000; }
 .group-title { margin: 28px 4px 14px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--muted); }
 .project.accent .label, .project.accent .more { color: var(--on-accent); }
 .dlg .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -354,8 +363,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <main id="top" class="wrap">
 
-  <!-- ===== VIEW: HOME ===== -->
-  <section class="view" id="view-home" aria-label="Vasu Patel">
+    <section class="view" id="view-home" aria-label="Vasu Patel">
   <div class="bento">
 
     <div class="tile intro c2 r2">
@@ -380,8 +388,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="ring"></div>
         <span class="initials">VP</span>
       </div>
-      <!-- To show your photo: upload a file named photo.jpg next to index.html in your GitHub repo. -->
-      <img id="photo" src="photo.jpg" alt="Photo of Vasu Patel">
+            <img id="photo" src="assets/images/photo.jpg" alt="Photo of Vasu Patel">
       <span class="photo-cap">Canada</span>
     </div>
 
@@ -393,7 +400,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
     <div class="tile accent">
       <span class="label">Overall GPA</span>
-      <span class="big gpa" id="gpa" data-target="3.86">3.86</span>
+      <span class="big gpa"><span id="gpa" data-target="3.86">3.86</span><span class="gpa-of"> / 4</span></span>
       <span class="sub">Dean's Honours List</span>
     </div>
 
@@ -445,19 +452,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
   </section>
 
-  <!-- ===== VIEW: PROJECTS ===== -->
-  <section class="view" id="view-projects" aria-label="Projects" hidden>
-  <div class="section-head"><h2>Projects</h2></div>
+    <section class="view" id="view-projects" aria-label="Projects" hidden>
+  <div class="section-head"><h2>Things I&#8217;ve Built</h2></div>
 
   <h3 class="group-title">Embedded Systems</h3>
   <div class="bento">
-    <button class="tile strong project c4" type="button" data-project="janus" style="min-height: 300px">
-      <div class="project-top"><span class="label">IoT · 2× Arduino MEGA · Bluetooth · Node-RED</span><span class="badge">New · 2 videos</span></div>
+    <button class="tile strong project c4 has-cover" type="button" data-project="janus" style="min-height: 300px">
+      <div class="cover cover"><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></div>
+      <div class="tile-body">
+      <div class="project-top"><span class="label">IoT · 2× Arduino MEGA 2560 · Bluetooth · Node-RED</span><span class="badge">New · 2 videos</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Project Janus: IoT Smart Room Monitoring &amp; Control</h3>
         <p class="desc" style="max-width: 66ch">A room that knows when you walk in, cools itself down, stops the fan before your hand reaches the blade, and can be controlled from your phone or a live Wi-Fi dashboard.</p>
       </div>
       <span class="more">View details &amp; watch both videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
   <button class="others-toggle" type="button" id="othersToggle" aria-expanded="false" aria-controls="othersPanel">
@@ -465,108 +474,162 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
   <div class="bento others-panel" id="othersPanel" hidden>
-    <button class="tile project" type="button" data-project="p7">
+    <button class="tile project has-cover" type="button" data-project="p7">
+      <div class="cover cover"><img src="assets/images/project7-cover.jpg" alt="Arduino Project 7 sensors and buzzers" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">Arduino · Project 7 · Video</span>
       <h3>Sensors &amp; Buzzers</h3>
       <p class="desc">Light, distance and motion sensors driving buzzers, including a proximity alarm.</p>
       <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
-    <button class="tile project" type="button" data-project="p6">
+    <button class="tile project has-cover" type="button" data-project="p6">
+      <div class="cover cover"><img src="assets/images/project6-cover.jpg" alt="Arduino Project 6 temperature and humidity" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">Arduino · Project 6 · Video</span>
       <h3>Temperature &amp; Humidity</h3>
       <p class="desc">DHT11 and NTC thermistor readings shown live on an LCD and 7-segment display.</p>
       <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
-    <button class="tile project" type="button" data-project="p5">
+    <button class="tile project has-cover" type="button" data-project="p5">
+      <div class="cover cover"><img src="assets/images/project5-cover.jpg" alt="Arduino Project 5 shift registers" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">Arduino · Project 5 · Video</span>
       <h3>Displays with Shift Registers</h3>
       <p class="desc">Four programs on one circuit, using shift registers and 7-segment displays.</p>
       <span class="more">Details &amp; video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
+    </button>
+  </div>
+
+  <h3 class="group-title">Systems Programming in C</h3>
+  <div class="bento">
+    <button class="tile strong project c2 has-cover" type="button" data-project="karma">
+      <div class="cover cover"><img src="assets/images/karma-compiler.jpg" alt="Karma language and compiler overview" loading="lazy"></div>
+      <div class="tile-body">
+      <div class="project-top"><span class="label">C · Compiler construction · CMake</span><span class="badge">New</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h3>Karma: My Own Programming Language</h3>
+        <p class="desc">A language I designed from scratch, with a 5-stage compiler written in C: coder, reader, scanner, parser and writer.</p>
+      </div>
+      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
+    </button>
+    <button class="tile project c2 has-cover" type="button" data-project="signals">
+      <div class="cover cover"><img src="assets/images/signal-handling.jpg" alt="Signal handling and memory cleanup case study cover" loading="lazy"></div>
+      <div class="tile-body">
+      <div class="project-top"><span class="label">C · Valgrind · signal.h</span><span class="badge">New</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h3>Signal Handling &amp; Memory Cleanup</h3>
+        <p class="desc">A Valgrind case study: pressing Ctrl+C leaked 2,129 bytes. Signal handlers brought it to 0 on every exit path.</p>
+      </div>
+      <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
 
   <h3 class="group-title">Assembly Language</h3>
   <div class="bento">
-    <button class="tile strong project c2" type="button" data-project="checksum">
+    <button class="tile strong project c2 has-cover" type="button" data-project="checksum">
+      <div class="cover contain dark"><img src="assets/images/digit-checksum.jpg" alt="HCS12 assembly code for the digit checksum calculator" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">HCS12 Assembly · Dragon12-Plus</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Digit Checksum Calculator</h3>
         <p class="desc">The Luhn algorithm (the one that checks credit card numbers) in assembly, shown on 7-segment displays.</p>
       </div>
       <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
-    <button class="tile project c2" type="button" data-project="bcd">
+    <button class="tile project c2 has-cover" type="button" data-project="bcd">
+      <div class="cover contain light"><img src="assets/images/bcd-counter.jpg" alt="Flowchart of the BCD counter program" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">HCS12 Assembly · Dragon12</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>BCD Counter &amp; Secret Message</h3>
         <p class="desc">A 00–15 BCD counter on 7-segment displays, and a program that decrypts a hidden message in memory.</p>
       </div>
       <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
 
   <h3 class="group-title">Full-Stack Web Development</h3>
   <div class="bento">
-    <button class="tile strong project c4" type="button" data-project="artcart">
+    <button class="tile strong project c4 has-cover" type="button" data-project="artcart">
+      <div class="cover cover"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal home page" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">PHP · PostgreSQL · Supabase · Replit</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Paintings Portal (ArtCart)</h3>
         <p class="desc">An online art store where people browse paintings by style, sign in, fill a cart and check out, with their order history saved.</p>
       </div>
       <span class="more">View details &amp; watch the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
 
   <h3 class="group-title">Databases &amp; SQL</h3>
   <div class="bento">
-    <button class="tile project c4" type="button" data-project="records">
+    <button class="tile project c4 has-cover" type="button" data-project="records">
+      <div class="cover contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">SQL · MySQL Workbench</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Student Records Management Database</h3>
         <p class="desc">A 13-table database for a high school's students, parents, courses, grades, test results and activities.</p>
       </div>
       <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
 
   <h3 class="group-title">Programming &amp; Scripting</h3>
   <div class="bento">
-    <button class="tile project c2" type="button" data-project="tax">
+    <button class="tile project c2 has-cover" type="button" data-project="tax">
+      <div class="cover contain dark"><img src="assets/images/tax-calculator.jpg" alt="Tax filing calculator running in the console" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">Java · OOP</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Tax Filing Calculator</h3>
         <p class="desc">A Java console app that works out monthly income, tax and take-home pay for each person.</p>
       </div>
       <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
-    <button class="tile strong project c2" type="button" data-project="linux">
+    <button class="tile strong project c2 has-cover" type="button" data-project="linux">
+      <div class="cover cover top"><img src="assets/images/linux-scripts.jpg" alt="Linux user management script menu" loading="lazy"></div>
+      <div class="tile-body">
       <span class="label">Bash · Linux · WSL</span>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3>Linux User Management Scripts</h3>
         <p class="desc">Menu-driven Bash scripts that create, change and inspect Linux user accounts.</p>
       </div>
       <span class="more">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
   </section>
 
-  <!-- ===== VIEW: POSTS ===== -->
-  <section class="view" id="view-posts" aria-label="Famous Posts" hidden>
+    <section class="view" id="view-posts" aria-label="Famous Posts" hidden>
   <div class="section-head"><h2>Famous Posts</h2></div>
   <div class="bento">
-    <button class="tile accent project c4" type="button" data-project="post-remote" style="min-height: 300px">
+    <button class="tile accent project c4 has-cover" type="button" data-project="post-remote" style="min-height: 300px">
+      <div class="cover cover"><img src="assets/images/remote-laptop-cover.jpg" alt="Laptop running with the lid closed" loading="lazy"></div>
+      <div class="tile-body">
       <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="badge" style="background: var(--on-accent); color: var(--accent)">11.8K+ views</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(30px, 3.8vw, 48px)">How to control your Windows laptop remotely, even with the lid closed</h3>
         <p class="desc" style="color: var(--on-accent); opacity: 0.85; max-width: 64ch">How I kept working on a group assignment from my phone during breaks at my part-time job, and the four steps to set it up yourself.</p>
       </div>
       <span class="more">Read the post &amp; watch the video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </div>
     </button>
   </div>
   </section>
 
-  <!-- ===== VIEW: MY THOUGHTS ===== -->
-  <section class="view" id="view-thoughts" aria-label="My Thoughts" hidden>
+    <section class="view" id="view-thoughts" aria-label="My Thoughts" hidden>
   <div class="section-head"><h2>My Thoughts</h2></div>
   <div class="bento">
     <button class="tile strong project c4" type="button" data-project="thought-tokens" style="min-height: 300px">
@@ -580,8 +643,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
   </section>
 
-  <!-- ===== VIEW: CONTACT & LINKS ===== -->
-  <section class="view" id="view-contact" aria-label="Contact and links" hidden>
+    <section class="view" id="view-contact" aria-label="Contact and links" hidden>
   <div class="section-head"><h2>Contact &amp; Links</h2></div>
   <div class="bento">
     <div class="tile accent contact c4">
@@ -630,6 +692,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
+    <figure class="dlg-figure" id="dlgFigure" hidden><a id="dlgImgLink" href="#" target="_blank" rel="noopener"><img id="dlgImg" alt=""></a><figcaption>Click the image to open it full size.</figcaption></figure>
     <p id="dlgDesc" style="color: var(--muted)"></p>
     <div id="dlgBody" class="dlg-body"></div>
     <ul id="dlgList"></ul>
@@ -637,6 +700,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <blockquote id="dlgQuote" class="dlg-quote" hidden></blockquote>
     <div class="tags" id="dlgTags"></div>
     <div id="dlgLink" class="actions"></div>
+    <div id="dlgVideos" class="video-list"></div>
     <div id="dlgEmbed" class="embed-wrap" hidden></div>
   </div>
 </dialog>
@@ -649,8 +713,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Theme ---------- */
-  try { var saved = localStorage.getItem('vp-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    try { var saved = localStorage.getItem('vp-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
   function isDark() {
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -662,8 +725,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   });
 
 
-  /* ---------- Scroll progress ---------- */
-  var bar = document.getElementById('progress');
+    var bar = document.getElementById('progress');
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -677,16 +739,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Photo fallback ---------- */
-  var photo = document.getElementById('photo');
+    var photo = document.getElementById('photo');
   function dropPhoto() { if (photo && photo.parentNode) photo.parentNode.removeChild(photo); }
   if (photo) {
     photo.addEventListener('error', dropPhoto);
     if (photo.complete && photo.naturalWidth === 0) dropPhoto();
   }
 
-  /* ---------- Typing words ---------- */
-  var words = ['learning every day', 'building with purpose', 'solving real problems', 'keeping things simple', 'helping others grow'];
+    var words = ['learning every day', 'building with purpose', 'solving real problems', 'keeping things simple', 'helping others grow'];
   var typed = document.getElementById('typed');
   if (!reduce) {
     var wi = 0, ci = words[0].length, deleting = true;
@@ -707,8 +767,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }, 2200);
   }
 
-  /* ---------- Ottawa clock ---------- */
-  var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
   var hh = document.getElementById('hh'), mm = document.getElementById('mm'), ss = document.getElementById('ss'), ampm = document.getElementById('ampm');
   var lastS = '';
   function clock() {
@@ -723,8 +782,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   }
   clock(); setInterval(clock, 1000);
 
-  /* ---------- GPA count-up ---------- */
-  var gpa = document.getElementById('gpa');
+    var gpa = document.getElementById('gpa');
   function runGpa() {
     if (reduce) return;
     var target = parseFloat(gpa.getAttribute('data-target')), start = null;
@@ -739,8 +797,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }, 600);
   }
 
-  /* ---------- Tabs: show one view at a time ---------- */
-  var VIEWS = ['home', 'projects', 'posts', 'thoughts', 'contact'];
+    var VIEWS = ['home', 'projects', 'posts', 'thoughts', 'contact'];
   var tabs = document.querySelectorAll('.tab');
   var countUp = runGpa;
   function showView(name) {
@@ -772,8 +829,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   });
   addEventListener('hashchange', fromHash);
 
-  /* ---------- Tile glow + tilt ---------- */
-  if (finePointer) {
+    if (finePointer) {
     document.querySelectorAll('.tile').forEach(function (tile) {
       tile.addEventListener('pointermove', function (e) {
         var r = tile.getBoundingClientRect();
@@ -791,8 +847,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       });
     });
 
-    /* Magnetic buttons */
-    if (!reduce) {
+        if (!reduce) {
       document.querySelectorAll('.magnetic').forEach(function (b) {
         b.addEventListener('pointermove', function (e) {
           var r = b.getBoundingClientRect();
@@ -806,10 +861,61 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   var projects = document.querySelectorAll('.project');
 
-  /* ---------- Project details dialog ---------- */
-  var REPO = { href: 'https://github.com/patelvasukumar/SharedFolder', text: 'View the code on GitHub' };
+    var REPO = { href: 'https://github.com/patelvasukumar/SharedFolder', text: 'View the code on GitHub' };
   var LI = { href: 'https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/', text: 'View on LinkedIn' };
   var DATA = {
+    karma: {
+      image: 'assets/images/karma-compiler.jpg',
+      meta: 'Systems Programming · C · Compiler construction', title: 'Karma: Custom Programming Language & Compiler in C',
+      desc: 'Karma is a programming language I designed and built from scratch, with a 5-stage compiler written in C. The name comes from cause and effect: every action in a program leads to an outcome.',
+      sections: [
+        { title: 'Language design', items: [
+          'Types, functions and variables end with a capital K: intK, floatK, printK, whileK.',
+          'Comments use @sunya … @, and every program ends with moksha;',
+          'Supports variables, arithmetic, string output, if/else and while loops.'
+        ] },
+        { title: 'Compiler pipeline', items: [
+          'Coder: encrypts and decrypts source files with a Vigenère cipher.',
+          'Reader: loads source code into a dynamic buffer that grows with realloc().',
+          'Scanner: a DFA transition table and keyword table turn text into 17 token types, defined with regular expressions.',
+          'Parser: a recursive-descent parser checks the grammar and recovers from syntax errors.',
+          'Writer: runs the program, tracks variables and prints the results.'
+        ] },
+        { title: 'Example', items: [
+          'A Karma program that calculates the area of a circle runs through all five stages and correctly prints 78.54.',
+          'Built with C, gcc, CMake and Windows batch scripts for automated build and test runs.'
+        ] }
+      ],
+      tags: ['C', 'gcc', 'CMake', 'DFA', 'Recursive descent', 'Compiler construction'], link: REPO
+    },
+    signals: {
+      image: 'assets/images/signal-handling.jpg',
+      meta: 'Systems Programming · C · Valgrind', title: 'Signal Handling & Memory Cleanup in C: A Valgrind Case Study',
+      desc: 'What happens to heap memory when a C program is stopped with Ctrl+C, tested and measured with Valgrind.',
+      sections: [
+        { title: 'The problem', items: [
+          'My C program (ArtifactFinding) freed all its memory on a normal exit.',
+          'But Ctrl+C at the menu ended the process with the default SIGINT action before cleanup could run.',
+          'Valgrind showed 2,129 bytes in 13 blocks still in use: 13 allocations and 0 frees.'
+        ] },
+        { title: 'The fix', items: [
+          'Used <signal.h> to register handlers for SIGINT (Ctrl+C) and SIGTSTP (Ctrl+Z).',
+          'Each handler shows a shutdown message, frees the memory and then exits.'
+        ] },
+        { title: 'Results, tested with Valgrind on every exit path', items: [
+          'Normal exit: 0 bytes in use, 13/13 frees.',
+          'Ctrl+C with handler: 0 bytes in use, 13/13 frees.',
+          'Ctrl+C without handler: 2,129 bytes in use, 0/13 frees.'
+        ] },
+        { title: 'Key findings', items: [
+          'A leak-free normal exit does not prove every exit path is safe.',
+          'For production, a safer design: the handler only sets a volatile sig_atomic_t flag and the main loop does the cleanup, because printf() and free() are not safe inside a signal handler.',
+          'A repeatable checklist: list every exit route, run each under Valgrind, compare allocations, frees and bytes in use, and send every exit through one cleanup function.'
+        ] }
+      ],
+      quote: '2,129 bytes leaked → 0 bytes, on every exit path.',
+      tags: ['C', 'Valgrind', 'signal.h', 'Memory management', 'Testing'], link: REPO
+    },
     'thought-tokens': {
       meta: 'My thoughts · AI', title: 'What If OpenAI and Anthropic’s AI Algorithms Are Designed to Maximize Token Consumption?',
       desc: 'I have been researching the business models of OpenAI and Anthropic, and I have been thinking about an interesting possibility.',
@@ -831,41 +937,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       embeds: [{ label: 'The post on LinkedIn', src: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7531941543838932992' }]
     },
     janus: {
+      image: 'assets/images/project-janus.jpg', videos: [{ label: 'Part 1: Full system demo', src: 'assets/video/janus-part1-demo.mp4', poster: 'assets/images/janus-part1-cover.jpg' }, { label: 'Part 2: Inside the hardware & software', src: 'assets/video/janus-part2-inside.mp4', poster: 'assets/images/janus-part2-cover.jpg' }],
       meta: 'Embedded Systems · IoT · Team project with Phuong Lam Tran', title: 'Project Janus: IoT Smart Room Monitoring & Control System',
-      desc: 'Named after Janus, the Roman god with two faces: one Arduino MEGA faces the user and the other faces the room, sharing the work over I2C. Bluetooth and Wi-Fi are the doors that let a phone and a dashboard reach it.',
+      desc: 'An IoT smart room monitoring and control system based on real-life building automation. Like the two-faced Roman god Janus, it has two Arduino MEGA 2560 boards working together over I2C: one faces the user and the other faces the room.',
       sections: [
-        { title: 'What it does', items: [
-          'Phone control over Bluetooth (HC-08): START, STOP, STATUS, SetTemperature and SetPassword.',
-          'A Node-RED dashboard on Wi-Fi shows live temperature, humidity, fan status and alerts in any browser.',
-          'The temperature setpoint changes live from the phone or dashboard, with no restart.',
-          'A passcode saved in EEPROM that survives a power cut.'
+        { title: 'Real-life system features', items: [
+          'Secure access: a keypad passcode saved in EEPROM, so it survives a power cut.',
+          'Occupancy-based climate control: the fan runs only when motion is detected (PIR) and the temperature (DHT11) is above the setpoint.',
+          'Safety interlock: the fan stops and an alarm plays if an object comes within 20 cm of the blade (ultrasonic sensor).',
+          'Night setback: a photoresistor detects darkness and switches to a lower night temperature.',
+          'Fail-safe: the room board turns the fan off if the control board stops responding for 5 seconds.'
         ] },
-        { title: 'Real-life safety & smart-building ideas', items: [
-          'The fan runs only when the PIR sensor detects someone in the room.',
-          'An ultrasonic safety stop under 20 cm, restarting above 22 cm (hysteresis, like a thermostat).',
-          'Night mode lowers the temperature automatically.',
-          'A 5-second fail-safe shuts the fan off if a board stops responding.'
+        { title: 'Personal modifications and creativity', items: [
+          'Phone control over Bluetooth (HC-08) with START, STOP, STATUS, SetTemperature and SetPassword commands.',
+          'Wireless monitoring: a Node-RED dashboard any device on the same Wi-Fi can open in a browser.',
+          'Real-time temperature adjustment without resetting the Arduino.',
+          'An extra serial port with SoftwareSerial, so the phone and laptop work at the same time.',
+          'Four LEDs driven from one pin, with resistors calculated to stay within the pin’s current limit.',
+          'Fixed-size data types and all three memory types (Flash, SRAM, EEPROM) to fit in 8 KB of RAM.',
+          'Modular code with header files, and circuits simulated in Tinkercad before building.'
         ] },
-        { title: 'Inside the hardware & software', items: [
-          'Fan driven through an L293D motor driver on its own 9V supply, with a common ground.',
-          'Four night-mode LEDs on one pin, with resistors calculated to keep current safe.',
-          'State machine and interrupts, a 1 kHz timer for steady displays, and millis() so nothing freezes.',
-          'SoftwareSerial adds a second serial port, so the phone and laptop work at the same time.',
-          'Fits in 8 KB of RAM: fixed-size data types, text in Flash, live data in SRAM, settings in EEPROM.'
+        { title: 'Engineering highlights', items: [
+          'State machine, interrupts and non-blocking millis() timing.',
+          'I2C messaging, JSON telemetry, hysteresis and motor driver isolation (L293D).'
         ] }
       ],
       quote: 'Real systems are not just about features. They need safe power, clear communication and a plan for when something fails.',
-      tags: ['Arduino MEGA', 'I2C', 'Bluetooth', 'Node-RED', 'IoT', 'EEPROM'], link: REPO,
+      tags: ['Arduino MEGA 2560', 'I2C', 'Bluetooth', 'Node-RED', 'IoT', 'EEPROM', 'Tinkercad'], link: REPO,
       links: [
         { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/', text: 'Part 1 on LinkedIn' },
         { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/', text: 'Part 2 on LinkedIn' }
       ],
-      embeds: [
-        { label: 'Part 1: Full system demo', src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7531555992266973184' },
-        { label: 'Part 2: Inside the hardware & software', src: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7531566370413649920' }
-      ]
     },
     p7: {
+      videos: [{ label: 'Demo', src: 'assets/video/project7-sensors-buzzers.mp4', poster: 'assets/images/project7-cover.jpg' }],
       meta: 'Embedded Systems · Arduino', title: 'Project 7: Sensors & Buzzers',
       desc: 'Connecting sensors and output devices to an Arduino Mega.',
       points: [
@@ -875,10 +980,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         'HC-SR501 PIR motion sensor that lights an LED, sounds a buzzer and counts motion events.'
       ],
       tags: ['Arduino Mega', 'Ultrasonic', 'PIR', 'Buzzers'], link: REPO,
-      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7521660464125358081/', text: 'Open the post on LinkedIn' },
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7521660348526075904'
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7521660464125358081/', text: 'Open the post on LinkedIn' }
     },
     p6: {
+      videos: [{ label: 'Demo', src: 'assets/video/project6-temperature-humidity.mp4', poster: 'assets/images/project6-cover.jpg' }],
       meta: 'Embedded Systems · Arduino', title: 'Project 6: Temperature & Humidity Sensors',
       desc: 'Measuring temperature and humidity with an Arduino Mega and showing the readings in real time.',
       points: [
@@ -887,10 +992,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         'Added my own extras: a name display using interrupts, and one circuit for both parts.'
       ],
       tags: ['Arduino Mega', 'DHT11', 'Thermistor', 'LCD'], link: REPO,
-      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7518839883671527424/', text: 'Open the post on LinkedIn' },
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7518839827832729601'
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7518839883671527424/', text: 'Open the post on LinkedIn' }
     },
     p5: {
+      videos: [{ label: 'Demo', src: 'assets/video/project5-shift-registers.mp4', poster: 'assets/images/project5-cover.jpg' }],
       meta: 'Embedded Systems · Arduino', title: 'Project 5: Displays with Shift Registers',
       desc: 'Four programs, all running on the same circuit instead of four separate builds.',
       points: [
@@ -899,10 +1004,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         'Troubleshot loose connections and updated pin assignments as the project grew.'
       ],
       tags: ['Arduino', 'Shift registers', '7-segment display'], link: REPO,
-      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7516375321827414016/', text: 'Open the post on LinkedIn' },
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7516375194207207424'
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7516375321827414016/', text: 'Open the post on LinkedIn' }
     },
     artcart: {
+      image: 'assets/images/paintings-portal-cover.jpg', videos: [{ label: 'Demo', src: 'assets/video/paintings-portal-demo.mp4', poster: 'assets/images/paintings-portal-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Paintings Portal (ArtCart)',
       desc: 'A full-stack online store where users can browse and buy famous paintings.',
       points: [
@@ -913,10 +1018,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         'Reusable header, menu and footer parts keep the PHP code clean.'
       ],
       tags: ['PHP', 'PostgreSQL', 'Supabase', 'Replit'], link: REPO,
-      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7529028530026831873/', text: 'Open the post on LinkedIn' },
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529028464616615936'
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7529028530026831873/', text: 'Open the post on LinkedIn' }
     },
     records: {
+      image: 'assets/images/student-records.jpg',
       meta: 'Databases & SQL', title: 'Student Records Management Database',
       desc: "A database for a high school's student records.",
       points: [
@@ -927,6 +1032,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       tags: ['SQL', 'MySQL Workbench', 'Relational databases'], link: REPO
     },
     tax: {
+      image: 'assets/images/tax-calculator.jpg',
       meta: 'Programming · Java', title: 'Tax Filing Calculator',
       desc: 'A Java console app that works out tax for one or more people.',
       points: [
@@ -937,6 +1043,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       tags: ['Java', 'OOP'], link: REPO
     },
     checksum: {
+      image: 'assets/images/digit-checksum.jpg',
       meta: 'Assembly Language · HCS12', title: 'Digit Checksum Calculator',
       desc: 'A checksum calculator in HCS12 assembly, running on the Dragon12-Plus microcontroller board.',
       points: [
@@ -948,6 +1055,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       tags: ['Assembly', 'HCS12', 'Microcontrollers', 'Embedded systems'], link: REPO
     },
     bcd: {
+      image: 'assets/images/bcd-counter.jpg',
       meta: 'Assembly Language · HCS12', title: 'BCD Counter & Secret Message Decryption',
       desc: 'Two assembly programs for the HCS12 microcontroller on the Dragon12 board.',
       points: [
@@ -958,6 +1066,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       tags: ['Assembly', 'HCS12', 'Microcontrollers'], link: REPO
     },
     linux: {
+      image: 'assets/images/linux-scripts.jpg',
       meta: 'Scripting · Linux & Bash', title: 'Linux User Management Scripts',
       desc: 'Two Bash scripts that automate common Linux user administration tasks.',
       points: [
@@ -968,6 +1077,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       tags: ['Bash', 'Linux', 'WSL'], link: REPO
     },
     'post-remote': {
+      videos: [{ label: 'The video', src: 'assets/video/remote-laptop-lid-closed.mp4', poster: 'assets/images/remote-laptop-cover.jpg' }],
       meta: 'LinkedIn post · 11.8K+ views', title: 'How to control your Windows laptop remotely, even when its lid is closed',
       desc: 'During a heavy group assignment, my teammates gave up because they couldn’t balance it with their part-time jobs. I kept going. I left my laptop at home, plugged in and on Wi-Fi, set it to stay awake with the lid closed, and used Chrome Remote Desktop on my phone. On every break at work I connected and kept working, until the assignment was submitted before the deadline.',
       sections: [
@@ -977,8 +1087,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         { title: 'Step 4: Connect from anywhere', items: ['Use your phone to control your Windows desktop while you are away.'] }
       ],
       quote: 'Sometimes the biggest challenge is not finding more time, but finding a smarter way to use the time you already have.',
-      tags: ['Windows', 'Chrome Remote Desktop', 'Productivity'], link: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7523473590399401984/', text: 'Open this post on LinkedIn' },
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7523472796811948032'
+      tags: ['Windows', 'Chrome Remote Desktop', 'Productivity'], link: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7523473590399401984/', text: 'Open this post on LinkedIn' }
     },
   };
   var dlg = document.getElementById('dlg');
@@ -1015,6 +1124,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var a2 = document.createElement('a'); a2.className = 'btn ghost'; a2.href = d.link2.href; a2.textContent = d.link2.text;
       lk.appendChild(a2);
     }
+    var fig = document.getElementById('dlgFigure');
+    if (d.image) {
+      document.getElementById('dlgImg').src = d.image;
+      document.getElementById('dlgImg').alt = d.title;
+      document.getElementById('dlgImgLink').href = d.image;
+      fig.hidden = false;
+    } else { fig.hidden = true; }
+    var vl = document.getElementById('dlgVideos'); vl.textContent = '';
+    (d.videos || []).forEach(function (v) {
+      var box = document.createElement('div'); box.className = 'video-item';
+      if (v.label) { var h = document.createElement('h4'); h.textContent = v.label; box.appendChild(h); }
+      var vid = document.createElement('video');
+      vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+      if (v.poster) vid.poster = v.poster;
+      vid.src = v.src;
+      box.appendChild(vid); vl.appendChild(box);
+    });
     var em = document.getElementById('dlgEmbed'); em.textContent = '';
     var list = d.embeds || (d.embed ? [{ label: '', src: d.embed }] : []);
     list.forEach(function (v) {
@@ -1036,10 +1162,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
-  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; if (lastBtn) lastBtn.focus(); });
+  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVideos').textContent = ''; if (lastBtn) lastBtn.focus(); });
 
-  /* ---------- Others toggle ---------- */
-  var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
+    var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
   if (ot && op) {
     ot.addEventListener('click', function () {
       var open = ot.getAttribute('aria-expanded') === 'true';
@@ -1049,8 +1174,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     });
   }
 
-  /* ---------- Share profile ---------- */
-  var shareBtn = document.getElementById('shareProfile');
+    var shareBtn = document.getElementById('shareProfile');
   if (shareBtn) {
     shareBtn.addEventListener('click', function () {
       var url = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('#')[0];
@@ -1068,8 +1192,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     });
   }
 
-  /* ---------- Copy email + toast ---------- */
-  var toast = document.getElementById('toast'), toastTimer;
+    var toast = document.getElementById('toast'), toastTimer;
   function showToast(msg) {
     toast.textContent = msg; toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
