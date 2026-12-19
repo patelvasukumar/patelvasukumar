@@ -381,9 +381,9 @@ dialog.popping[open]::backdrop { animation: fade-in 400ms ease both; }
 .feat-head h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
 .feat-star { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 17px; animation: star-spin 6s ease-in-out infinite; }
 @keyframes star-spin { 0%, 80%, 100% { transform: rotate(0); } 88% { transform: rotate(72deg) scale(1.12); } }
-.feat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.feat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .feat-card { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--tile); color: var(--text); font: inherit; text-align: left; cursor: pointer; animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; transition: transform 300ms cubic-bezier(.2,.8,.2,1), box-shadow 300ms ease; }
-.feat-card:nth-child(1) { animation-delay: 150ms; } .feat-card:nth-child(2) { animation-delay: 220ms; } .feat-card:nth-child(3) { animation-delay: 290ms; } .feat-card:nth-child(4) { animation-delay: 360ms; } .feat-card:nth-child(5) { animation-delay: 430ms; }
+.feat-card:nth-child(1) { animation-delay: 150ms; } .feat-card:nth-child(2) { animation-delay: 220ms; } .feat-card:nth-child(3) { animation-delay: 290ms; } .feat-card:nth-child(4) { animation-delay: 360ms; } .feat-card:nth-child(5) { animation-delay: 430ms; } .feat-card:nth-child(6) { animation-delay: 500ms; }
 .feat-card:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -24px rgba(17, 20, 24, 0.5); }
 .feat-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tile-soft); }
 .feat-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
@@ -812,6 +812,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="featured">
     <div class="feat-head"><span class="feat-star" aria-hidden="true">★</span><h3>Featured</h3></div>
     <div class="feat-row">
+      <button class="feat-card project" type="button" data-project="quiz">
+        <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Desktop Application</span>
+          <span class="feat-title">The Quiz Game</span>
+          <span class="feat-sub">Java Swing game in English &amp; Hindi</span>
+        </span>
+      </button>
       <button class="feat-card project" type="button" data-project="janus">
         <span class="feat-img"><img src="assets/images/project-janus.jpg" alt="Project Janus" loading="lazy"></span>
         <span class="feat-body">
@@ -891,6 +899,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="bar-img contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></span>
         <span class="bar-title">Student Records Management Database</span>
         
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    </div>
+  </div>
+  <div class="cat">
+    <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-desktop-applications">
+      <span class="cat-text"><span class="cat-title">Desktop Applications</span><span class="cat-count">1 project</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"></span>
+      <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <div class="cat-panel" id="cat-desktop-applications" hidden>
+    <div class="bar-list">
+      <button class="bar project" type="button" data-project="quiz">
+        <span class="bar-img "><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game: Hindi text written correctly, but the font had no Hindi characters" loading="lazy"></span>
+        <span class="bar-title">The Quiz Game: Java Swing App in English &amp; Hindi</span>
+        <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
     </div>
@@ -1299,6 +1324,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var REPO = { href: 'https://github.com/patelvasukumar/SharedFolder', text: 'View the code on GitHub' };
   var LI = { href: 'https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/', text: 'View on LinkedIn' };
   var DATA = {
+    quiz: {
+      image: 'assets/images/quiz-game-components.jpg', videos: [{ label: 'Mini documentary: Lost in the Boxes', src: 'assets/video/quiz-game-documentary.mp4', poster: 'assets/images/quiz-game-poster.jpg' }],
+      meta: 'Desktop Application · Java Swing · English & Hindi', title: 'The Quiz Game: Java Swing App with Hindi Language Support',
+      desc: 'A millionaire-style quiz game built as a Java Swing desktop app, with full English and Hindi support, 15 levels, a 3-minute timer and a prize ladder up to 1,000,000.',
+      sections: [
+        { title: 'The Hindi bug', items: [
+          'Every Hindi word in the app showed up as empty boxes (□□□□). Other students hit the same wall and could not add the language.',
+          'Fix after fix changed the code, but the boxes stayed.',
+          'Reading the Java documentation showed the real cause: the Hindi text was fine, but the font had no Hindi (Devanagari) characters to draw.'
+        ] },
+        { title: 'The fix', items: [
+          'Set Nirmala UI, a font with Hindi characters, on every text component: labels, buttons, dialogs and drop-down items.',
+          'Checked that the font really loaded by comparing getFamily() with the name asked for, and fell back to “Dialog” if it was missing, so the app never breaks.',
+          'Now the whole game runs in Hindi: all 15 levels, every button, every lifeline and the Settings dialog.'
+        ] },
+        { title: 'Reusable components', items: [
+          'An abstract class (CommonComponentsAbstract) defines 6 shared UI parts: createButton, createLabel, iconButton, optionButton, styledButton and showTextDialog.',
+          'CommonComponents builds them once, and 5 screens reuse them 17 times, so every screen looks the same and a change happens in one place.'
+        ] },
+        { title: 'What makes it different', items: [
+          'Never the same game: each level has two questions, one is picked at random and the answers are shuffled every time.',
+          'Language and theme switch mid-game without restarting, and the timer keeps running.',
+          'A reusable CountdownTimer class that ends the game through a callback.',
+          'Three quantum-themed lifelines: Superposition, Entanglement and Interference.',
+          'Design Mode to add, edit and delete questions and players.',
+          'A synchronized data store with auto-save (Java serialization), and a custom GameException that blocks play until all 15 levels are complete.',
+          'One batch script builds the Javadoc, compiles the code, packages a runnable JAR and launches the game.'
+        ] }
+      ],
+      quote: 'The text was fine. The font simply had no Hindi characters to draw.',
+      tags: ['Java', 'Java Swing', 'MVC', 'OOP', 'Internationalization', 'Unicode', 'Javadoc'],
+      link: REPO,
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7539871481833431040/', text: 'Open the post on LinkedIn' }
+    },
     vayu: {
       image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the tunnel explained and the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development · Team project with Phuong Lam Tran and Kavya Vasani', title: 'Vayu: Live Physics Simulation with Three Clients',
