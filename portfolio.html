@@ -404,13 +404,13 @@ dialog.popping[open]::backdrop { animation: fade-in 400ms ease both; }
 .feat-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 3); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 2px 16px; margin: -8px -2px 0; }
 .feat-row::-webkit-scrollbar { display: none; }
 .feat-card { scroll-snap-align: start; }
-.feat-card { --fc: var(--accent); background: color-mix(in srgb, var(--fc) 24%, var(--tile)); box-shadow: inset 0 -5px 0 var(--fc); }
+button.feat-card { --fc: var(--accent); background: color-mix(in srgb, var(--fc) 24%, var(--tile)); box-shadow: inset 0 -5px 0 var(--fc); }
 .feat-card[data-project="quiz"] { --fc: #2563eb; }
 .feat-card[data-project="janus"] { --fc: #ea580c; }
 .feat-card[data-project="karma"], .feat-card[data-project="signals"] { --fc: #b45309; }
 .feat-card[data-project="vayu"], .feat-card[data-project="artcart"] { --fc: #16a34a; }
 .feat-card .feat-cat { color: var(--fc); font-weight: 700; }
-.feat-card:hover { background: color-mix(in srgb, var(--fc) 34%, var(--tile)); box-shadow: inset 0 -5px 0 var(--fc), 0 22px 36px -24px rgba(17, 20, 24, 0.5); }
+button.feat-card:hover { background: color-mix(in srgb, var(--fc) 34%, var(--tile)); box-shadow: inset 0 -5px 0 var(--fc), 0 22px 36px -24px rgba(17, 20, 24, 0.5); }
 .feat-nav { margin-left: auto; display: flex; gap: 8px; }
 .feat-btn { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--strong); color: var(--on-strong); transition: transform 200ms ease, opacity 200ms ease, background-color 200ms ease; }
 .feat-btn:hover:not(:disabled) { transform: scale(1.08); background: var(--accent); color: var(--on-accent); }
@@ -643,7 +643,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 760px) { .bento:has(> .tile.is-min) > *:not(.is-min) { min-height: 160px; } }
 .tile.is-min { cursor: pointer; min-height: 0 !important; height: auto !important; padding-top: 26px; padding-bottom: 26px; justify-content: center; }
 .tile.is-min > *:not(.label):not(.tile-min) { display: none !important; }
-.tile.is-min > .label::after { content: " · tap to open"; text-transform: none; letter-spacing: 0; font-weight: 500; }
 /* Popular Thoughts colours */
 .tile.post-c1 { background: linear-gradient(135deg, #0f766e, #134e4a); color: #ffffff; }
 .tile.post-c2 { background: linear-gradient(135deg, #6d28d9, #3b0764); color: #ffffff; }
@@ -658,6 +657,29 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .label-row .ico svg { width: 19px; height: 19px; }
 .btn-ico { display: inline-grid; place-items: center; margin-right: 2px; }
 .btn-ico svg { width: 17px; height: 17px; }
+
+.skill-search { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 560px; padding: 4px 6px 4px 16px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--line); margin-right: 56px; }
+.skill-search:focus-within { border-color: var(--accent); }
+.skill-search svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.skill-search input { flex: 1 1 200px; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; padding: 10px 4px; }
+.skill-none { font-size: 13.5px; color: var(--muted); padding-right: 12px; }
+.skill-chips .chip.hit { background: var(--accent); color: var(--on-accent); }
+.skill-group[hidden], .skill-chips .chip[hidden] { display: none; }
+.li-ico { width: 17px; height: 17px; }
+
+.feat-all-btn { height: 42px; padding: 0 16px; border: 0; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: inherit; font-weight: 600; font-size: 14.5px; background: var(--tile); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.feat-all-btn:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-1px); box-shadow: none; }
+.feat-all-btn svg { width: 17px; height: 17px; }
+.feat-all-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+dialog.feat-all { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 28px; background: var(--bg); color: var(--text); box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); }
+dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: blur(4px); }
+.feat-all-box { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.feat-all-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.feat-all-top h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+.feat-all-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.feat-all-grid .feat-card { animation: none; }
+@media (max-width: 860px) { .feat-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .feat-all-grid { grid-template-columns: minmax(0, 1fr); } .feat-all-btn { padding: 0 12px; font-size: 13.5px; } .feat-all-box { padding: 16px; } }
 </style>
 </head>
 <body>
@@ -784,6 +806,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
     <div class="tile c4 skills-tile no-tilt is-min" id="skills-tile" data-min-name="skills and tools">
       <span class="label">Skills &amp; tools</span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+      <div class="skill-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="skillSearch" placeholder="Search skills" aria-label="Search skills" autocomplete="off"><span class="skill-none" id="skillNone" hidden>No matching skills</span></div>
       <div class="skill-grid">
         <div class="skill-group">
           <h4>Languages</h4>
@@ -878,30 +901,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="section-head"><h2>Engineered</h2></div>
   <p class="punchline">From an idea to a working system: circuits, compilers and code, built from scratch.</p>
   <div class="featured">
-    <div class="feat-head"><span class="feat-star" aria-hidden="true">★</span><h3>Featured</h3><div class="feat-nav"><button class="feat-btn" type="button" id="featPrev" aria-label="Previous featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="feat-btn" type="button" id="featNext" aria-label="Next featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="feat-head"><span class="feat-star" aria-hidden="true">★</span><h3>Featured</h3><div class="feat-nav"><button class="feat-all-btn" type="button" id="featAllBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>View all</button><button class="feat-btn" type="button" id="featPrev" aria-label="Previous featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="feat-btn" type="button" id="featNext" aria-label="Next featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="feat-row">
-      <button class="feat-card project" type="button" data-project="quiz">
-        <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
-        <span class="feat-body">
-          <span class="feat-cat">Desktop Application</span>
-          <span class="feat-title">The Quiz Game</span>
-          <span class="feat-sub">Java Swing game in English &amp; Hindi</span>
-        </span>
-      </button>
       <button class="feat-card project" type="button" data-project="janus">
         <span class="feat-img"><img src="assets/images/project-janus.jpg" alt="Project Janus" loading="lazy"></span>
         <span class="feat-body">
           <span class="feat-cat">Embedded Systems</span>
           <span class="feat-title">Project Janus</span>
-          <span class="feat-sub">IoT Smart Room Monitoring & Control</span>
-        </span>
-      </button>
-      <button class="feat-card project" type="button" data-project="karma">
-        <span class="feat-img"><img src="assets/images/karma-compiler.png" alt="Karma" loading="lazy"></span>
-        <span class="feat-body">
-          <span class="feat-cat">Systems in C</span>
-          <span class="feat-title">Karma</span>
-          <span class="feat-sub">My own programming language & compiler</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="vayu">
@@ -909,15 +915,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="feat-body">
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Vayu</span>
-          <span class="feat-sub">Live physics simulation with three clients</span>
         </span>
       </button>
-      <button class="feat-card project" type="button" data-project="artcart">
-        <span class="feat-img"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal" loading="lazy"></span>
+      <button class="feat-card project" type="button" data-project="karma">
+        <span class="feat-img"><img src="assets/images/karma-compiler.png" alt="Karma" loading="lazy"></span>
         <span class="feat-body">
-          <span class="feat-cat">Full-Stack Web</span>
-          <span class="feat-title">Paintings Portal</span>
-          <span class="feat-sub">Online art store with cart & checkout</span>
+          <span class="feat-cat">Systems in C</span>
+          <span class="feat-title">Karma</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="quiz">
+        <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Desktop Application</span>
+          <span class="feat-title">The Quiz Game</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="signals">
@@ -925,7 +936,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="feat-body">
           <span class="feat-cat">Systems in C</span>
           <span class="feat-title">Signal Handling</span>
-          <span class="feat-sub">2,129 bytes leaked → 0, tested with Valgrind</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="artcart">
+        <span class="feat-img"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal" loading="lazy"></span>
+        <span class="feat-body">
+          <span class="feat-cat">Full-Stack Web</span>
+          <span class="feat-title">Paintings Portal</span>
         </span>
       </button>
     </div>
@@ -1129,7 +1146,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </button>
   </div>
   <div class="more-li">
-    <a class="btn magnetic" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener">More on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+    <a class="btn magnetic" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener"><svg class="li-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>More on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
   </div>
   </section>
 
@@ -1181,6 +1198,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </main>
 
 
+<dialog id="featAll" class="feat-all" aria-labelledby="featAllTitle">
+  <div class="feat-all-box">
+    <div class="feat-all-top"><h3 id="featAllTitle"><span class="feat-star" aria-hidden="true">★</span> Featured projects</h3><button class="close" type="button" id="featAllClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="feat-all-grid" id="featAllGrid"></div>
+  </div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg">
     <div class="dlg-top">
@@ -2017,6 +2040,41 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   document.querySelectorAll('a[href="#skills-tile"]').forEach(function (a) {
     a.addEventListener('click', function () { var t = document.getElementById('skills-tile'); if (t && t._setMin) t._setMin(false); });
   });
+})();
+</script>
+<script>
+/* Skills search */
+(function () {
+  var box = document.getElementById('skillSearch'), none = document.getElementById('skillNone');
+  if (!box) return;
+  var groups = document.querySelectorAll('#skills-tile .skill-group');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase(), any = false;
+    groups.forEach(function (g) {
+      var title = (g.querySelector('h4') || {}).textContent || '', groupHit = q && title.toLowerCase().indexOf(q) !== -1, shown = 0;
+      g.querySelectorAll('.chip').forEach(function (c) {
+        var hit = !q || groupHit || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.hidden = !hit; c.classList.toggle('hit', !!q && hit && !groupHit); if (hit) shown++;
+      });
+      g.hidden = shown === 0; if (shown) any = true;
+    });
+    none.hidden = any || !q;
+  });
+})();
+</script>
+<script>
+/* Featured: "View all" pop-up */
+(function () {
+  var btn = document.getElementById('featAllBtn'), dlg = document.getElementById('featAll'), grid = document.getElementById('featAllGrid'), closeBtn = document.getElementById('featAllClose');
+  if (!btn || !dlg) return;
+  document.querySelectorAll('.feat-row .feat-card').forEach(function (card) {
+    var c = card.cloneNode(true); c.classList.remove('project');
+    c.addEventListener('click', function () { dlg.close(); card.click(); });
+    grid.appendChild(c);
+  });
+  btn.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 </body>
