@@ -445,7 +445,7 @@ button.feat-card:hover { background: color-mix(in srgb, var(--fc) 34%, var(--til
 .gr-stack { display: grid; gap: 14px; }
 .gr-card { --lv: var(--accent); position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 24px; overflow: hidden; }
 .gr-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--lv); }
-.gr-card.lv1 { --lv: #ff5a1f; } .gr-card.lv2 { --lv: #16a34a; } .gr-card.lv3 { --lv: #2563eb; } .gr-card.lv4 { --lv: #9333ea; }
+.gr-card.lv1 { --lv: #ff5a1f; } .gr-card.lv2 { --lv: #16a34a; } .gr-card.lv3 { --lv: #2563eb; } .gr-card.lv4 { --lv: #9333ea; } .gr-card.lv5 { --lv: #0d9488; }
 .gr-card h4 { margin: 4px 0 0; display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
 .gr-num { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--lv); color: #ffffff; font-size: 16px; }
 .gr-shot { justify-self: start; max-width: 100%; padding: 0; border-radius: 12px; background: #ffffff; border: 1px solid var(--line); overflow: hidden; font: inherit; color: inherit; cursor: default; }
@@ -453,6 +453,7 @@ button.feat-card:hover { background: color-mix(in srgb, var(--fc) 34%, var(--til
 .gr-shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gr-shot img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; }
 .gr-soon-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gr-soon-row.one { grid-template-columns: minmax(0, 1fr); }
 .gr-card.soon { grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 12px; min-height: 150px; padding: 20px; text-align: center; border: 1.5px dashed var(--line); background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px); }
 .gr-card.soon::before { display: none; }
 .gr-card.soon h4 { margin: 0; color: var(--muted); }
@@ -882,11 +883,11 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
           <h4><span class="gr-num" aria-hidden="true">4</span>Level 4</h4>
           <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-4.webp" alt="Level 4 grades" width="831" height="245" loading="lazy" draggable="false"></button>
         </div>
-        <div class="gr-soon-row">
-          <div class="gr-card soon">
-            <h4><span class="gr-num" aria-hidden="true">5</span>Level 5</h4>
-            <span class="soon-badge">Coming soon</span>
-          </div>
+        <div class="gr-card lv5">
+          <h4><span class="gr-num" aria-hidden="true">5</span>Level 5</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-5.webp" alt="Level 5 grades" width="842" height="287" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-soon-row one">
           <div class="gr-card soon">
             <h4><span class="gr-num" aria-hidden="true">6</span>Level 6</h4>
             <span class="soon-badge">Coming soon</span>
