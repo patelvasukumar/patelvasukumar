@@ -687,6 +687,29 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
 dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .feat-group { position: relative; }
 @media (max-width: 560px) { .feat-all-grid.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Icons for sections and projects ---------- */
+.cat-ico { width: 48px; height: 48px; flex: none; border-radius: 15px; display: grid; place-items: center; background: var(--cc); color: #ffffff; box-shadow: 0 10px 20px -12px var(--cc); transition: transform 350ms cubic-bezier(.2,.8,.2,1), background-color 300ms ease, box-shadow 300ms ease; }
+.cat-ico svg { width: 25px; height: 25px; }
+.cat-head:hover .cat-ico { transform: rotate(-8deg) scale(1.06); }
+.cat.open .cat-ico { background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5); }
+.bar { grid-template-columns: 76px auto minmax(0, 1fr) auto auto; }
+.bar-ico { width: 42px; height: 42px; flex: none; border-radius: 13px; display: grid; place-items: center; background: var(--tile); color: var(--cc, var(--accent)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cc, var(--accent)) 45%, transparent); transition: transform 300ms cubic-bezier(.2,.8,.2,1), background-color 250ms ease, color 250ms ease; }
+.bar-ico svg { width: 22px; height: 22px; }
+.bar:hover .bar-ico { transform: scale(1.08); background: var(--cc, var(--accent)); color: #ffffff; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar-ico { color: color-mix(in srgb, var(--cc, var(--accent)) 60%, #ffffff); } }
+:root[data-theme="dark"] .bar-ico { color: color-mix(in srgb, var(--cc, var(--accent)) 60%, #ffffff); }
+:root[data-theme="dark"] .bar:hover .bar-ico, .bar:hover .bar-ico { color: #ffffff; }
+.feat-card .feat-body { position: relative; padding-top: 32px; }
+.feat-ico { position: absolute; top: -24px; left: 16px; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--fc, var(--accent)); color: #ffffff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fc, var(--accent)) 24%, var(--tile)), 0 12px 20px -12px rgba(17, 20, 24, 0.55); transition: transform 350ms cubic-bezier(.2,.8,.2,1), box-shadow 250ms ease; z-index: 1; }
+.feat-ico svg { width: 24px; height: 24px; }
+.feat-card:hover .feat-ico { transform: rotate(-8deg) scale(1.06); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fc, var(--accent)) 34%, var(--tile)), 0 14px 22px -12px rgba(17, 20, 24, 0.6); }
+@media (max-width: 560px) {
+  .cat-ico { width: 40px; height: 40px; border-radius: 12px; } .cat-ico svg { width: 21px; height: 21px; }
+  .bar { grid-template-columns: auto minmax(0, 1fr) auto auto; padding-left: 12px; }
+  .bar .bar-img { display: none; }
+  .bar-ico { width: 40px; height: 40px; border-radius: 12px; } .bar-ico svg { width: 21px; height: 21px; }
+}
 </style>
 </head>
 <body>
@@ -912,42 +935,42 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="feat-row">
       <button class="feat-card project" type="button" data-project="janus">
         <span class="feat-img"><img src="assets/images/project-janus.jpg" alt="Project Janus" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0M7.5 13a6.5 6.5 0 0 1 9 0"/><path d="M12 18.2h.01"/></svg></span>
           <span class="feat-cat">Embedded Systems</span>
           <span class="feat-title">Project Janus</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="vayu">
         <span class="feat-img"><img src="assets/images/vayu-cover.jpg" alt="Vayu" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span>
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Vayu</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="karma">
         <span class="feat-img"><img src="assets/images/karma-compiler.png" alt="Karma" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg></span>
           <span class="feat-cat">Systems in C</span>
           <span class="feat-title">Karma</span>
         </span>
       </button>
       <button class="feat-card feat-group" type="button" data-project="quiz" data-group="quizGroup" aria-haspopup="dialog">
         <span class="feat-img"><img src="assets/images/quiz-game-group-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M9.8 9.4a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 2-2.2 3.2"/><path d="M12 16.5h.01"/></svg></span>
           <span class="feat-cat">Desktop Application</span>
           <span class="feat-title">The Quiz Game</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="signals">
         <span class="feat-img"><img src="assets/images/signal-handling.png" alt="Signal Handling" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
           <span class="feat-cat">Systems in C</span>
           <span class="feat-title">Signal Handling</span>
         </span>
       </button>
       <button class="feat-card project" type="button" data-project="artcart">
         <span class="feat-img"><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal" loading="lazy"></span>
-        <span class="feat-body">
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="6.8" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></span>
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Paintings Portal</span>
         </span>
@@ -959,6 +982,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 
     <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-assembly-language">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
       <span class="cat-text"><span class="cat-title">Assembly Language</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/digit-checksum.jpg" alt="" loading="lazy"><img src="assets/images/bcd-counter.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -967,12 +991,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="checksum">
         <span class="bar-img contain dark"><img src="assets/images/digit-checksum.jpg" alt="HCS12 assembly code for the digit checksum calculator" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>
         <span class="bar-title">Digit Checksum Calculator</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="bcd">
         <span class="bar-img contain light"><img src="assets/images/bcd-counter.jpg" alt="Flowchart of the BCD counter program" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M18 5l2 2"/></svg></span>
         <span class="bar-title">BCD Counter &amp; Secret Message</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -982,6 +1008,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-databases-and-sql">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
       <span class="cat-text"><span class="cat-title">Databases &amp; SQL</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/student-records.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -990,6 +1017,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="records">
         <span class="bar-img contain light"><img src="assets/images/student-records.jpg" alt="Entity relationship diagram of the student records database" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
         <span class="bar-title">Student Records Management Database</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -999,6 +1027,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-desktop-applications">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M2 7h20"/><path d="M5 5h.01M7.5 5h.01"/></svg></span>
       <span class="cat-text"><span class="cat-title">Desktop Applications</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -1007,12 +1036,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="quizmp">
         <span class="bar-img "><img src="assets/images/quiz-multiplayer-cover.jpg" alt="The Quiz Game Multiplayer: three players, each on their own computer" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></span>
         <span class="bar-title">The Quiz Game (Multiplayer): Java Sockets with Live Chat</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="quiz">
         <span class="bar-img "><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game: Hindi text written correctly, but the font had no Hindi characters" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10.5 5c-.8 4-3.4 7-6.5 8.5"/><path d="M6 9c1 2 2.8 3.6 5 4.5"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg></span>
         <span class="bar-title">The Quiz Game: Java Swing App in English &amp; Hindi</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1022,6 +1053,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-embedded-systems">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M7 12h2v2H7zM12 12h5M12 16h5M7 17.5h2"/><path d="M9.5 5.2a4 4 0 0 1 5 0M7.5 3a7 7 0 0 1 9 0"/></svg></span>
       <span class="cat-text"><span class="cat-title">Embedded Systems</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/project-janus.jpg" alt="" loading="lazy"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -1030,24 +1062,28 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="janus">
         <span class="bar-img "><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0M7.5 13a6.5 6.5 0 0 1 9 0"/><path d="M12 18.2h.01"/></svg></span>
         <span class="bar-title">Project Janus: IoT Smart Room Monitoring &amp; Control</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="p7">
         <span class="bar-img "><img src="assets/images/project7-cover.jpg" alt="Arduino Project 7 sensors and buzzers" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span>
         <span class="bar-title">Sensors &amp; Buzzers</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="p6">
         <span class="bar-img "><img src="assets/images/project6-cover.jpg" alt="Arduino Project 6 temperature and humidity" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/><path d="M19 4c1.2 1.6 2 2.9 2 4a2 2 0 0 1-4 0c0-1.1.8-2.4 2-4z"/></svg></span>
         <span class="bar-title">Temperature &amp; Humidity</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="p5">
         <span class="bar-img "><img src="assets/images/project5-cover.jpg" alt="Arduino Project 5 shift registers" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M9 7h6M8.5 8v3.5M15.5 8v3.5M9 12h6M8.5 12.5V16M15.5 12.5V16M9 17h6"/></svg></span>
         <span class="bar-title">Displays with Shift Registers</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1057,6 +1093,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-full-stack-web-development">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
       <span class="cat-text"><span class="cat-title">Full-Stack Web Development</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/vayu-cover.jpg" alt="" loading="lazy"><img src="assets/images/paintings-portal-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -1065,12 +1102,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="vayu">
         <span class="bar-img "><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span>
         <span class="bar-title">Vayu: Live Physics Simulation</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="artcart">
         <span class="bar-img "><img src="assets/images/paintings-portal-cover.jpg" alt="Paintings Portal home page" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="6.8" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></span>
         <span class="bar-title">Paintings Portal (ArtCart)</span>
         <span class="badge star">★ Featured</span>
         
@@ -1081,6 +1120,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-programming-and-scripting">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l4 3-4 3M12 15h6"/></svg></span>
       <span class="cat-text"><span class="cat-title">Programming &amp; Scripting</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/tax-calculator.jpg" alt="" loading="lazy"><img src="assets/images/linux-scripts.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -1089,12 +1129,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="tax">
         <span class="bar-img contain dark"><img src="assets/images/tax-calculator.jpg" alt="Tax filing calculator running in the console" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span>
         <span class="bar-title">Tax Filing Calculator</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="linux">
         <span class="bar-img cover top"><img src="assets/images/linux-scripts.jpg" alt="Linux user management script menu" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 10.5-6"/><circle cx="18" cy="17" r="2.5"/><path d="M18 12.5v2M18 19.5v2M13.5 17h2M20.5 17h2"/></svg></span>
         <span class="bar-title">Linux User Management Scripts</span>
         
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1104,6 +1146,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-systems-programming-in-c">
+      <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></span>
       <span class="cat-text"><span class="cat-title">Systems Programming in C</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/karma-compiler.png" alt="" loading="lazy"><img src="assets/images/signal-handling.png" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -1112,12 +1155,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="karma">
         <span class="bar-img "><img src="assets/images/karma-compiler.png" alt="Karma language and compiler overview" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg></span>
         <span class="bar-title">Karma: My Own Programming Language</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </button>
       <button class="bar project" type="button" data-project="signals">
         <span class="bar-img "><img src="assets/images/signal-handling.png" alt="Signal handling and memory cleanup case study cover" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
         <span class="bar-title">Signal Handling &amp; Memory Cleanup</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1217,11 +1262,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="feat-all-grid two">
       <button class="feat-card project" type="button" data-project="quiz">
         <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
-        <span class="feat-body"><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game</span></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10.5 5c-.8 4-3.4 7-6.5 8.5"/><path d="M6 9c1 2 2.8 3.6 5 4.5"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game</span></span>
       </button>
       <button class="feat-card project" type="button" data-project="quizmp">
         <span class="feat-img"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="The Quiz Game (Multiplayer)" loading="lazy"></span>
-        <span class="feat-body"><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game (Multiplayer)</span></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></span><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game (Multiplayer)</span></span>
       </button>
     </div>
   </div>
