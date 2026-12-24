@@ -681,6 +681,12 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
 .feat-all-grid .feat-card { animation: none; }
 @media (max-width: 860px) { .feat-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .feat-all-grid { grid-template-columns: minmax(0, 1fr); } .feat-all-btn { padding: 0 12px; font-size: 13.5px; } .feat-all-box { padding: 16px; } }
+
+.feat-card[data-project="quizmp"] { --fc: #2563eb; }
+.feat-all-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
+.feat-group { position: relative; }
+@media (max-width: 560px) { .feat-all-grid.two { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -925,8 +931,8 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
           <span class="feat-title">Karma</span>
         </span>
       </button>
-      <button class="feat-card project" type="button" data-project="quiz">
-        <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
+      <button class="feat-card feat-group" type="button" data-project="quiz" data-group="quizGroup" aria-haspopup="dialog">
+        <span class="feat-img"><img src="assets/images/quiz-game-group-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
         <span class="feat-body">
           <span class="feat-cat">Desktop Application</span>
           <span class="feat-title">The Quiz Game</span>
@@ -953,7 +959,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
 
     <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-assembly-language">
-      <span class="cat-text"><span class="cat-title">Assembly Language</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-text"><span class="cat-title">Assembly Language</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/digit-checksum.jpg" alt="" loading="lazy"><img src="assets/images/bcd-counter.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -976,7 +982,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-databases-and-sql">
-      <span class="cat-text"><span class="cat-title">Databases &amp; SQL</span><span class="cat-count">1 project</span></span>
+      <span class="cat-text"><span class="cat-title">Databases &amp; SQL</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/student-records.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -993,12 +999,18 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-desktop-applications">
-      <span class="cat-text"><span class="cat-title">Desktop Applications</span><span class="cat-count">1 project</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"></span>
+      <span class="cat-text"><span class="cat-title">Desktop Applications</span></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
     <div class="cat-panel" id="cat-desktop-applications" hidden>
     <div class="bar-list">
+      <button class="bar project" type="button" data-project="quizmp">
+        <span class="bar-img "><img src="assets/images/quiz-multiplayer-cover.jpg" alt="The Quiz Game Multiplayer: three players, each on their own computer" loading="lazy"></span>
+        <span class="bar-title">The Quiz Game (Multiplayer): Java Sockets with Live Chat</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
       <button class="bar project" type="button" data-project="quiz">
         <span class="bar-img "><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game: Hindi text written correctly, but the font had no Hindi characters" loading="lazy"></span>
         <span class="bar-title">The Quiz Game: Java Swing App in English &amp; Hindi</span>
@@ -1010,7 +1022,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-embedded-systems">
-      <span class="cat-text"><span class="cat-title">Embedded Systems</span><span class="cat-count">4 projects</span></span>
+      <span class="cat-text"><span class="cat-title">Embedded Systems</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/project-janus.jpg" alt="" loading="lazy"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -1045,7 +1057,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-full-stack-web-development">
-      <span class="cat-text"><span class="cat-title">Full-Stack Web Development</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-text"><span class="cat-title">Full-Stack Web Development</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/vayu-cover.jpg" alt="" loading="lazy"><img src="assets/images/paintings-portal-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -1069,7 +1081,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-programming-and-scripting">
-      <span class="cat-text"><span class="cat-title">Programming &amp; Scripting</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-text"><span class="cat-title">Programming &amp; Scripting</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/tax-calculator.jpg" alt="" loading="lazy"><img src="assets/images/linux-scripts.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -1092,7 +1104,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   </div>
   <div class="cat">
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-systems-programming-in-c">
-      <span class="cat-text"><span class="cat-title">Systems Programming in C</span><span class="cat-count">2 projects</span></span>
+      <span class="cat-text"><span class="cat-title">Systems Programming in C</span></span>
       <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/karma-compiler.png" alt="" loading="lazy"><img src="assets/images/signal-handling.png" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
@@ -1199,6 +1211,21 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
 </main>
 
 
+<dialog id="quizGroup" class="feat-all feat-group-dlg" aria-labelledby="quizGroupTitle">
+  <div class="feat-all-box">
+    <div class="feat-all-top"><h3 id="quizGroupTitle">The Quiz Game</h3><button class="close" type="button" data-close-group aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="feat-all-grid two">
+      <button class="feat-card project" type="button" data-project="quiz">
+        <span class="feat-img"><img src="assets/images/quiz-game-cover.jpg" alt="The Quiz Game" loading="lazy"></span>
+        <span class="feat-body"><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game</span></span>
+      </button>
+      <button class="feat-card project" type="button" data-project="quizmp">
+        <span class="feat-img"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="The Quiz Game (Multiplayer)" loading="lazy"></span>
+        <span class="feat-body"><span class="feat-cat">Desktop Application</span><span class="feat-title">The Quiz Game (Multiplayer)</span></span>
+      </button>
+    </div>
+  </div>
+</dialog>
 <dialog id="featAll" class="feat-all" aria-labelledby="featAllTitle">
   <div class="feat-all-box">
     <div class="feat-all-top"><h3 id="featAllTitle"><span class="feat-star" aria-hidden="true">★</span> Featured projects</h3><button class="close" type="button" id="featAllClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -1409,6 +1436,41 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
     var REPO = { href: 'https://github.com/patelvasukumar/SharedFolder', text: 'View the code on GitHub' };
   var LI = { href: 'https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/', text: 'View on LinkedIn' };
   var DATA = {
+    quizmp: {
+      image: 'assets/images/quiz-multiplayer-messages.jpg', videos: [{ label: 'Anime short: the multiplayer battle', src: 'assets/video/quiz-multiplayer-battle.mp4', poster: 'assets/images/quiz-multiplayer-poster.jpg' }],
+      meta: 'Desktop Application · Java Sockets · Live Chat', title: 'The Quiz Game (Multiplayer): Java Socket Programming with Live Chat',
+      desc: 'The multiplayer version of my Java Swing quiz game. One computer hosts, players join from their own computers on the same network, and everyone plays the same question at the same time, with live chat.',
+      sections: [
+        { title: 'How it works', items: [
+          'The host opens a ServerSocket on a chosen port and sets up a room for 2, 4 or 8 people.',
+          'Players join with the host’s IP address and port, and each one gets an ID.',
+          'The host sends every question, checks every answer and keeps the official score.',
+          'The next question comes only when every active player has answered.'
+        ] },
+        { title: 'My own message protocol', items: [
+          'Every action is one line of text: sender, type, data. Example: 1,ANSWER,3',
+          '11 message types: JOIN, ASSIGN_ID, START, QUESTION, ANSWER, RESULT, CHAT, SPECTATOR, FREEZE_TIME, DISCONNECT and SHUTDOWN.',
+          'Values are URL-encoded in UTF-8, so commas cannot break a message and Hindi chat arrives correctly.'
+        ] },
+        { title: 'Threads and safety', items: [
+          'One thread accepts new players and each player gets their own thread, so one slow player never blocks the others.',
+          'ConcurrentHashMap, CopyOnWriteArrayList and AtomicInteger keep shared data safe.',
+          'Screen updates run on the Swing UI thread with invokeLater().'
+        ] },
+        { title: 'Game features', items: [
+          'Spectator mode: after a wrong answer you stop playing, but you can still watch and chat.',
+          'Freeze Time: stops the clock for every player at once.',
+          'Live scoreboard, and a final ranking when the host ends the game.',
+          'Full English and Hindi support, with light and dark themes.',
+          'Player data saved with Java serialization.',
+          'A batch script that compiles the code, packages a runnable JAR and starts the game.'
+        ] }
+      ],
+      quote: 'Multiplayer is mostly small messages, sent in the right order, with one computer in charge.',
+      tags: ['Java', 'Socket Programming', 'TCP', 'Multithreading', 'Java Swing', 'Concurrency', 'UTF-8'],
+      link: REPO,
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7541333191576621056/', text: 'Open the post on LinkedIn' }
+    },
     quiz: {
       image: 'assets/images/quiz-game-components.jpg', videos: [{ label: 'Mini documentary: Lost in the Boxes', src: 'assets/video/quiz-game-documentary.mp4', poster: 'assets/images/quiz-game-poster.jpg' }],
       meta: 'Desktop Application · Java Swing · English & Hindi', title: 'The Quiz Game: Java Swing App with Hindi Language Support',
@@ -2076,6 +2138,19 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
   btn.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
   closeBtn.addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+<script>
+/* Featured group card (The Quiz Game): opens a pop-up with both projects */
+(function () {
+  document.querySelectorAll('.feat-row .feat-group[data-group]').forEach(function (card) {
+    var d = document.getElementById(card.getAttribute('data-group'));
+    if (!d) return;
+    card.addEventListener('click', function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+    d.querySelectorAll('[data-close-group]').forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.querySelectorAll('.project').forEach(function (p) { p.addEventListener('click', function () { if (d.open) d.close(); }, true); });
+  });
 })();
 </script>
 </body>
