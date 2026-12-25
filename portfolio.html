@@ -682,7 +682,7 @@ dialog.feat-all::backdrop { background: rgba(11, 13, 16, .55); backdrop-filter: 
 @media (max-width: 860px) { .feat-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .feat-all-grid { grid-template-columns: minmax(0, 1fr); } .feat-all-btn { padding: 0 12px; font-size: 13.5px; } .feat-all-box { padding: 16px; } }
 
-.feat-card[data-project="quizmp"] { --fc: #2563eb; }
+.feat-card[data-project="quizmp"], .feat-card[data-project="library"] { --fc: #2563eb; }
 .feat-all-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .feat-group { position: relative; }
@@ -733,6 +733,17 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 #copyEmail { gap: 9px; }
 #copyEmail .copy-ico { width: 17px; height: 17px; }
 #copyEmail:hover .copy-ico { transform: none; }
+
+/* Pop-up: extra screenshots under the video */
+.dlg-gallery { display: grid; gap: 12px; }
+.dlg-gallery[hidden] { display: none; }
+.dlg-gallery h4 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.dlg-gallery figure { margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg); }
+.dlg-gallery a { display: block; }
+.dlg-gallery img { display: block; width: 100%; height: auto; }
+.dlg-gallery figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; }
+#dlg #dlgGallery { order: 3; }
+@media (min-width: 960px) { #dlg .dlg-gallery figure { background: var(--tile); } }
 </style>
 </head>
 <body>
@@ -863,23 +874,23 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       <div class="skill-grid">
         <div class="skill-group">
           <h4>Languages</h4>
-          <div class="skill-chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">R</span><span class="chip">Assembly (HCS12)</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Batch</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span><span class="chip">JSON</span></div>
+          <div class="skill-chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">R</span><span class="chip">Assembly (HCS12)</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Batch</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span><span class="chip">JSON</span><span class="chip">TypeScript</span></div>
         </div>
         <div class="skill-group">
           <h4>Embedded &amp; IoT</h4>
-          <div class="skill-chips"><span class="chip">Arduino</span><span class="chip">Microcontrollers</span><span class="chip">Firmware</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">I2C</span><span class="chip">Serial / UART</span><span class="chip">Interrupts</span><span class="chip">Timers</span><span class="chip">EEPROM</span><span class="chip">Bluetooth (HC-08)</span><span class="chip">Sensors (PIR, Ultrasonic, DHT11, LDR, Thermistor)</span><span class="chip">LCD &amp; 7-Segment Displays</span><span class="chip">Keypads</span><span class="chip">Shift Registers</span><span class="chip">Motor Drivers (L293D)</span><span class="chip">Breadboarding</span><span class="chip">Node-RED</span><span class="chip">HCS12 / Dragon12</span></div>
+          <div class="skill-chips"><span class="chip">Arduino</span><span class="chip">Microcontrollers</span><span class="chip">Firmware</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">I2C</span><span class="chip">Serial / UART</span><span class="chip">Interrupts</span><span class="chip">Timers</span><span class="chip">EEPROM</span><span class="chip">Bluetooth (HC-08)</span><span class="chip">Sensors (PIR, Ultrasonic, DHT11, LDR, Thermistor)</span><span class="chip">LCD &amp; 7-Segment Displays</span><span class="chip">Keypads</span><span class="chip">Shift Registers</span><span class="chip">Motor Drivers (L293D)</span><span class="chip">Breadboarding</span><span class="chip">Node-RED</span><span class="chip">HCS12 / Dragon12</span><span class="chip">NVIDIA Jetson</span></div>
         </div>
         <div class="skill-group">
           <h4>Backend &amp; APIs</h4>
-          <div class="skill-chips"><span class="chip">FastAPI</span><span class="chip">Jakarta EE 10</span><span class="chip">EJB</span><span class="chip">JAX-RS</span><span class="chip">REST APIs</span><span class="chip">Servlets</span><span class="chip">JDBC</span><span class="chip">Jakarta Persistence (JPA)</span><span class="chip">CDI</span><span class="chip">Bean Validation</span><span class="chip">JTA Transactions</span><span class="chip">SQLAlchemy</span><span class="chip">PHP PDO</span><span class="chip">Java Sockets (Client–Server)</span><span class="chip">Java Serialization</span><span class="chip">Internationalization (i18n)</span><span class="chip">WAR Deployment</span></div>
+          <div class="skill-chips"><span class="chip">FastAPI</span><span class="chip">Jakarta EE 10</span><span class="chip">EJB</span><span class="chip">JAX-RS</span><span class="chip">REST APIs</span><span class="chip">Servlets</span><span class="chip">JDBC</span><span class="chip">Jakarta Persistence (JPA)</span><span class="chip">CDI</span><span class="chip">Bean Validation</span><span class="chip">JTA Transactions</span><span class="chip">SQLAlchemy</span><span class="chip">PHP PDO</span><span class="chip">Java Sockets (Client–Server)</span><span class="chip">Java Serialization</span><span class="chip">Internationalization (i18n)</span><span class="chip">WAR Deployment</span><span class="chip">Full-Stack Development</span><span class="chip">Client–Server Architecture</span><span class="chip">Socket Programming</span></div>
         </div>
         <div class="skill-group">
           <h4>Frontend, GUI &amp; Mobile</h4>
-          <div class="skill-chips"><span class="chip">React</span><span class="chip">JSX</span><span class="chip">AngularJS</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">Bootstrap</span><span class="chip">HTML Canvas</span><span class="chip">Jakarta Faces (JSF)</span><span class="chip">JavaFX</span><span class="chip">GluonFX</span><span class="chip">Java Swing</span><span class="chip">AWT</span><span class="chip">Qt (C++)</span><span class="chip">Vite</span></div>
+          <div class="skill-chips"><span class="chip">React</span><span class="chip">JSX</span><span class="chip">AngularJS</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">Bootstrap</span><span class="chip">HTML Canvas</span><span class="chip">Jakarta Faces (JSF)</span><span class="chip">JavaFX</span><span class="chip">GluonFX</span><span class="chip">Java Swing</span><span class="chip">AWT</span><span class="chip">Qt (C++)</span><span class="chip">Vite</span><span class="chip">GUI Development</span><span class="chip">User Interface Design</span><span class="chip">Event-Driven Programming</span><span class="chip">Game Development</span></div>
         </div>
         <div class="skill-group">
           <h4>Databases</h4>
-          <div class="skill-chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Apache Derby</span><span class="chip">Supabase</span><span class="chip">Alembic</span><span class="chip">Database Design</span><span class="chip">ER Modelling</span><span class="chip">Keys &amp; Constraints</span><span class="chip">Joins &amp; Aggregation</span><span class="chip">Views &amp; Indexes</span><span class="chip">Transactions</span><span class="chip">Backup &amp; Restore</span></div>
+          <div class="skill-chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Apache Derby</span><span class="chip">Supabase</span><span class="chip">Alembic</span><span class="chip">Database Design</span><span class="chip">ER Modelling</span><span class="chip">Keys &amp; Constraints</span><span class="chip">Joins &amp; Aggregation</span><span class="chip">Views &amp; Indexes</span><span class="chip">Transactions</span><span class="chip">Backup &amp; Restore</span><span class="chip">Relational Databases</span><span class="chip">DBMS</span><span class="chip">Data Modelling</span></div>
         </div>
         <div class="skill-group">
           <h4>Security</h4>
@@ -887,11 +898,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Systems &amp; Low-Level</h4>
-          <div class="skill-chips"><span class="chip">Linux</span><span class="chip">POSIX</span><span class="chip">Signal Handling</span><span class="chip">Memory Management</span><span class="chip">Pointers &amp; Dynamic Memory</span><span class="chip">File I/O</span><span class="chip">Compiler Construction</span><span class="chip">Regular Expressions</span><span class="chip">Shell Scripting</span><span class="chip">Multithreading</span><span class="chip">C++ STL</span><span class="chip">Smart Pointers</span><span class="chip">Generics</span></div>
+          <div class="skill-chips"><span class="chip">Linux</span><span class="chip">POSIX</span><span class="chip">Signal Handling</span><span class="chip">Memory Management</span><span class="chip">Pointers &amp; Dynamic Memory</span><span class="chip">File I/O</span><span class="chip">Compiler Construction</span><span class="chip">Regular Expressions</span><span class="chip">Shell Scripting</span><span class="chip">Multithreading</span><span class="chip">C++ STL</span><span class="chip">Smart Pointers</span><span class="chip">Generics</span><span class="chip">Low-Level Programming</span><span class="chip">Concurrent Programming</span><span class="chip">Exception Handling</span></div>
         </div>
         <div class="skill-group">
           <h4>Data Structures &amp; Algorithms</h4>
-          <div class="skill-chips"><span class="chip">Linked Lists</span><span class="chip">Stacks &amp; Queues</span><span class="chip">Hash Tables</span><span class="chip">Trees</span><span class="chip">Recursion</span><span class="chip">Sorting</span><span class="chip">Searching</span><span class="chip">Big-O Analysis</span><span class="chip">Algorithm Implementation</span></div>
+          <div class="skill-chips"><span class="chip">Linked Lists</span><span class="chip">Stacks &amp; Queues</span><span class="chip">Hash Tables</span><span class="chip">Trees</span><span class="chip">Recursion</span><span class="chip">Sorting</span><span class="chip">Searching</span><span class="chip">Big-O Analysis</span><span class="chip">Algorithm Implementation</span><span class="chip">Java Collections</span></div>
         </div>
         <div class="skill-group">
           <h4>Networking</h4>
@@ -899,11 +910,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Software &amp; Platforms</h4>
-          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span></div>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span></div>
         </div>
         <div class="skill-group">
           <h4>Build, Test &amp; Debug</h4>
-          <div class="skill-chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Maven</span><span class="chip">CMake</span><span class="chip">Ninja</span><span class="chip">Make</span><span class="chip">GCC</span><span class="chip">Clang</span><span class="chip">MSVC</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">pytest</span><span class="chip">Javadoc</span><span class="chip">UML</span></div>
+          <div class="skill-chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Maven</span><span class="chip">CMake</span><span class="chip">Ninja</span><span class="chip">Make</span><span class="chip">GCC</span><span class="chip">Clang</span><span class="chip">MSVC</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">pytest</span><span class="chip">Javadoc</span><span class="chip">UML</span><span class="chip">JAR Packaging</span><span class="chip">Batch Processing</span></div>
         </div>
         <div class="skill-group">
           <h4>Math &amp; Data</h4>
@@ -911,7 +922,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Ways of working</h4>
-          <div class="skill-chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Design Patterns</span><span class="chip">Flowcharts &amp; Pseudocode</span><span class="chip">Debugging</span><span class="chip">Software Testing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Technical Writing</span><span class="chip">Presentations</span></div>
+          <div class="skill-chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Design Patterns</span><span class="chip">Flowcharts &amp; Pseudocode</span><span class="chip">Debugging</span><span class="chip">Software Testing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Technical Writing</span><span class="chip">Presentations</span><span class="chip">Software Design</span><span class="chip">MVC Architecture</span><span class="chip">Code Reusability</span><span class="chip">Abstract Classes</span><span class="chip">Technical Documentation</span><span class="chip">Command-Line Applications</span><span class="chip">Team Management</span><span class="chip">Creative Problem Solving</span></div>
         </div>
       </div>
     </div>
@@ -975,6 +986,13 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg></span>
           <span class="feat-cat">Systems in C</span>
           <span class="feat-title">Karma</span>
+        </span>
+      </button>
+      <button class="feat-card project" type="button" data-project="library">
+        <span class="feat-img"><img src="assets/images/library-cover.jpg" alt="Public Library Management System" loading="lazy"></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4.5" height="16" rx="1"/><rect x="9" y="4" width="4.5" height="16" rx="1"/><path d="M15.2 5.4l3.6-.9 3.4 14.6-3.6.9z"/><path d="M3 8h4.5M9 8h4.5"/></svg></span>
+          <span class="feat-cat">Desktop Application</span>
+          <span class="feat-title">Public Library Management System</span>
         </span>
       </button>
       <button class="feat-card feat-group" type="button" data-project="quiz" data-group="quizGroup" aria-haspopup="dialog">
@@ -1052,11 +1070,18 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-desktop-applications">
       <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M2 7h20"/><path d="M5 5h.01M7.5 5h.01"/></svg></span>
       <span class="cat-text"><span class="cat-title">Desktop Applications</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="" loading="lazy"></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/library-cover.jpg" alt="" loading="lazy"><img src="assets/images/quiz-game-cover.jpg" alt="" loading="lazy"><img src="assets/images/quiz-multiplayer-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
     <div class="cat-panel" id="cat-desktop-applications" hidden>
     <div class="bar-list">
+      <button class="bar project" type="button" data-project="library">
+        <span class="bar-img "><img src="assets/images/library-cover.jpg" alt="Public Library Management System: the Items tab of the C++ and Qt desktop app" loading="lazy"></span>
+        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4.5" height="16" rx="1"/><rect x="9" y="4" width="4.5" height="16" rx="1"/><path d="M15.2 5.4l3.6-.9 3.4 14.6-3.6.9z"/><path d="M3 8h4.5M9 8h4.5"/></svg></span>
+        <span class="bar-title">Public Library Management System: C++ &amp; Qt with Regex Input Checks</span>
+        <span class="badge star">★ Featured</span>
+        <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
       <button class="bar project" type="button" data-project="quizmp">
         <span class="bar-img "><img src="assets/images/quiz-multiplayer-cover.jpg" alt="The Quiz Game Multiplayer: three players, each on their own computer" loading="lazy"></span>
         <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></span>
@@ -1315,6 +1340,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       <div class="dlg-media" id="dlgMedia">
         <figure class="dlg-figure" id="dlgFigure" hidden><a id="dlgImgLink" href="#" target="_blank" rel="noopener"><img id="dlgImg" alt=""></a><figcaption>Click the image to open it full size.</figcaption></figure>
         <div id="dlgVideos" class="video-list"></div>
+        <div id="dlgGallery" class="dlg-gallery" hidden></div>
         <div id="dlgEmbed" class="embed-wrap" hidden></div>
       </div>
       <div class="dlg-info" id="dlgInfo">
@@ -1509,6 +1535,48 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     ext: '<svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
   };
   var DATA = {
+    library: {
+      image: 'assets/images/library-cover.jpg',
+      videos: [{ label: 'Short film: from one of the first compilers to my library app', src: 'assets/video/library-regex-story.mp4', poster: 'assets/images/library-poster.jpg' }],
+      gallery: [
+        { src: 'assets/images/library-regex-check.jpg', caption: 'Input check with regex: IA10 is not a full item ID, so nothing is saved.' },
+        { src: 'assets/images/library-unpaid-fine.jpg', caption: 'Unpaid fine rule: PA1001 owes $75.00, so the app does not give another book.' },
+        { src: 'assets/images/library-class-diagram.jpg', caption: 'Class diagram' }
+      ],
+      meta: 'Desktop Application · C++17 · Qt 6 · Regex', title: 'Public Library Management System: C++ Desktop App with Regex Input Checks',
+      desc: 'A desktop app for the daily work of a small public library, built in C++17 with Qt 6. It has five tabs: Items, Patrons, Loans, Holds and Analytics.',
+      sections: [
+        { title: 'The idea: check input like a compiler', items: [
+          'A compiler checks each piece of code against a pattern, a regular expression, before it accepts it.',
+          'The app reads user input the same way: every ID, name, phone number and email has its own regular expression.',
+          'Example: an item ID is 2 letters and 4 digits, ^[A-Za-z]{2}\\d{4}$'
+        ] },
+        { title: 'Checked three times', items: [
+          'While typing: a QRegularExpressionValidator blocks wrong keys, so typing # in the ID box does nothing.',
+          'When you click Add: IA10 is a good start but not a full ID, so the app shows a message and saves nothing.',
+          'When a saved file is opened: items, patrons and loans in the JSON file that do not fit are skipped.'
+        ] },
+        { title: 'The library rules', items: [
+          'A late book costs $25 for each day.',
+          'A patron with an unpaid fine cannot borrow a book or place a hold.',
+          'A loan cannot be renewed if there is a hold on that book.',
+          'A lost book adds its replacement cost to the patron’s fine.',
+          'A book or a patron cannot be deleted while it is part of a loan or a hold.'
+        ] },
+        { title: 'Under the hood', items: [
+          'Loan is an abstract class with two types, StandardLoan and LostItemLoan.',
+          'LibraryManager keeps items, patrons and loans in unique_ptr, so memory is freed without a single manual delete.',
+          'DataManager saves and loads the JSON file, and a small template class counts the numbers for the Analytics tab.'
+        ] },
+        { title: 'Next improvements', items: [
+          'Names like O’Brien or José are refused today, and only Gmail addresses are accepted.'
+        ] }
+      ],
+      quote: 'Do not clean bad data later. Stop it at the door.',
+      tags: ['C++17', 'Qt 6', 'Regex', 'JSON', 'CMake', 'OOP', 'Smart pointers'],
+      link: REPO,
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542328751095861248/', text: 'Open the post on LinkedIn' }
+    },
     quizmp: {
       image: 'assets/images/quiz-multiplayer-messages.jpg', videos: [{ label: 'Anime short: the multiplayer battle', src: 'assets/video/quiz-multiplayer-battle.mp4', poster: 'assets/images/quiz-multiplayer-poster.jpg' }],
       meta: 'Desktop Application · Java Sockets · Live Chat', title: 'The Quiz Game (Multiplayer): Java Socket Programming with Live Chat',
@@ -1891,6 +1959,20 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       vid.src = v.src;
       box.appendChild(vid); vl.appendChild(box);
     });
+    var gl = document.getElementById('dlgGallery'); gl.textContent = '';
+    var gal = d.gallery || [];
+    if (gal.length) {
+      var gh = document.createElement('h4'); gh.textContent = 'Screenshots'; gl.appendChild(gh);
+      gal.forEach(function (g) {
+        var f = document.createElement('figure'), a = document.createElement('a'), im = document.createElement('img');
+        a.href = g.src; a.target = '_blank'; a.rel = 'noopener';
+        im.src = g.src; im.alt = g.caption || d.title; im.loading = 'lazy';
+        a.appendChild(im); f.appendChild(a);
+        if (g.caption) { var c = document.createElement('figcaption'); c.textContent = g.caption; f.appendChild(c); }
+        gl.appendChild(f);
+      });
+    }
+    gl.hidden = !gal.length;
     var em = document.getElementById('dlgEmbed'); em.textContent = '';
     var list = d.embeds || (d.embed ? [{ label: '', src: d.embed }] : []);
     list.forEach(function (v) {
@@ -1901,7 +1983,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       box.appendChild(f); em.appendChild(box);
     });
     em.hidden = !list.length;
-    dlg.classList.toggle('no-media', fig.hidden && !(d.videos || []).length && !list.length);
+    dlg.classList.toggle('no-media', fig.hidden && !(d.videos || []).length && !list.length && !gal.length);
     dlg.scrollTop = 0; document.getElementById('dlgMedia').scrollTop = 0; document.getElementById('dlgInfo').scrollTop = 0;
   }
   projects.forEach(function (p) {
