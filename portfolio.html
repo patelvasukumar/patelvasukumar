@@ -785,6 +785,29 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .label-pill { display: inline-block; margin-left: 10px; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; vertical-align: middle; }
 .skills-tile > .label, .grades-tile > .label { padding-right: 54px; line-height: 2.2; }
 @media (max-width: 560px) { .grades-tile > .label .label-pill { margin-left: 0; } }
+
+/* Docker icon next to the Vayu icon */
+.feat-ico.feat-ico-docker { left: 72px; background: transparent; overflow: hidden; box-shadow: 0 0 0 4px color-mix(in srgb, #6172ff 26%, var(--tile)), 0 12px 20px -12px rgba(17, 20, 24, 0.55); }
+.feat-ico-docker img, .bar-ico-docker img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.feat-card:hover .feat-ico.feat-ico-docker { box-shadow: 0 0 0 4px color-mix(in srgb, #6172ff 36%, var(--tile)), 0 14px 22px -12px rgba(17, 20, 24, 0.6); }
+.bar-icos { display: flex; gap: 6px; }
+.bar-ico.bar-ico-docker { background: transparent; box-shadow: none; overflow: hidden; }
+.bar:hover .bar-ico.bar-ico-docker { background: transparent; box-shadow: none; }
+/* Project pop-up tabs */
+.dlg-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.dlg-tabs[hidden] { display: none; }
+.dlg-tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.dlg-tab:hover { color: var(--text); }
+.dlg-tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
+@media (max-width: 560px) { .dlg-tabs { flex-wrap: nowrap; } .dlg-tab { padding: 7px 12px; font-size: 13px; white-space: nowrap; } }
+/* Certificate: real-life implementation with the video below */
+.ct-impl { grid-column: 1 / -1; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.ct-impl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ct-impl-head h5 { margin: 0; font-family: var(--font-display); font-size: 18px; }
+.ct-impl-head .btn-ico { width: 18px; height: 18px; }
+.ct-impl-actions { gap: 10px; }
+.ct-impl-head .btn:hover .btn-ico { transform: none; }
+.ct-impl video { display: block; width: 100%; max-height: 520px; background: #000; border-radius: 14px; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -920,7 +943,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
               <li><span class="ct-pi pi-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span>VMs vs containers: a VM boots a full operating system, while a container shares the host’s kernel, so it starts almost right away.</span></li>
               <li><span class="ct-pi pi-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>Namespaces keep each container to its own files, network and processes, and control groups cap its CPU and memory.</span></li>
               <li><span class="ct-pi pi-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span><span>Windows and Mac have no Linux kernel, so Docker Desktop runs a small Linux VM in the background.</span></li>
-              <li><span class="ct-pi pi-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.5 4.5 5.5 4.5 9l-2 4h-5l-2-4c0-3.5 1.5-6.5 4.5-9z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15l-2.5 4 3.5-1M14.5 15l2.5 4-3.5-1"/></svg></span><span>Why it matters for my work: Vayu needs JDK 17, Maven and GlassFish 7, and a container can ship all of that with the app.</span></li>
+              <li><span class="ct-pi pi-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.5 4.5 5.5 4.5 9l-2 4h-5l-2-4c0-3.5 1.5-6.5 4.5-9z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15l-2.5 4 3.5-1M14.5 15l2.5 4-3.5-1"/></svg></span><span>Put to work: Vayu now runs in Docker, with the app and its PostgreSQL database in separate containers, so all you need is Git and Docker.</span></li>
             </ul>
             <div class="actions ct-actions">
               <a class="btn" href="https://www.linkedin.com/learning/certificates/850b98be4492a6523beb88d6bf772afe6b464419737f78b56d6ee25d4fce0578/" target="_blank" rel="noopener"><svg class="btn-ico ct-award" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.6L7 22l5-3 5 3-1.6-8.4" fill="#ef4444"/><circle cx="12" cy="9" r="6.5" fill="#f59e0b"/><circle cx="12" cy="9" r="3.6" fill="#fde68a"/></svg>Show credential</a>
@@ -928,6 +951,17 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
             </div>
           </div>
           <button class="gr-shot ct-shot" type="button" aria-label="Open the certificate full size"><img src="assets/images/certificates/learning-docker.jpg" alt="Learning Docker certificate of completion" width="1280" height="989" loading="lazy" draggable="false"></button>
+          <div class="ct-impl">
+            <div class="ct-impl-head">
+              <h5>Real-life implementation: Vayu in Docker</h5>
+              <div class="actions ct-impl-actions">
+                <a class="btn ghost" href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#ffffff" stroke="#d0d7de"/><g transform="translate(3.6 3.6) scale(.7)"><path fill="#111418" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></g></svg>View the code on GitHub</a>
+                <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read the post on LinkedIn</a>
+                <button class="btn" type="button" id="openVayuDocker"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M14 3h7v7M21 3l-8.5 8.5"/></svg>Open the project</button>
+              </div>
+            </div>
+            <video controls preload="none" playsinline poster="assets/images/vayu-docker-poster.jpg" src="assets/video/vayu-docker.mp4" aria-label="Short film: Vayu in Docker"></video>
+          </div>
         </div>
       </div>
     </div>
@@ -973,7 +1007,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Software &amp; Platforms</h4>
-          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span></div>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span><span class="chip">Docker Compose</span></div>
         </div>
         <div class="skill-group">
           <h4>Build, Test &amp; Debug</h4>
@@ -1039,7 +1073,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </button>
       <button class="feat-card project" type="button" data-project="vayu">
         <span class="feat-img"><img src="assets/images/vayu-cover.jpg" alt="Vayu" loading="lazy"></span>
-        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="feat-ico feat-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span>
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Vayu</span>
         </span>
@@ -1213,7 +1247,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="vayu">
         <span class="bar-img "><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></span>
-        <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span>
+        <span class="bar-icos"><span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="bar-ico bar-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span></span>
         <span class="bar-title">Vayu: Live Physics Simulation</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1399,6 +1433,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       <div>
         <span class="label" id="dlgMeta"></span>
         <h3 id="dlgTitle"></h3>
+        <div id="dlgTabs" class="dlg-tabs" role="tablist" aria-label="Parts of this project" hidden></div>
       </div>
       <button class="close" type="button" id="dlgClose" aria-label="Close project details">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -1715,6 +1750,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7539871481833431040/', text: 'Open the post on LinkedIn' }
     },
     vayu: {
+      tabs: [{ id: 'vayu', label: 'Vayu app' }, { id: 'vayudocker', label: 'Vayu in Docker' }],
       image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the tunnel explained and the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Vayu: Live Physics Simulation with Three Clients',
       desc: 'A small physics simulation. Each “bouncer” is a ball in a 500 × 500 frame: gravity pulls it down, it bounces, and it loses speed until it stops. The server moves every bouncer once a second, and three different clients show the same simulation live.',
@@ -1746,6 +1782,37 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       tags: ['Java', 'Jakarta EE 10', 'GlassFish', 'JPA', 'REST', 'React', 'JavaFX', 'ngrok', 'JUnit', 'Selenium'],
       link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/', text: 'Open the post on LinkedIn' }
+    },
+    vayudocker: {
+      tabs: [{ id: 'vayu', label: 'Vayu app' }, { id: 'vayudocker', label: 'Vayu in Docker' }],
+      videos: [{ label: 'Short film: Vayu in Docker, so it runs on any machine', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
+      meta: 'Full-Stack Web Development · Docker', title: 'Vayu in Docker: Run It on Any Computer',
+      desc: 'ngrok shared Vayu from my laptop, but when the laptop closed, the app was gone. Now anyone can run the whole app, with its database, on their own computer with one command.',
+      sections: [
+        { title: 'The problem: a link shares the app, not the setup', items: [
+          'Running Vayu yourself needed Java 17, Maven and GlassFish 7, then a build and a deploy.'
+        ] },
+        { title: 'How it runs now', items: [
+          'A two-stage Dockerfile: stage one builds the app, stage two copies only the finished app into the server.',
+          'Docker Compose runs two containers, web and db (PostgreSQL), with a healthcheck so the app waits until the database is ready.',
+          'Data lives in a volume, so the containers can be deleted and the data stays.',
+          'The password sits in a .env file kept out of GitHub, with a .env.example so people know what to fill in.'
+        ] },
+        { title: 'The bug: password authentication failed', items: [
+          'The first run with a real database failed with over a thousand lines of logs.',
+          'The last “Caused by” had the answer: Vayu was sending the wrong password to the database.',
+          'After fixing it, the ball bounced.'
+        ] },
+        { title: 'Run it yourself', items: [
+          'All you need is Git and Docker: no Java, Maven or GlassFish to install.',
+          'Clone patelvasukumar/vayu and run docker compose up.',
+          'If it fails, run docker compose logs and look for the last “Caused by”.'
+        ] }
+      ],
+      quote: 'ngrok shared my app. Docker shares the whole setup.',
+      tags: ['Docker', 'Docker Compose', 'Dockerfile', 'PostgreSQL', 'Java', 'GlassFish 7', 'Maven'],
+      link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/', text: 'Open the post on LinkedIn' }
     },
     karma: {
       image: 'assets/images/karma-compiler.png',
@@ -1979,6 +2046,16 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   var lastBtn = null;
   function fill(id) {
     var d = DATA[id];
+    var tb = document.getElementById('dlgTabs'); tb.textContent = '';
+    (d.tabs || []).forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dlg-tab'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', t.id === id ? 'true' : 'false');
+      b.textContent = t.label;
+      b.addEventListener('click', function () { if (t.id !== id) fill(t.id); });
+      tb.appendChild(b);
+    });
+    tb.hidden = !(d.tabs && d.tabs.length);
     document.getElementById('dlgMeta').textContent = d.meta;
     document.getElementById('dlgTitle').textContent = d.title;
     document.getElementById('dlgDesc').textContent = d.desc;
@@ -2065,6 +2142,17 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
       dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
     });
+  });
+  var openVD = document.getElementById('openVayuDocker');
+  if (openVD) openVD.addEventListener('click', function () {
+    lastBtn = openVD;
+    fill('vayudocker');
+    var pr = openVD.getBoundingClientRect();
+    dlg.classList.toggle('popping', !reduce);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    var dr = dlg.getBoundingClientRect();
+    dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
+    dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
   });
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
