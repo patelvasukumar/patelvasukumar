@@ -631,7 +631,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 
 /* Minimize buttons on Skills & tools and Grades */
-.skills-tile, .grades-tile { position: relative; }
+.skills-tile, .grades-tile, .certs-tile { position: relative; }
 .tile-min { position: absolute; top: 16px; right: 16px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--bg); color: var(--text); transition: transform 200ms ease, background-color 200ms ease, color 200ms ease; }
 .tile-min:hover { transform: scale(1.08); background: var(--accent); color: var(--on-accent); }
 .tile-min:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -744,6 +744,42 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .dlg-gallery figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; }
 #dlg #dlgGallery { order: 3; }
 @media (min-width: 960px) { #dlg .dlg-gallery figure { background: var(--tile); } }
+
+/* Certificates tile (same card style as Grades) */
+.certs-tile { gap: 18px; justify-content: flex-start; }
+.gr-card.ct-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 26px; align-items: center; }
+.gr-card.ct-docker { --lv: #1d63ed; }
+.ct-info { display: grid; gap: 12px; align-content: start; }
+.ct-info h4 { margin: 0; }
+.ct-logo { width: 34px; height: 34px; flex: none; display: block; border-radius: 10px; box-shadow: 0 6px 14px -8px rgba(17, 20, 24, 0.55); }
+.ct-meta { margin: 0; color: var(--muted); font-size: 15px; }
+.ct-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-facts span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--lv) 14%, transparent); color: color-mix(in srgb, var(--lv) 72%, var(--text)); }
+.ct-points { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.5; }
+.ct-points li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ct-pi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #ffffff; box-shadow: 0 6px 14px -8px rgba(17, 20, 24, 0.55); }
+.ct-pi svg { width: 17px; height: 17px; }
+.ct-pi.pi-blue { background: #2563eb; } .ct-pi.pi-green { background: #16a34a; } .ct-pi.pi-violet { background: #7c3aed; } .ct-pi.pi-orange { background: #ea580c; }
+.ct-actions .btn-ico { width: 18px; height: 18px; }
+.ct-actions { margin-top: 4px; }
+.ct-actions .btn-ico { width: 17px; height: 17px; margin-right: 2px; }
+.ct-actions .btn:hover .btn-ico { transform: none; }
+.gr-shot.ct-shot { justify-self: stretch; }
+.gr-shot.ct-shot img { width: 100%; }
+@media (max-width: 1000px) { .gr-card.ct-card { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Coloured GitHub and LinkedIn icons */
+.more-li .btn .li-ico { width: 18px; height: 18px; transform: none !important; }
+
+/* Contact & Links: round button after the text */
+.row-tile { flex-direction: row; flex-wrap: wrap; align-items: flex-end; align-content: center; justify-content: space-between; gap: 18px 28px; }
+.row-tile .row-text { display: flex; flex-direction: column; gap: 12px; min-width: 0; flex: 1 1 240px; text-align: left; }
+.row-tile .arrow-circle { flex: none; }
+/* Copy email: black and white */
+#view-contact #copyEmail { background: #111418; border-color: #111418; color: #ffffff; }
+#view-contact #copyEmail:hover { background: #ffffff; border-color: #ffffff; color: #111418; }
+/* QR tile: only the website name */
+.qr-site { font-size: clamp(24px, 3vw, 36px); line-height: 1.1; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -868,6 +904,28 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </div>
     </div>
 
+    <div class="tile c4 certs-tile no-tilt" id="certs-tile" data-min-name="certificates">
+      <span class="label">Certificates</span><button class="tile-min" type="button" aria-expanded="true" aria-label="Minimize certificates"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+      <div class="gr-stack">
+        <div class="gr-card ct-card ct-docker">
+          <div class="ct-info">
+            <h4><img class="ct-logo" src="assets/images/certificates/docker-icon.png" alt="" width="34" height="34" draggable="false">Learning Docker</h4>
+            <div class="ct-facts"><span>Skill: Docker</span></div>
+            <ul class="ct-points">
+              <li><span class="ct-pi pi-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span>VMs vs containers: a VM boots a full operating system, while a container shares the host’s kernel, so it starts almost right away.</span></li>
+              <li><span class="ct-pi pi-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>Namespaces keep each container to its own files, network and processes, and control groups cap its CPU and memory.</span></li>
+              <li><span class="ct-pi pi-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span><span>Windows and Mac have no Linux kernel, so Docker Desktop runs a small Linux VM in the background.</span></li>
+              <li><span class="ct-pi pi-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.5 4.5 5.5 4.5 9l-2 4h-5l-2-4c0-3.5 1.5-6.5 4.5-9z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15l-2.5 4 3.5-1M14.5 15l2.5 4-3.5-1"/></svg></span><span>Why it matters for my work: Vayu needs JDK 17, Maven and GlassFish 7, and a container can ship all of that with the app.</span></li>
+            </ul>
+            <div class="actions ct-actions">
+              <a class="btn" href="https://www.linkedin.com/learning/certificates/850b98be4492a6523beb88d6bf772afe6b464419737f78b56d6ee25d4fce0578/" target="_blank" rel="noopener"><svg class="btn-ico ct-award" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.6L7 22l5-3 5 3-1.6-8.4" fill="#ef4444"/><circle cx="12" cy="9" r="6.5" fill="#f59e0b"/><circle cx="12" cy="9" r="3.6" fill="#fde68a"/></svg>Show credential</a>
+              <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7542465069172019200/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read my post</a>
+            </div>
+          </div>
+          <button class="gr-shot ct-shot" type="button" aria-label="Open the certificate full size"><img src="assets/images/certificates/learning-docker.jpg" alt="Learning Docker certificate of completion" width="1280" height="989" loading="lazy" draggable="false"></button>
+        </div>
+      </div>
+    </div>
     <div class="tile c4 skills-tile no-tilt is-min" id="skills-tile" data-min-name="skills and tools">
       <span class="label">Skills &amp; tools</span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="skill-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="skillSearch" placeholder="Search skills" aria-label="Search skills" autocomplete="off"><span class="skill-none" id="skillNone" hidden>No matching skills</span></div>
@@ -910,7 +968,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Software &amp; Platforms</h4>
-          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span></div>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span></div>
         </div>
         <div class="skill-group">
           <h4>Build, Test &amp; Debug</h4>
@@ -926,8 +984,8 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
       </div>
     </div>
-    <div class="tile c4 grades-tile no-tilt" id="grades-tile" data-min-name="grades">
-      <span class="label">Grades</span><button class="tile-min" type="button" aria-expanded="true" aria-label="Minimize grades"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+    <div class="tile c4 grades-tile no-tilt is-min" id="grades-tile" data-min-name="grades">
+      <span class="label">Grades</span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand grades"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="gr-lightbox" id="grLightbox" role="dialog" aria-modal="true" aria-label="Grades, full size" hidden><button class="gr-lightbox-close" type="button" aria-label="Close">&times;</button><div class="gr-lightbox-scroll"><img alt=""></div></div>
       <div class="gr-stack">
         <div class="gr-card lv1">
@@ -1228,7 +1286,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <button class="tile post-c1 project c4 has-cover" type="button" data-project="post-remote" style="min-height: 300px">
       <div class="cover"><img src="assets/images/remote-laptop-cover.jpg" alt="Laptop running with the lid closed" loading="lazy"></div>
       <div class="tile-body">
-      <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="meta-pills"><span class="mpill">Nov 2026</span><span class="mpill">11.8K+ views</span></span></div>
+      <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="meta-pills"><span class="mpill">11.8K+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(30px, 3.8vw, 48px)">How to control your Windows laptop remotely, even with the lid closed</h3>
         <p class="desc" style="max-width: 64ch">How I kept working on a group assignment from my phone during breaks at my part-time job, and the four steps to set it up yourself.</p>
@@ -1242,7 +1300,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <button class="tile post-c2 project c4 has-cover" type="button" data-project="thought-tokens" style="min-height: 300px">
       <div class="cover"><img src="assets/images/thoughts-tokens-cover.jpg" alt="Chat messages using more and more tokens next to a rising usage curve" loading="lazy"></div>
       <div class="tile-body">
-      <div class="project-top"><span class="label">Opinion · AI · Software engineering</span><span class="meta-pills"><span class="mpill">Nov 2026</span><span class="mpill">560+ views</span></span></div>
+      <div class="project-top"><span class="label">Opinion · AI · Software engineering</span><span class="meta-pills"><span class="mpill">560+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(28px, 3.2vw, 42px)">What if AI models are designed to maximize token consumption?</h3>
         <p class="desc" style="max-width: 66ch">Looking at the business models of OpenAI and Anthropic, and asking whether financial incentives could shape how AI models behave, the same way engagement shaped social media feeds.</p>
@@ -1252,7 +1310,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     </button>
   </div>
   <div class="more-li">
-    <a class="btn magnetic" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener"><svg class="li-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>More on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+    <a class="btn magnetic" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener"><svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>More on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
   </div>
   </section>
 
@@ -1265,12 +1323,14 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         <a class="email" href="mailto:patelvasukumar@gmail.com">patelvasukumar@gmail.com</a>
       </div>
       <div class="actions">
-        <button class="btn magnetic" type="button" id="copyEmail"><span class="btn-ico c-yellow"><svg class="copy-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>Copy email</button>
+        <button class="btn magnetic" type="button" id="copyEmail"><span class="btn-ico"><svg class="copy-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>Copy email</button>
       </div>
     </div>
-    <a class="tile c4" href="https://www.linkedin.com/in/vasukumar-patel/">
-      <span class="label-row"><span class="ico brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg></span><span class="label">LinkedIn</span></span>
-      <span class="big" style="font-size: 30px; line-height: 1.1">Connect with me on LinkedIn</span>
+    <a class="tile c4 row-tile" href="https://www.linkedin.com/in/vasukumar-patel/">
+      <div class="row-text">
+        <span class="label-row"><span class="ico brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg></span><span class="label">LinkedIn</span></span>
+        <span class="big" style="font-size: 30px; line-height: 1.1">Connect with me on LinkedIn</span>
+      </div>
       <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
     </a>
 
@@ -1282,21 +1342,24 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         <a class="btn ghost on-dark magnetic" href="https://github.com/patelvasukumar" target="_blank" rel="noopener"><span class="btn-ico c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
       </div>
     </div>
-    <button class="tile strong c2 save-tile" type="button" id="saveContact">
-      <span class="label-row"><span class="ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 10h4M15 14h3"/></svg></span><span class="label">Save my contact</span></span>
-      <span class="big" style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1">Add me to your contacts</span>
+    <button class="tile strong c2 save-tile row-tile" type="button" id="saveContact">
+      <div class="row-text">
+        <span class="label-row"><span class="ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 10h4M15 14h3"/></svg></span><span class="label">Save my contact</span></span>
+        <span class="big" style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1">Add me to your contacts</span>
+      </div>
       <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M19 8v6M16 11h6"></path></svg></span>
     </button>
-    <button class="tile accent c2 share-tile" type="button" id="shareProfile">
-      <span class="label-row"><span class="ico c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="label">Share profile</span></span>
-      <span class="big" style="font-size: 30px; line-height: 1.1" id="shareText">Share my portfolio with someone</span>
+    <button class="tile accent c2 share-tile row-tile" type="button" id="shareProfile">
+      <div class="row-text">
+        <span class="label-row"><span class="ico c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="label">Share profile</span></span>
+        <span class="big" style="font-size: 30px; line-height: 1.1" id="shareText">Share my portfolio with someone</span>
+      </div>
       <span class="arrow-circle" aria-hidden="true" style="background: var(--on-accent); color: var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg></span>
     </button>
     <div class="tile c4 qr-tile">
       <div class="qr-box" id="qrBox" role="img" aria-label="QR code that opens this website"></div>
       <div class="qr-text">
-        <span class="label-row"><span class="ico c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span class="label">Scan to visit</span></span>
-        <span class="sub" id="qrUrl"></span>
+        <span class="big qr-site" id="qrUrl"></span>
       </div>
     </div>
   </div>
@@ -1530,8 +1593,8 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     var REPO = { href: 'https://github.com/patelvasukumar/SharedFolder', text: 'View the code on GitHub' };
   var LI = { href: 'https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/', text: 'View on LinkedIn' };
   var BTN_ICON = {
-    gh: '<svg class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
-    li: '<svg class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>',
+    gh: '<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#ffffff" stroke="#d0d7de"/><g transform="translate(3.6 3.6) scale(.7)"><path fill="#111418" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></g></svg>',
+    li: '<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>',
     ext: '<svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
   };
   var DATA = {
@@ -2199,7 +2262,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   if (!box) return;
   document.body.appendChild(box);
   var big = box.querySelector('img'), closeBtn = box.querySelector('.gr-lightbox-close'), last = null;
-  var shots = document.querySelectorAll('#grades-tile .gr-shot');
+  var shots = document.querySelectorAll('#grades-tile .gr-shot, #certs-tile .gr-shot');
   function small(img) { return img.naturalWidth && img.clientWidth < img.naturalWidth - 8; }
   function mark() { shots.forEach(function (b) { b.classList.toggle('can-zoom', small(b.querySelector('img'))); }); }
   shots.forEach(function (b) {
@@ -2207,7 +2270,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     img.addEventListener('load', mark);
     b.addEventListener('click', function () {
       if (!small(img)) return;
-      last = b; big.src = img.src; big.alt = img.alt; box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus();
+      last = b; big.src = img.src; big.alt = img.alt; box.setAttribute('aria-label', img.alt + ', full size'); box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus();
     });
   });
   function close() { box.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
