@@ -780,6 +780,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 #view-contact #copyEmail:hover { background: #ffffff; border-color: #ffffff; color: #111418; }
 /* QR tile: only the website name */
 .qr-site { font-size: clamp(24px, 3vw, 36px); line-height: 1.1; overflow-wrap: anywhere; }
+
+/* Pills next to the Skills & tools and Grades labels */
+.label-pill { display: inline-block; margin-left: 10px; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; vertical-align: middle; }
+.skills-tile > .label, .grades-tile > .label { padding-right: 54px; line-height: 2.2; }
+@media (max-width: 560px) { .grades-tile > .label .label-pill { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -852,7 +857,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
           <a class="stat-note stat-go" href="#posts" data-open="post-remote" tabindex="-1">on my most popular post <span class="stat-arrow" aria-label="Read my popular thoughts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
         </div>
         <div class="stat-slide c-purple" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
-          <span class="big stat-num"><span id="skillCount">180</span></span>
+          <span class="big stat-num"><span id="skillCount">200</span><span class="stat-plus">+</span></span>
           <span class="stat-pill"><i></i>Skills</span>
           <a class="stat-note stat-go" href="#skills-tile" tabindex="-1">across hardware and software <span class="stat-arrow" aria-label="See all my skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
         </div>
@@ -927,7 +932,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </div>
     </div>
     <div class="tile c4 skills-tile no-tilt is-min" id="skills-tile" data-min-name="skills and tools">
-      <span class="label">Skills &amp; tools</span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+      <span class="label">Skills &amp; tools <span class="label-pill">200+</span></span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="skill-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="skillSearch" placeholder="Search skills" aria-label="Search skills" autocomplete="off"><span class="skill-none" id="skillNone" hidden>No matching skills</span></div>
       <div class="skill-grid">
         <div class="skill-group">
@@ -985,7 +990,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </div>
     </div>
     <div class="tile c4 grades-tile no-tilt is-min" id="grades-tile" data-min-name="grades">
-      <span class="label">Grades</span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand grades"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+      <span class="label">Grades <span class="label-pill">★ Dean’s List in all levels</span></span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand grades"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="gr-lightbox" id="grLightbox" role="dialog" aria-modal="true" aria-label="Grades, full size" hidden><button class="gr-lightbox-close" type="button" aria-label="Close">&times;</button><div class="gr-lightbox-scroll"><img alt=""></div></div>
       <div class="gr-stack">
         <div class="gr-card lv1">
@@ -2086,8 +2091,6 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 
   var statTile = document.getElementById('statTile');
   if (statTile) {
-    var nSk = document.querySelectorAll('.skill-chips .chip').length;
-    document.getElementById('skillCount').textContent = nSk;
     var slides = statTile.querySelectorAll('.stat-slide'), dots = statTile.querySelectorAll('.stat-dots button');
     var pauseBtn = document.getElementById('statPause'), si = 0, hover = false, stopped = reduce, timer = null;
     function setPaused(v) { stopped = v; statTile.classList.toggle('paused', v); pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.setAttribute('aria-label', v ? 'Play rotating stats' : 'Pause rotating stats'); }
