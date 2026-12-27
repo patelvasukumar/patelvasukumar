@@ -828,6 +828,8 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .mbox-arrow:focus-visible, .mbox-dots button:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; }
 .mbox-stage { border-radius: 14px; overflow: hidden; background: #ffffff; height: clamp(220px, 44vh, 420px); display: grid; place-items: center; touch-action: pan-y; }
 .mbox-vid .mbox-stage { background: #000000; height: clamp(240px, 56vh, 540px); }
+.mbox-stage { position: relative; }
+.mbox-stage > a, .mbox-stage > video { position: absolute; inset: 0; }
 .mbox-stage a { display: block; width: 100%; height: 100%; }
 .mbox-stage img, .mbox-stage video { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
 .mbox-dots { display: flex; justify-content: center; gap: 7px; }
@@ -2232,7 +2234,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
-  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVidBox').textContent = ''; if (lastBtn) lastBtn.focus(); });
+  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; if (!dlg.open) document.querySelectorAll('#dlgVidBox video').forEach(function (v) { v.pause(); }); if (lastBtn) lastBtn.focus(); });
 
     var cats = document.querySelectorAll('.cat');
   cats.forEach(function (cat) {
