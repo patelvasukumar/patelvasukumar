@@ -808,6 +808,35 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .ct-impl-actions { gap: 10px; }
 .ct-impl-head .btn:hover .btn-ico { transform: none; }
 .ct-impl video { display: block; width: 100%; max-height: 520px; background: #000; border-radius: 14px; object-fit: contain; }
+
+/* Project pop-up: image and video sliders in their own bold boxes */
+.mbox { --mb: #2563eb; --mb2: #1e3a8a; display: grid; gap: 12px; padding: 14px; border-radius: 20px; color: #ffffff;
+  background: linear-gradient(135deg, var(--mb), var(--mb2)); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--mb2) 90%, #000); }
+.mbox[hidden] { display: none; }
+.mbox.mbox-vid { --mb: #8b5cf6; --mb2: #5b21b6; }
+.mbox-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; min-height: 38px; }
+.mbox-nav { margin-left: auto; }
+.mbox-head h4 { margin: 0; display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 120px; font-family: var(--font-display); font-size: 17px; line-height: 1.3; color: #ffffff; }
+.mbox-ico { width: 30px; height: 30px; flex: none; border-radius: 9px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.18); }
+.mbox-ico svg { width: 16px; height: 16px; }
+.mbox-nav { display: flex; align-items: center; gap: 8px; flex: none; }
+.mbox-count { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.85); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.mbox-arrow { width: 36px; height: 36px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: #ffffff; color: var(--mb2); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6); transition: transform 160ms ease; }
+.mbox-arrow svg { width: 17px; height: 17px; }
+.mbox-arrow:hover { transform: scale(1.08); }
+.mbox-arrow:focus-visible, .mbox-dots button:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; }
+.mbox-stage { border-radius: 14px; overflow: hidden; background: #ffffff; height: clamp(220px, 44vh, 420px); display: grid; place-items: center; touch-action: pan-y; }
+.mbox-vid .mbox-stage { background: #000000; height: clamp(240px, 56vh, 540px); }
+.mbox-stage a { display: block; width: 100%; height: 100%; }
+.mbox-stage img, .mbox-stage video { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.mbox-dots { display: flex; justify-content: center; gap: 7px; }
+.mbox-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; background: rgba(255, 255, 255, 0.4); transition: width 200ms ease, background 200ms ease; }
+.mbox-dots button[aria-current="true"] { width: 22px; background: #ffffff; }
+#dlg #dlgImgBox, #dlg #dlgVidBox { order: 1; }
+@media (min-width: 960px) { #dlg .mbox { flex: none; } }
+@media (max-width: 560px) { .mbox-count { display: none; } .mbox-head h4 { font-size: 15px; gap: 8px; } .mbox-ico { width: 26px; height: 26px; } .mbox { padding: 12px; } }
+@media (max-width: 959px) { .mbox-stage { height: auto; aspect-ratio: 4 / 3; } .mbox-vid .mbox-stage { height: auto; aspect-ratio: 1 / 1; max-height: 70vh; } }
 </style>
 </head>
 <body>
@@ -1441,9 +1470,8 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     </div>
     <div class="dlg-grid">
       <div class="dlg-media" id="dlgMedia">
-        <figure class="dlg-figure" id="dlgFigure" hidden><a id="dlgImgLink" href="#" target="_blank" rel="noopener"><img id="dlgImg" alt=""></a><figcaption>Click the image to open it full size.</figcaption></figure>
-        <div id="dlgVideos" class="video-list"></div>
-        <div id="dlgGallery" class="dlg-gallery" hidden></div>
+        <section id="dlgImgBox" class="mbox mbox-img" aria-label="Images" hidden></section>
+        <section id="dlgVidBox" class="mbox mbox-vid" aria-label="Videos" hidden></section>
         <div id="dlgEmbed" class="embed-wrap" hidden></div>
       </div>
       <div class="dlg-info" id="dlgInfo">
@@ -1639,11 +1667,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   };
   var DATA = {
     library: {
-      image: 'assets/images/library-cover.jpg',
-      videos: [{ label: 'Short film: from one of the first compilers to my library app', src: 'assets/video/library-regex-story.mp4', poster: 'assets/images/library-poster.jpg' }],
+      image: 'assets/images/library-cover.jpg', imageCaption: 'Main screen',
+      videos: [{ label: 'Short film: compilers, regex and my library app', src: 'assets/video/library-regex-story.mp4', poster: 'assets/images/library-poster.jpg' }],
       gallery: [
-        { src: 'assets/images/library-regex-check.jpg', caption: 'Input check with regex: IA10 is not a full item ID, so nothing is saved.' },
-        { src: 'assets/images/library-unpaid-fine.jpg', caption: 'Unpaid fine rule: PA1001 owes $75.00, so the app does not give another book.' },
+        { src: 'assets/images/library-regex-check.jpg', caption: 'Input check with regex' },
+        { src: 'assets/images/library-unpaid-fine.jpg', caption: 'Unpaid fine rule' },
         { src: 'assets/images/library-class-diagram.jpg', caption: 'Class diagram' }
       ],
       meta: 'Desktop Application · C++17 · Qt 6 · Regex', title: 'Public Library Management System: C++ Desktop App with Regex Input Checks',
@@ -1751,7 +1779,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     },
     vayu: {
       tabs: [{ id: 'vayu', label: 'Vayu app' }, { id: 'vayudocker', label: 'Vayu in Docker' }],
-      image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the tunnel explained and the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
+      image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Vayu: Live Physics Simulation with Three Clients',
       desc: 'A small physics simulation. Each “bouncer” is a ball in a 500 × 500 frame: gravity pulls it down, it bounces, and it loses speed until it stops. The server moves every bouncer once a second, and three different clients show the same simulation live.',
       sections: [
@@ -1785,7 +1813,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     },
     vayudocker: {
       tabs: [{ id: 'vayu', label: 'Vayu app' }, { id: 'vayudocker', label: 'Vayu in Docker' }],
-      videos: [{ label: 'Short film: Vayu in Docker, so it runs on any machine', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
+      videos: [{ label: 'Short film: Vayu in Docker', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
       meta: 'Full-Stack Web Development · Docker', title: 'Vayu in Docker: Run It on Any Computer',
       desc: 'ngrok shared Vayu from my laptop, but when the laptop closed, the app was gone. Now anyone can run the whole app, with its database, on their own computer with one command.',
       sections: [
@@ -2044,6 +2072,78 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   };
   var dlg = document.getElementById('dlg');
   var lastBtn = null;
+  /* Images and videos: one item at a time, with < > buttons */
+  var IMG_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>';
+  var VID_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  function mediaSlider(box, items, kind, title, alt) {
+    box.textContent = '';
+    box.hidden = !items.length;
+    if (!items.length) return;
+    var many = items.length > 1, i = 0;
+    var head = document.createElement('div'); head.className = 'mbox-head';
+    var h = document.createElement('h4');
+    var hi = document.createElement('span'); hi.className = 'mbox-ico'; hi.setAttribute('aria-hidden', 'true'); hi.innerHTML = kind === 'img' ? IMG_ICO : VID_ICO;
+    var ht = document.createElement('span'); ht.className = 'mbox-title';
+    h.appendChild(hi); h.appendChild(ht);
+    var count = document.createElement('span'); count.className = 'mbox-count';
+    var nav = document.createElement('div'); nav.className = 'mbox-nav';
+    function arrow(cls, label, svg, step) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mbox-arrow ' + cls;
+      bt.setAttribute('aria-label', label); bt.innerHTML = svg;
+      bt.addEventListener('click', function () { show(i + step); });
+      return bt;
+    }
+    head.appendChild(h);
+    if (many) { nav.appendChild(count); nav.appendChild(arrow('prev', 'Previous ' + (kind === 'img' ? 'image' : 'video'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', -1)); nav.appendChild(arrow('next', 'Next ' + (kind === 'img' ? 'image' : 'video'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', 1)); head.appendChild(nav); }
+    var stage = document.createElement('div'); stage.className = 'mbox-stage';
+    var dots = document.createElement('div'); dots.className = 'mbox-dots';
+    if (many) items.forEach(function (_, k) {
+      var dt = document.createElement('button'); dt.type = 'button';
+      dt.setAttribute('aria-label', (kind === 'img' ? 'Image ' : 'Video ') + (k + 1));
+      dt.addEventListener('click', function () { show(k); });
+      dots.appendChild(dt);
+    });
+    function show(n) {
+      i = (n + items.length) % items.length;
+      stage.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      stage.textContent = '';
+      var it = items[i];
+      if (kind === 'img') {
+        var a = document.createElement('a'); a.href = it.src; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Open the image full size'); a.draggable = false;
+        var im = document.createElement('img'); im.src = it.src; im.alt = it.caption || alt; im.draggable = false;
+        a.appendChild(im); stage.appendChild(a);
+      } else {
+        var vd = document.createElement('video');
+        vd.controls = true; vd.preload = 'none'; vd.playsInline = true;
+        if (it.poster) vd.poster = it.poster;
+        vd.src = it.src; stage.appendChild(vd);
+      }
+      ht.textContent = it.caption || title;
+      count.textContent = (i + 1) + ' / ' + items.length;
+      [].forEach.call(dots.children, function (dt, k) { dt.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    box.appendChild(head); box.appendChild(stage);
+    if (many) box.appendChild(dots);
+    if (many) {
+      box.onkeydown = function (e) {
+        if (e.target.tagName === 'VIDEO') return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      };
+      if (kind === 'img') {
+        var x0 = null;
+        stage.onpointerdown = function (e) { x0 = e.clientX; delete stage.dataset.swiped; };
+        stage.onpointerup = function (e) {
+          if (x0 === null) return;
+          var dx = e.clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) { stage.dataset.swiped = '1'; show(i + (dx < 0 ? 1 : -1)); }
+        };
+        stage.onclick = function (e) { if (stage.dataset.swiped) { e.preventDefault(); delete stage.dataset.swiped; } };
+      }
+    } else { box.onkeydown = null; }
+    show(0);
+  }
   function fill(id) {
     var d = DATA[id];
     var tb = document.getElementById('dlgTabs'); tb.textContent = '';
@@ -2087,37 +2187,12 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     (d.links || []).forEach(function (l) { linkBtn(l, true); });
     if (d.link2) linkBtn(d.link2, true);
     lk.hidden = !lk.children.length;
-    var fig = document.getElementById('dlgFigure');
-    if (d.image) {
-      document.getElementById('dlgImg').src = d.image;
-      document.getElementById('dlgImg').alt = d.title;
-      document.getElementById('dlgImgLink').href = d.image;
-      fig.hidden = false;
-    } else { fig.hidden = true; }
-    var vl = document.getElementById('dlgVideos'); vl.textContent = '';
-    (d.videos || []).forEach(function (v) {
-      var box = document.createElement('div'); box.className = 'video-item';
-      if (v.label) { var h = document.createElement('h4'); h.textContent = v.label; box.appendChild(h); }
-      var vid = document.createElement('video');
-      vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-      if (v.poster) vid.poster = v.poster;
-      vid.src = v.src;
-      box.appendChild(vid); vl.appendChild(box);
-    });
-    var gl = document.getElementById('dlgGallery'); gl.textContent = '';
-    var gal = d.gallery || [];
-    if (gal.length) {
-      var gh = document.createElement('h4'); gh.textContent = 'Screenshots'; gl.appendChild(gh);
-      gal.forEach(function (g) {
-        var f = document.createElement('figure'), a = document.createElement('a'), im = document.createElement('img');
-        a.href = g.src; a.target = '_blank'; a.rel = 'noopener';
-        im.src = g.src; im.alt = g.caption || d.title; im.loading = 'lazy';
-        a.appendChild(im); f.appendChild(a);
-        if (g.caption) { var c = document.createElement('figcaption'); c.textContent = g.caption; f.appendChild(c); }
-        gl.appendChild(f);
-      });
-    }
-    gl.hidden = !gal.length;
+    var imgs = [];
+    if (d.image) imgs.push({ src: d.image, caption: d.imageCaption || '' });
+    (d.gallery || []).forEach(function (g) { imgs.push({ src: g.src, caption: g.caption || '' }); });
+    var vids = (d.videos || []).map(function (v) { return { src: v.src, poster: v.poster, caption: v.label || '' }; });
+    mediaSlider(document.getElementById('dlgImgBox'), imgs, 'img', 'Images', d.title);
+    mediaSlider(document.getElementById('dlgVidBox'), vids, 'vid', 'Videos', d.title);
     var em = document.getElementById('dlgEmbed'); em.textContent = '';
     var list = d.embeds || (d.embed ? [{ label: '', src: d.embed }] : []);
     list.forEach(function (v) {
@@ -2128,7 +2203,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       box.appendChild(f); em.appendChild(box);
     });
     em.hidden = !list.length;
-    dlg.classList.toggle('no-media', fig.hidden && !(d.videos || []).length && !list.length && !gal.length);
+    dlg.classList.toggle('no-media', !imgs.length && !vids.length && !list.length);
     dlg.scrollTop = 0; document.getElementById('dlgMedia').scrollTop = 0; document.getElementById('dlgInfo').scrollTop = 0;
   }
   projects.forEach(function (p) {
@@ -2157,7 +2232,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
-  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVideos').textContent = ''; if (lastBtn) lastBtn.focus(); });
+  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; document.getElementById('dlgVidBox').textContent = ''; if (lastBtn) lastBtn.focus(); });
 
     var cats = document.querySelectorAll('.cat');
   cats.forEach(function (cat) {
