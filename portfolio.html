@@ -888,6 +888,24 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 
 .gpa-latest { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, 0.2); color: inherit; }
 .gpa-latest b { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* GitHub Actions certificate */
+.gr-card.ct-gha { --lv: #1f883d; }
+.ct-logo.ct-logo-gha { display: grid; place-items: center; background: #ffffff; }
+.ct-logo.ct-logo-gha img { width: 26px; height: 26px; display: block; }
+.ct-head .ct-logo.ct-logo-gha img { width: 30px; height: 30px; }
+.feat-ico.feat-ico-gha { left: 184px; background: #ffffff; box-shadow: 0 0 0 4px color-mix(in srgb, #1b1f24 18%, var(--tile)), 0 12px 20px -12px rgba(17, 20, 24, 0.55); }
+.feat-ico.feat-ico-gha img { width: 34px; height: 34px; display: block; }
+.feat-card:hover .feat-ico.feat-ico-gha { box-shadow: 0 0 0 4px color-mix(in srgb, #1b1f24 28%, var(--tile)), 0 14px 22px -12px rgba(17, 20, 24, 0.6); }
+.bar-ico.bar-ico-gha, .bar:hover .bar-ico.bar-ico-gha { background: #ffffff; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #1b1f24 22%, transparent); }
+.bar-ico.bar-ico-gha img { width: 30px; height: 30px; display: block; }
+@media (max-width: 560px) {
+  .bar-icos:has(> .bar-ico:nth-child(3)) { display: grid; grid-template-columns: repeat(2, 27px); gap: 4px; }
+  .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico { width: 27px; height: 27px; border-radius: 8px; }
+  .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico svg { width: 15px; height: 15px; }
+  .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico.bar-ico-azure img { width: 18px; height: 18px; }
+  .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico.bar-ico-gha img { width: 21px; height: 21px; }
+}
 </style>
 </head>
 <body>
@@ -1021,6 +1039,39 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="tile c4 certs-tile no-tilt" id="certs-tile" data-min-name="certificates">
       <span class="label">Certificates</span><button class="tile-min" type="button" aria-expanded="true" aria-label="Minimize certificates"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="gr-stack">
+        <div class="gr-card ct-card ct-gha ct-acc">
+          <button class="ct-head" type="button" id="ct-head-gha" aria-expanded="false" aria-controls="ct-body-gha"><span class="ct-logo ct-logo-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="ct-head-text"><span class="ct-head-title">Learning GitHub Actions</span><span class="ct-head-skills"><span class="ct-head-skill">GitHub</span><span class="ct-head-skill">CI/CD</span></span></span><span class="ct-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="ct-body" id="ct-body-gha" role="region" aria-labelledby="ct-head-gha" inert>
+            <div class="ct-body-in">
+              <div class="ct-grid">
+              <div class="ct-info">
+                <ul class="ct-points">
+                  <li><span class="ct-pi pi-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>A smart home for your code: an event, like a push, starts a workflow. The workflow is one YAML file in .github/workflows that lists everything that should happen.</span></li>
+                  <li><span class="ct-pi pi-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span>Jobs are parts of the routine, like one that tests and one that builds. They run at the same time unless one has to wait, and each step is one instruction, like mvn test.</span></li>
+                  <li><span class="ct-pi pi-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span>The runner is a clean computer from GitHub that starts fresh for every job, so "it works on my laptop" is no longer enough.</span></li>
+                  <li><span class="ct-pi pi-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M14 9l2 2"/></svg></span><span>Passwords go in GitHub Secrets, never in the YAML file. And a green check only means the tests passed: if they check nothing, it is still green.</span></li>
+                </ul>
+                <div class="actions ct-actions">
+                  <a class="btn" href="https://www.linkedin.com/learning/certificates/fba39a4315e11c84bd28cc65a408361fb2a1271e9737d424a2826939efd23dc8/" target="_blank" rel="noopener"><svg class="btn-ico ct-award" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.6L7 22l5-3 5 3-1.6-8.4" fill="#ef4444"/><circle cx="12" cy="9" r="6.5" fill="#f59e0b"/><circle cx="12" cy="9" r="3.6" fill="#fde68a"/></svg>Show credential</a>
+                  <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7543919331869442048/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read my post</a>
+                </div>
+              </div>
+              <button class="gr-shot ct-shot" type="button" aria-label="Open the certificate full size"><img src="assets/images/certificates/github-actions.jpg" alt="Learning GitHub Actions certificate of completion" width="1280" height="989" loading="lazy" draggable="false"></button>
+              <div class="ct-impl">
+                <div class="ct-impl-head">
+                  <h5>Real-life implementation: Vayu with GitHub Actions</h5>
+                  <div class="actions ct-impl-actions">
+                    <a class="btn ghost" href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#ffffff" stroke="#d0d7de"/><g transform="translate(3.6 3.6) scale(.7)"><path fill="#111418" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></g></svg>View the code on GitHub</a>
+                    <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read the post on LinkedIn</a>
+                    <button class="btn" type="button" id="openVayuCI"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M14 3h7v7M21 3l-8.5 8.5"/></svg>Open the project</button>
+                  </div>
+                </div>
+                <video controls preload="none" playsinline poster="assets/images/vayu-github-actions-poster.jpg" src="assets/video/vayu-github-actions.mp4" aria-label="Short film: Vayu with GitHub Actions"></video>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="gr-card ct-card ct-azure ct-acc">
           <button class="ct-head" type="button" id="ct-head-azure" aria-expanded="false" aria-controls="ct-body-azure"><span class="ct-logo ct-logo-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="ct-head-text"><span class="ct-head-title">Microsoft Azure Essentials</span><span class="ct-head-skills"><span class="ct-head-skill">Microsoft Azure</span></span></span><span class="ct-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="ct-body" id="ct-body-azure" role="region" aria-labelledby="ct-head-azure" inert>
@@ -1131,7 +1182,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         </div>
         <div class="skill-group">
           <h4>Software &amp; Platforms</h4>
-          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Microsoft Azure</span><span class="chip">Azure CLI</span><span class="chip">SSH</span><span class="chip">Caddy</span></div>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Microsoft Azure</span><span class="chip">Azure CLI</span><span class="chip">SSH</span><span class="chip">Caddy</span><span class="chip">CI/CD</span></div>
         </div>
         <div class="skill-group">
           <h4>Build, Test &amp; Debug</h4>
@@ -1197,7 +1248,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </button>
       <button class="feat-card project" type="button" data-project="vayu">
         <span class="feat-img"><img src="assets/images/vayu-cover.jpg" alt="Vayu" loading="lazy"></span>
-        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="feat-ico feat-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="feat-ico feat-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="feat-ico feat-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="feat-ico feat-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="feat-ico feat-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span>
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Vayu</span>
         </span>
@@ -1371,7 +1422,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="vayu">
         <span class="bar-img "><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></span>
-        <span class="bar-icos"><span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="bar-ico bar-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="bar-ico bar-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span></span>
+        <span class="bar-icos"><span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="bar-ico bar-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="bar-ico bar-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="bar-ico bar-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span></span>
         <span class="bar-title">Vayu: Live Physics Simulation</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1873,7 +1924,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7539871481833431040/', text: 'Open the post on LinkedIn' }
     },
     vayu: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
       image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Vayu: Live Physics Simulation with Three Clients',
       desc: 'A small physics simulation. Each “bouncer” is a ball in a 500 × 500 frame: gravity pulls it down, it bounces, and it loses speed until it stops. The server moves every bouncer once a second, and three different clients show the same simulation live.',
@@ -1907,7 +1958,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/', text: 'Open the post on LinkedIn' }
     },
     vayudocker: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
       videos: [{ label: 'Short film: Vayu in Docker', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
       meta: 'Full-Stack Web Development · Docker', title: 'Vayu in Docker: Run It on Any Computer',
       desc: 'ngrok shared Vayu from my laptop, but when the laptop closed, the app was gone. Now anyone can run the whole app, with its database, on their own computer with one command.',
@@ -1938,7 +1989,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/', text: 'Open the post on LinkedIn' }
     },
     vayuazure: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
       videos: [{ label: 'Short film: Vayu on Azure', src: 'assets/video/vayu-azure.mp4', poster: 'assets/images/vayu-azure-poster.jpg' }],
       meta: 'Full-Stack Web Development · Microsoft Azure', title: 'Vayu on Azure: Keep It Online When the Laptop Is Closed',
       desc: 'ngrok shared Vayu from my laptop and Docker packed the whole setup, but when the lid closed, the link was dead. So I put Vayu on a Linux server in Azure: with Wi-Fi off on my phone and my laptop closed, the ball was still bouncing.',
@@ -1969,6 +2020,37 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       tags: ['Microsoft Azure', 'Azure CLI', 'Linux VM', 'SSH', 'Docker Compose', 'Caddy', 'HTTPS', 'DNS'],
       link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7543114133618184192/', text: 'Open the post on LinkedIn' }
+    },
+    vayuci: {
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
+      videos: [{ label: 'Short film: Vayu with GitHub Actions', src: 'assets/video/vayu-github-actions.mp4', poster: 'assets/images/vayu-github-actions-poster.jpg' }],
+      meta: 'Full-Stack Web Development · GitHub Actions', title: 'Vayu with GitHub Actions: Catch a Bug in 14 Seconds',
+      desc: 'After every change, I still tested Vayu by hand, and if I forgot, nobody would know. Now one small file makes GitHub test it on every push. To prove it works, I broke the app on purpose: 14 seconds later the check was red, and the bug never reached the main branch.',
+      sections: [
+        { title: 'One small file', items: [
+          'The workflow lives in .github/workflows/test.yml. GitHub finds it by itself, so nothing has to be installed.',
+          'It starts on every push and on every pull request.'
+        ] },
+        { title: 'Two jobs', items: [
+          'Job 1 runs the 17 JUnit tests with mvn test on a clean GitHub runner, not on my laptop.',
+          'Job 2 builds the Docker image, starts the app with its database and asks it one question with curl. If the app does not answer, the check turns red.'
+        ] },
+        { title: 'Passwords stay out of the file', items: [
+          'The database password is saved in GitHub Secrets. The workflow only names it.'
+        ] },
+        { title: 'Breaking it on purpose', items: [
+          'On a new branch, I changed gravity from 1 to -1, and the balls fell up.',
+          'I opened a pull request: 14 seconds later it was red, 10 of 17 tests failed, and the bug never reached main.',
+          'If a change like that stays green, the tests are missing something.'
+        ] },
+        { title: 'Next: CD', items: [
+          'This is continuous integration. The next step is continuous delivery: when everything is green, GitHub sends the new version to the server by itself.'
+        ] }
+      ],
+      quote: 'I trust the green check now, because I saw the red one.',
+      tags: ['GitHub Actions', 'CI/CD', 'YAML', 'Maven', 'JUnit 5', 'Docker', 'GitHub Secrets', 'Pull requests'],
+      link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/', text: 'Open the post on LinkedIn' }
     },
     karma: {
       image: 'assets/images/karma-compiler.png',
@@ -2362,6 +2444,17 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     lastBtn = openVA;
     fill('vayuazure');
     var pr = openVA.getBoundingClientRect();
+    dlg.classList.toggle('popping', !reduce);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    var dr = dlg.getBoundingClientRect();
+    dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
+    dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
+  });
+  var openVC = document.getElementById('openVayuCI');
+  if (openVC) openVC.addEventListener('click', function () {
+    lastBtn = openVC;
+    fill('vayuci');
+    var pr = openVC.getBoundingClientRect();
     dlg.classList.toggle('popping', !reduce);
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     var dr = dlg.getBoundingClientRect();
