@@ -981,6 +981,74 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   .gr-all-top h3 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-slides > .is-on { animation: none; } }
+
+/* Project Janus: README tab */
+.readme-wrap[hidden] { display: none !important; }
+@media (min-width: 761px) { #dlg.is-readme .dlg-info { max-width: 900px; width: 100%; margin: 0 auto; } }
+.rd { display: grid; gap: 14px; font-size: 15.5px; line-height: 1.6; }
+.rd > *, .rd-part-body > * { margin: 0; }
+.rd img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
+.rd-banner { width: 100%; border: 1px solid var(--line); }
+.rd-lead { font-size: 16.5px; }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-chips span { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: color-mix(in srgb, #0e7c66 14%, transparent); color: color-mix(in srgb, #0e7c66 75%, var(--text)); }
+.rd-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-links a { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color 200ms ease, color 200ms ease; }
+.rd-links a:hover { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.rd h2 { margin-top: 10px; font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.rd h4 { margin-top: 8px; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.rd ul, .rd ol { padding-left: 22px; display: grid; gap: 4px; }
+.rd a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 3px; }
+.rd code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--bg); }
+.rd pre { overflow-x: auto; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); line-height: 1.5; }
+.rd pre code { padding: 0; background: none; font-size: 13.5px; }
+.rd-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.rd-scroll table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.rd-scroll th, .rd-scroll td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.rd-scroll th { background: var(--bg); font-weight: 700; white-space: nowrap; }
+.rd-scroll tr:last-child td { border-bottom: 0; }
+.rd-photos table { width: 100%; border-collapse: separate; border-spacing: 12px; margin: -12px; width: calc(100% + 24px); table-layout: fixed; }
+.rd-photos td { vertical-align: top; font-size: 14px; color: var(--muted); }
+.rd-photos td b { color: var(--text); }
+.rd-photos img { width: 100%; margin-bottom: 6px; border: 1px solid var(--line); }
+.rd-diagram img { margin: 0 auto; max-height: 640px; width: auto; padding: 8px; background: #ffffff; border: 1px solid var(--line); }
+.rd-parts { display: grid; gap: 10px; }
+.rd-part { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); overflow: hidden; }
+.rd-part > summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 13px 14px 13px 18px; transition: background-color 200ms ease; }
+.rd-part > summary::-webkit-details-marker { display: none; }
+.rd-part > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.rd-part > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px; }
+.rd-part-t { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.rd-part-s { flex: 1 1 160px; color: var(--muted); font-size: 14px; }
+.rd-chev { margin-left: auto; width: 32px; height: 32px; flex: none; border-radius: 999px; display: grid; place-items: center; background: var(--tile); transition: transform 300ms ease, background-color 200ms ease, color 200ms ease; }
+.rd-chev svg { width: 17px; height: 17px; }
+.rd-part[open] > summary .rd-chev { transform: rotate(180deg); background: var(--accent); color: var(--on-accent); }
+.rd-part-body { display: grid; gap: 12px; padding: 4px 18px 16px; border-top: 1px solid var(--line); padding-top: 14px; background: var(--tile); }
+.rd-close { display: flex; width: max-content; margin: 4px auto 0; }
+@media (max-width: 560px) {
+  .rd { font-size: 15px; }
+  .rd-photos table, .rd-photos tbody, .rd-photos tr, .rd-photos td { display: block; width: 100%; margin: 0; }
+  .rd-photos td { margin-bottom: 14px; }
+  .rd-part > summary { padding: 12px 12px 12px 14px; }
+  .rd-part-body { padding: 12px 12px 14px; }
+}
+
+/* README tabs: extra pieces for Vayu, and tabs that scroll on phones */
+.rd h3 { margin-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; scroll-margin-top: 12px; }
+.rd h4 { scroll-margin-top: 12px; }
+.rd-diagram.rd-wide img { max-height: none; width: 100%; }
+.rd-video video { display: block; width: 100%; max-height: 70vh; border-radius: 12px; background: #000; }
+.dlg-top > div:first-child { flex: 1 1 auto; min-width: 0; }
+.rd, .rd-part-body { grid-template-columns: minmax(0, 1fr); }
+.rd > *, .rd-part-body > * { min-width: 0; }
+.rd ul, .rd ol { grid-template-columns: minmax(0, 1fr); }
+.rd li, .rd p { min-width: 0; overflow-wrap: anywhere; }
+.rd p > code, .rd li > code { overflow-wrap: anywhere; }
+.rd td code, .rd th code { white-space: nowrap; }
+@media (max-width: 560px) {
+  .dlg-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .dlg-tabs::-webkit-scrollbar { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1755,6 +1823,1252 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="feat-all-grid" id="featAllGrid"></div>
   </div>
 </dialog>
+<template id="tpl-vayu-readme">
+<div class="rd">
+<div class="rd-chips"><span>Java · Jakarta EE 10</span><span>React 19</span><span>JavaFX mobile</span><span>Docker + Kubernetes</span><span>Tested by GitHub Actions</span></div>
+<p class="rd-links"><a href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener">Code on GitHub</a><a href="https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml" target="_blank" rel="noopener">GitHub Actions runs</a></p>
+<p>Vayu is a full-stack Java project built around a small physics simulation. Each <strong>bouncer</strong> is a ball inside a 500 × 500 frame: gravity pulls it down, it bounces off the floor and ceiling, and it loses a little speed on every bounce until it comes to rest.</p>
+<p>The server moves every bouncer once a second and saves the new state to the database. Three different clients show the same simulation live:</p>
+<ul>
+<li>a <strong>JSF web app</strong> for managing bouncers and user accounts</li>
+<li>a <strong>React live view</strong> that animates the bouncers on a canvas</li>
+<li>a <strong>JavaFX mobile app</strong> for Android, iOS and desktop from one code base</li>
+</ul>
+<p>The application is secured with Jakarta Security (database users, hashed passwords, three roles), available in <strong>English, Hindi and Vietnamese</strong>, and can be shared over the internet straight from a laptop through an <strong>ngrok tunnel</strong>. It runs with one command in <strong>Docker</strong>, runs on <strong>Kubernetes</strong>, and <strong>GitHub Actions</strong> tests every push to the main branch.</p>
+<p><img loading="lazy" alt="Architecture" src="assets/images/vayu/readme/architecture.jpg"></p>
+<h2>Read more</h2><p><b>Click a title to open it.</b> Each part has a <b>Close</b> button at the end.</p>
+<div class="rd-parts">
+<details class="rd-part" id="rdv-demo"><summary><span class="rd-part-t">1. Demo</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-video"><video controls preload="none" playsinline poster="assets/images/vayu-cover.jpg" src="assets/video/vayu-demo.mp4" aria-label="Vayu demo video"></video></div></div></details>
+<details class="rd-part" id="rdv-team"><summary><span class="rd-part-t">2. Team</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
+<li>Vasu</li>
+<li>Lam</li>
+<li>Kavya</li>
+</ul></div></details>
+<details class="rd-part" id="rdv-features"><summary><span class="rd-part-t">3. Features</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
+<li><strong>Server-side simulation</strong>: an EJB timer (<code>AdvanceTime</code>) runs every second and calls <code>Bouncer.timeStep()</code> on every bouncer. Gravity adds 1 to the vertical speed, speed is capped at ±10, and each bounce takes 1 off the speed.</li>
+<li><strong>RESTful API</strong>: full CRUD on <code>/resources/bouncers</code> in JSON, including PATCH for partial updates and proper status codes (201 with a <code>Location</code> header, 400, 404, 405).</li>
+<li><strong>JSF pages</strong>: create, view, edit and list bouncers, plus separate user administration pages for admins.</li>
+<li><strong>React live view</strong>: signs in with Basic authentication, polls the API every 500 ms and animates the bouncers smoothly on a canvas. Bouncers can be created, edited and deleted from the same page. React and Babel load in the browser, so there is no Node build step.</li>
+<li><strong>Mobile client</strong>: a JavaFX app built with GluonFX. It signs in, polls the API every second and shows the bouncers as an animated preview and as a list.</li>
+<li><strong>Security</strong>: users live in the <code>APPUSER</code> table with PBKDF2-hashed passwords and are checked by a database identity store. Access depends on the user's group (see <a href="#rdv-roles">Roles</a>). A default <code>admin</code> account is created on first start.</li>
+<li><strong>Three languages</strong>: English, Hindi and Vietnamese through resource bundles, with a language selector on the home page.</li>
+<li><strong>Survives a database restart</strong>: if the database is not reachable, <code>AdvanceTime</code> writes "Database is not ready. Trying again in one second." to the log and tries again, so the simulation continues by itself when the database is back.</li>
+<li><strong>Tests</strong>: 17 JUnit tests for the movement rules and 15 Selenium browser tests for the pages, the access rules and the language selector.</li>
+</ul></div></details>
+<details class="rd-part" id="rdv-tech-stack"><summary><span class="rd-part-t">4. Tech stack</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td>Jakarta EE 10 on GlassFish 7: EJB, JPA, JAX-RS, CDI, Bean Validation, Jakarta Security</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL 17 in Docker and Kubernetes, or the default GlassFish database without Docker. The app uses <code>java:comp/DefaultDataSource</code> in both cases, and the tables are created on first deploy</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>Jakarta Faces (Facelets) and React 19 (JSX compiled in the browser by Babel)</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>JavaFX 21 and GluonFX for native Android and iOS builds</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>JUnit 5 and Selenium 4 with Chrome</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Maven, NetBeans</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Docker (two-stage image) and Docker Compose</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Kubernetes: Deployment, StatefulSet, Services, Secret, persistent volume, readiness probes, memory limits</td>
+</tr>
+<tr>
+<td>Tunnel</td>
+<td>ngrok (Cloudflare Tunnel tried as an alternative)</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>GitHub Actions: runs the unit tests, builds the Docker image and checks that the app starts, on every push</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rdv-project-structure"><summary><span class="rd-part-t">5. Project structure</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><pre><code>Vayu/
+├── vayu-web/            Jakarta EE web application
+│   └── src/main/java/com/vayu/web/
+│       ├── entity/          Bouncer and AppUser JPA entities
+│       ├── business/        EJB facades and the default admin account
+│       ├── game/            AdvanceTime: runs the simulation every second
+│       ├── rest/            BouncerFacadeREST: the RESTful API
+│       └── presentation/    JSF backing beans (bouncers, users, sign-in, language)
+├── vayu-mobile/         JavaFX mobile client (Android, iOS, desktop)
+├── Dockerfile           Builds the web app and puts it into a GlassFish image
+├── docker/              GlassFish database settings used by the Dockerfile
+├── compose.yaml         Runs the web app and PostgreSQL with Docker Compose
+├── .env.example         Example of the .env file that holds the database password
+├── k8s/                 Kubernetes files: namespace.yaml, db.yaml, web.yaml
+├── .github/workflows/   vayu.yml: the GitHub Actions workflow
+├── ngrok/               start-ngrok.bat: opens an ngrok tunnel to port 8080
+├── CloudFlared/         start-tunnel.bat: opens a Cloudflare quick tunnel to port 8080
+├── vayu.drawio          Architecture diagram (vayu.drawio.png is the exported image)
+└── TunnelImage.png      How the tunnel works
+</code></pre></div></details>
+<details class="rd-part" id="rdv-getting-started"><summary><span class="rd-part-t">6. Getting started</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>There are three ways to run the web application:</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>You need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#rdv-run-with-docker-easiest">Docker</a> (easiest)</td>
+<td>Git and Docker</td>
+</tr>
+<tr>
+<td><a href="#rdv-run-on-kubernetes">Kubernetes</a></td>
+<td>Git and Docker Desktop with Kubernetes turned on</td>
+</tr>
+<tr>
+<td><a href="#rdv-run-without-docker">Without Docker</a></td>
+<td>JDK 17, Maven, GlassFish 7 and NetBeans (optional)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The browser tests also need Chrome, and native mobile builds need Gluon GraalVM.</p>
+<h3 id="rdv-run-with-docker-easiest">Run with Docker (easiest)</h3>
+<p>You only need Git and Docker. No JDK, Maven or GlassFish.</p>
+<pre><code class="language-bash">git clone https://github.com/patelvasukumar/vayu.git
+cd vayu
+cp .env.example .env
+docker compose up --build
+</code></pre>
+<p>Open http://localhost:8080/vayu/ and sign in as <code>admin</code> / <code>admin</code>.</p>
+<ul>
+<li>Stop: <code>docker compose down</code></li>
+<li>Stop and delete all data: <code>docker compose down -v</code></li>
+</ul>
+<h3 id="rdv-run-on-kubernetes">Run on Kubernetes</h3>
+<p>Vayu runs as two pods: one for the web app and one for the database.</p>
+<p class="rd-diagram rd-wide"><img loading="lazy" src="assets/images/vayu/readme/k8s-diagram.png" alt="Diagram: the browser reaches the web Service, the web pod talks to the database Service and the database pod with its 1 GB volume, and both pods read the vayu-secret Secret, all inside the Kubernetes namespace vayu"></p>
+
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it creates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>k8s/namespace.yaml</code></td>
+<td>The namespace <code>vayu</code></td>
+</tr>
+<tr>
+<td><code>k8s/db.yaml</code></td>
+<td>A Service named <code>db</code> and a StatefulSet with one PostgreSQL pod and its volume</td>
+</tr>
+<tr>
+<td><code>k8s/web.yaml</code></td>
+<td>A Service on port 8080 and a Deployment with one GlassFish pod</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="rdv-1-turn-on-kubernetes">1. Turn on Kubernetes</h4>
+<p>In Docker Desktop, open <strong>Settings &gt; Kubernetes</strong>, select <strong>Enable Kubernetes</strong>, choose <strong>Kubeadm</strong> (the one used to test these files) and select <strong>Apply</strong>.</p>
+<p>On a computer with 8 GB of memory, close other programs first. Port 8080 must be free, so stop the Docker version with <code>docker compose down</code>.</p>
+<h4 id="rdv-2-build-the-image">2. Build the image</h4>
+<pre><code class="language-bash">git clone https://github.com/patelvasukumar/vayu.git
+cd vayu
+docker build -t vayu:1.1 .
+</code></pre>
+<h4 id="rdv-3-save-the-database-password-in-a-secret">3. Save the database password in a Secret</h4>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p>Change the password in <code>.env</code> (use only letters and numbers), then run:</p>
+<pre><code class="language-bash">kubectl config use-context docker-desktop
+kubectl apply -f k8s/namespace.yaml
+kubectl create secret generic vayu-secret -n vayu --from-env-file=.env
+</code></pre>
+<p>The <code>.env</code> file is in <code>.gitignore</code>, so the password never goes to GitHub.</p>
+<h4 id="rdv-4-start-vayu">4. Start Vayu</h4>
+<pre><code class="language-bash">kubectl apply -f k8s/
+kubectl get pods -n vayu --watch
+</code></pre>
+<p>When both pods show <code>1/1</code> and <code>Running</code>, open http://localhost:8080/vayu/ and sign in as <code>admin</code> / <code>admin</code>.</p>
+<h4 id="rdv-5-delete-a-pod-and-watch-it-come-back">5. Delete a pod and watch it come back</h4>
+<p>Keep the <code>--watch</code> window open and run these in a second terminal, one at a time:</p>
+<pre><code class="language-bash">kubectl delete pod -l app=web -n vayu
+kubectl delete pod db-0 -n vayu
+</code></pre>
+<p>Kubernetes starts a new pod each time. In a test on an 8 GB laptop, the web pod was ready again after 23.6 seconds. The database pod came back in about 2 seconds with the same name, the same volume and the same bouncers.</p>
+<h4 id="rdv-stop">Stop</h4>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop and keep the data</td>
+<td><code>kubectl scale deployment/web statefulset/db --replicas=0 -n vayu</code></td>
+</tr>
+<tr>
+<td>Start again</td>
+<td><code>kubectl scale deployment/web statefulset/db --replicas=1 -n vayu</code></td>
+</tr>
+<tr>
+<td>Delete everything, <strong>including the data</strong></td>
+<td><code>kubectl delete namespace vayu</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="rdv-why-it-is-built-this-way">Why it is built this way</h4>
+<ul>
+<li><strong>Two pods, not one</strong>: the web app can be deleted or updated without stopping the database.</li>
+<li><strong>StatefulSet for the database</strong>: a new database pod always gets the name <code>db-0</code> and the same volume, so the data stays when the pod is deleted.</li>
+<li><strong>The web pod waits</strong>: an init container checks the database every 2 seconds, and GlassFish starts only when the database answers.</li>
+<li><strong>Readiness probes</strong>: Kubernetes checks both pods every 5 seconds and sends requests only to a pod that is ready.</li>
+<li><strong>Memory limits</strong>: 1200 MB for the web pod and 300 MB for the database, so one pod cannot take all the memory.</li>
+<li><strong>Only one web pod</strong>: <code>AdvanceTime</code> runs inside every web pod, so two web pods would move each bouncer twice every second. Keep <code>replicas: 1</code>. The <code>Recreate</code> strategy also stops the old pod before an update starts the new one.</li>
+</ul>
+<h4 id="rdv-if-something-does-not-work">If something does not work</h4>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ErrImagePull</code> or <code>ImagePullBackOff</code></td>
+<td>The image is missing. Run <code>docker build -t vayu:1.1 .</code> again</td>
+</tr>
+<tr>
+<td><code>CreateContainerConfigError</code></td>
+<td>The Secret is missing. Do step 3 again</td>
+</tr>
+<tr>
+<td>The web pod stays at <code>Init:0/1</code></td>
+<td>It is waiting for the database. Look at <code>kubectl logs db-0 -n vayu</code></td>
+</tr>
+<tr>
+<td><code>password authentication failed</code> in the web log</td>
+<td>PostgreSQL keeps the password from its first start. Use the old password, or delete the namespace and start again (this deletes the data)</td>
+</tr>
+<tr>
+<td><code>TLS handshake timeout</code></td>
+<td>The computer is probably out of memory. Close other programs or restart Docker Desktop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rdv-run-without-docker">Run without Docker</h3>
+<ol>
+<li>Open <code>vayu-web</code> in NetBeans and run it on GlassFish 7, or build it with <code>mvn package</code> and deploy the WAR file from <code>vayu-web/target</code>.</li>
+<li>Open http://localhost:8080/vayu/</li>
+<li>Sign in as <code>admin</code> / <code>admin</code>. This account is only created when there are no users yet. Add your own users in the user administration pages and change the admin password, especially before sharing the app through a tunnel.</li>
+<li>The React live view is at http://localhost:8080/vayu/react/index.html</li>
+</ol>
+<h3 id="rdv-roles">Roles</h3>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdmGroup</code></td>
+<td>Everything, including user administration</td>
+</tr>
+<tr>
+<td><code>JSFGroup</code></td>
+<td>Bouncer JSF pages</td>
+</tr>
+<tr>
+<td><code>APIGroup</code></td>
+<td>RESTful API, React live view and mobile client</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rdv-rest-api">REST API</h3>
+<p>Base URL: <code>http://localhost:8080/vayu/resources/bouncers</code> (Basic authentication, <code>APIGroup</code> or <code>AdmGroup</code>)</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/bouncers</code></td>
+<td>List all bouncers</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Get one bouncer (404 if it does not exist)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/bouncers/count</code></td>
+<td>Number of bouncers, as plain text</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/bouncers</code></td>
+<td>Create a bouncer. The body must not contain an id; missing values get defaults. Returns 201 with a <code>Location</code> header</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Update only the values that are sent</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Replace all values; missing values go back to their defaults</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/bouncers</code></td>
+<td>Not allowed (405)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Delete a bouncer (204)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<pre><code class="language-bash">curl -u admin:admin -H &quot;Content-Type: application/json&quot; \
+     -d '{&quot;x&quot;:250,&quot;y&quot;:0,&quot;ySpeed&quot;:0,&quot;size&quot;:30}' \
+     http://localhost:8080/vayu/resources/bouncers
+</code></pre>
+<h3 id="rdv-tests">Tests</h3>
+<ul>
+<li>Unit tests: <code>mvn test</code> in <code>vayu-web</code></li>
+<li>Browser tests (application running, Chrome installed): <code>mvn verify -DskipITs=false</code> in <code>vayu-web</code>. Add <code>-Dheadless=true</code> to hide the browser, or <code>-DbaseUrl=&lt;address&gt;</code> to test another server.</li>
+</ul>
+<h3 id="rdv-mobile-client">Mobile client</h3>
+<ul>
+<li>Desktop: <code>mvn javafx:run</code> in <code>vayu-mobile</code></li>
+<li>Android (Linux host with Gluon GraalVM): <code>mvn -Pandroid gluonfx:build gluonfx:package</code></li>
+<li>iOS (macOS host with Xcode and Gluon GraalVM): <code>mvn -Pios gluonfx:build gluonfx:package</code></li>
+</ul>
+<p>On the sign-in screen, enter the server address and a user from <code>APIGroup</code> or <code>AdmGroup</code>:</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Where the app runs</th>
+<th>Server address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop on the same computer</td>
+<td><code>http://localhost:8080/vayu</code></td>
+</tr>
+<tr>
+<td>Android emulator</td>
+<td><code>http://10.0.2.2:8080/vayu</code></td>
+</tr>
+<tr>
+<td>Phone on the same Wi-Fi</td>
+<td><code>http://&lt;computer's local IP&gt;:8080/vayu</code></td>
+</tr>
+<tr>
+<td>Phone anywhere</td>
+<td>The ngrok address, for example <code>https://your-name.ngrok-free.dev/vayu</code></td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rdv-sharing-the-app-over-the-internet-with-a-tunnel-server"><summary><span class="rd-part-t">7. Sharing the app over the internet with a tunnel server</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" alt="How the tunnel works" src="assets/images/vayu/readme/tunnel.jpg"></p>
+<p>The application runs on a laptop on port 8080. A phone on the same Wi-Fi can reach it through the laptop's local IP address (for example <code>192.168.1.25:8080</code>), but someone on a different network cannot. The local IP only exists inside the home network, and when a request arrives from outside, the router drops it because it does not know which device inside the network it is for. Opening a port on the router (port forwarding) can work, but it is often not possible on shared or public Wi-Fi, and it exposes the laptop directly to the internet.</p>
+<p>A <strong>tunnel server</strong> solves this:</p>
+<ol>
+<li>A small program on the laptop (<code>ngrok</code> or <code>cloudflared</code>) opens an <strong>outgoing</strong> connection to the tunnel provider's server and keeps it open.</li>
+<li>The provider gives the tunnel a public HTTPS address.</li>
+<li>When someone opens that address, the request goes to the tunnel server, travels back through the connection the laptop already opened, and reaches GlassFish on <code>localhost:8080</code>.</li>
+</ol>
+<p>Both sides only make outgoing connections, so no router or firewall settings change, and the public address gets HTTPS automatically.</p>
+<h3 id="rdv-ngrok-used-in-this-project">ngrok (used in this project)</h3>
+<ol>
+<li>Create a free account at <a href="https://ngrok.com" target="_blank" rel="noopener">ngrok.com</a>, download ngrok for Windows and put <code>ngrok.exe</code> in the <code>ngrok</code> folder.</li>
+<li>Connect it to your account once: <code>ngrok config add-authtoken &lt;your-token&gt;</code> (the token is on the ngrok dashboard).</li>
+<li>Start the application in GlassFish, then run <code>ngrok\start-ngrok.bat</code>. It runs <code>ngrok http 8080</code>.</li>
+<li>ngrok prints a forwarding line such as <code>https://your-name.ngrok-free.dev -&gt; http://localhost:8080</code>. Share <code>https://your-name.ngrok-free.dev/vayu/</code> for the web app, and use <code>https://your-name.ngrok-free.dev/vayu</code> as the server address in the mobile app.</li>
+</ol>
+<p>On the free plan, people opening the link in a browser first see an ngrok warning page and need to click <strong>Visit Site</strong>. The mobile app is not affected because it is not a browser.</p>
+<h3 id="rdv-cloudflare-tunnel-tried-first">Cloudflare Tunnel (tried first)</h3>
+<p>Download <code>cloudflared.exe</code> from Cloudflare into the <code>CloudFlared</code> folder and run <code>CloudFlared\start-tunnel.bat</code>. It runs <code>cloudflared tunnel --url http://localhost:8080</code>, which starts a Cloudflare <strong>quick tunnel</strong>. No account is needed, and it prints a random address such as <code>https://random-words.trycloudflare.com</code>.</p>
+<h3 id="rdv-why-ngrok-instead-of-cloudflared">Why ngrok instead of cloudflared</h3>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>ngrok (free plan)</th>
+<th>cloudflared quick tunnel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account</td>
+<td>Free account needed</td>
+<td>Not needed</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>One fixed address per account (<code>something.ngrok-free.dev</code>) that stays the same after every restart</td>
+<td>A new random <code>trycloudflare.com</code> address every time it starts</td>
+</tr>
+<tr>
+<td>Choosing your own name</td>
+<td>Paid plans only</td>
+<td>Needs a named tunnel, a Cloudflare account and your own domain</td>
+</tr>
+<tr>
+<td>Browser warning page</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The address was the deciding point. With cloudflared, every stop and restart produced a new URL. During a demo the new link had to be shared again, the server address in the mobile app had to be typed again, and anyone holding the old link could no longer reach the app. ngrok's free plan gives one address that stays the same no matter how many times the tunnel restarts, so the link only has to be shared once. The trade-off is that ngrok picks the name, and choosing a custom one needs a paid plan.</p></div></details>
+</div></div>
+</template>
+<template id="tpl-janus-readme">
+<div class="rd">
+<img class="rd-banner" src="assets/images/janus/readme/banner.jpg" alt="Project Janus. Multi-sensor monitoring and control system using Arduino MEGA, with Bluetooth mobile control and wireless Wi-Fi monitoring. By Vasu Patel and Phuong Lam Tran.">
+<p class="rd-lead"><b>A wireless room climate controller built on two Arduino MEGA boards.</b><br>Use it from the keypad, from a phone over Bluetooth, or from any browser on the same Wi-Fi.</p>
+<div class="rd-chips"><span>2 × Arduino MEGA 2560</span><span>C++</span><span>Bluetooth + Wi-Fi</span><span>Node-RED</span><span>18 of 18 tests passed</span></div>
+<p class="rd-links"><a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">Demo video</a><a href="https://github.com/patelvasukumar/janus/blob/main/ProjectJanus.pptx" target="_blank" rel="noopener">Slides</a><a href="https://github.com/patelvasukumar/janus/blob/main/Project_Janus_Report.docx" target="_blank" rel="noopener">Report</a><a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/circuit.png" target="_blank" rel="noopener">Circuit</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">LinkedIn post, part 1</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">LinkedIn post, part 2</a><a href="https://www.linkedin.com/in/vasukumar-patel/details/projects/" target="_blank" rel="noopener">LinkedIn project</a></p>
+<h2>What is it?</h2>
+<p>Janus watches a room and controls a fan.</p>
+<ul>
+<li>The fan runs only when <strong>someone is in the room</strong> and the room is <strong>too warm</strong>.</li>
+<li>If a hand comes <strong>closer than 20 cm</strong>, the fan stops at once and a melody plays.</li>
+<li>When it gets dark, the system changes to <strong>night mode</strong> by itself.</li>
+<li>You can change the temperature from your phone or laptop <strong>while it is running</strong>. No restart.</li>
+</ul>
+<p>One board looks at the user. The other board looks at the room. That is why the project has the name of Janus, the Roman god with two faces.</p>
+<p>
+  <img loading="lazy" src="assets/images/janus/how-it-talks.jpg" alt="System overview. The keypad, a phone over Bluetooth and a web browser over Wi-Fi talk to MEGA-1. MEGA-1 talks to MEGA-2 over I2C every second. MEGA-2 reads the sensors and runs the fan, LEDs, melody and LCD.">
+</p>
+<h2>Read more</h2>
+<p><strong>Click a title to open it.</strong> Each part has a <strong>Close</strong> button at the end.</p>
+<div class="rd-parts">
+<details class="rd-part" id="rd-part-1"><summary><span class="rd-part-t">1. See it working</span><span class="rd-part-s">photos and demo video</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All pictures are from the real build.</p>
+<div class="rd-photos"><table>
+  <tr>
+    <td><img loading="lazy" src="assets/images/janus/motion.jpg" alt="Four yellow LEDs are on and LCD 2 shows Set 30.0 and Room Temp 23"><br><b>Motion.</b> Someone is in the room. The yellow LEDs turn on and LCD #2 shows the room temperature.</td>
+    <td><img loading="lazy" src="assets/images/janus/fan-running.jpg" alt="The yellow fan is spinning"><br><b>Fan.</b> The room is warmer than the target, so the fan runs.</td>
+  </tr>
+  <tr>
+    <td><img loading="lazy" src="assets/images/janus/safety-stop.jpg" alt="A hand is in front of the distance sensor"><br><b>Safety stop.</b> A hand is too close. The fan stops and the melody plays.</td>
+    <td><img loading="lazy" src="assets/images/janus/night-mode.jpg" alt="Four red LEDs are on and LCD 2 shows Night Mode 22"><br><b>Night mode.</b> It is dark. The red LEDs turn on and the target becomes 22 °C.</td>
+  </tr>
+  <tr>
+    <td><img loading="lazy" src="assets/images/janus/dashboard.jpg" alt="Node-RED dashboard with temperature 23, humidity 28, fan on, history chart and four buttons"><br><b>Dashboard.</b> Live values, a history chart and four buttons in the browser.</td>
+    <td><img loading="lazy" src="assets/images/janus/phone-status.jpg" alt="Phone terminal app with the answer to the STATUS command"><br><b>Phone.</b> The answer to the <code>STATUS</code> command over Bluetooth.</td>
+  </tr>
+</table></div>
+
+<p><strong>Demo video:</strong> <a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">open the video folder</a>. The video file is big, so download it to watch it.</p>
+<p><strong>Videos on LinkedIn:</strong></p>
+<ul>
+<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">Part 1: Full system demo</a></li>
+<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">Part 2: Inside the hardware and software</a></li>
+</ul></div></details>
+<details class="rd-part" id="rd-part-2"><summary><span class="rd-part-t">2. What it does</span><span class="rd-part-s">all modes in one table</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When it starts</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Login</strong></td>
+<td>Power on</td>
+<td>Type the 4-digit passcode two times on the keypad. It must be the saved one. Then display #1 flashes for 5 seconds and the buzzer beeps for 1 second.</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>Login is OK</td>
+<td>Type 3 digits and <code>#</code>. For example, <code>235</code> means 23.5 °C. LCD #1 shows it in °C and °F. The range is 10.0 to 40.0 °C.</td>
+</tr>
+<tr>
+<td><strong>Start</strong></td>
+<td>Start button, phone or dashboard</td>
+<td>MEGA-1 tells MEGA-2 to turn on and sends the target temperature.</td>
+</tr>
+<tr>
+<td><strong>Motion</strong></td>
+<td>The PIR sensor sees movement</td>
+<td>The 4 yellow LEDs turn on. Temperature and humidity are read every 2 seconds.</td>
+</tr>
+<tr>
+<td><strong>Cooling</strong></td>
+<td>Motion, and the room is warmer than the target</td>
+<td>The fan runs. Display #2 counts the running time in seconds.</td>
+</tr>
+<tr>
+<td><strong>Safety stop</strong></td>
+<td>Something is closer than 20 cm</td>
+<td>The fan stops and the melody plays. The fan starts again when the object is farther than 22 cm.</td>
+</tr>
+<tr>
+<td><strong>Night</strong></td>
+<td>The room is dark</td>
+<td>The 4 red LEDs turn on and the target becomes 22.0 °C. In the light, your own temperature comes back.</td>
+</tr>
+<tr>
+<td><strong>Lost link</strong></td>
+<td>MEGA-2 hears nothing from MEGA-1 for 5 seconds</td>
+<td>MEGA-2 turns the fan, the LEDs, the melody and its LCD off.</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-3"><summary><span class="rd-part-t">3. How it works</span><span class="rd-part-s">three simple diagrams</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><h4>When does the fan run?</h4>
+<p class="rd-diagram"><img loading="lazy" src="assets/images/janus/readme/diagram-1.png" alt="Flowchart: when does the fan run"></p>
+
+<h4>How do the parts talk?</h4>
+<p>MEGA-1 is the I²C master. MEGA-2 is the slave with address 8. A command from the phone and a command from the dashboard go through the same code, so both can do the same things.</p>
+<p class="rd-diagram"><img loading="lazy" src="assets/images/janus/readme/diagram-2.png" alt="Sequence diagram: how the parts talk every second"></p>
+
+<p>The 9 values from MEGA-2 are: temperature, humidity, fan, night mode, motion, alert, target, fan seconds and light level.</p>
+<h4>How does the login work?</h4>
+<p class="rd-diagram"><img loading="lazy" src="assets/images/janus/readme/diagram-3.png" alt="Flowchart: how the login works"></p>
+
+<p>The passcode is saved in EEPROM, so it is still there after a power cut or a reset.</p></div></details>
+<details class="rd-part" id="rd-part-4"><summary><span class="rd-part-t">4. Ten extra features</span><span class="rd-part-s">with the slides</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>These ten things make the project more than a simple fan controller.</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Feature</th>
+<th>In short</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Bluetooth link</strong></td>
+<td>An HC-08 module on MEGA-1 receives commands and sends answers.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Four LEDs on one pin</strong></td>
+<td>The 4 red LEDs share pin D35 and stay under the safe current.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Live temperature change</strong></td>
+<td>New target from the phone, the dashboard or key <code>A</code>. No restart.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Phone control</strong></td>
+<td>Start, stop, reset and check the system without a laptop.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Code in small files</strong></td>
+<td>Each job has its own <code>.h</code> file, so it is easy to find and change.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Tested in Tinkercad first</strong></td>
+<td>Circuits were simulated before the real wiring.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Second serial port</strong></td>
+<td><code>SoftwareSerial</code> makes a port on A14 and A15 for Bluetooth. USB stays free for Node-RED, so the phone and the laptop work at the same time.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Fixed-size data types</strong></td>
+<td><code>uint8_t</code>, <code>int16_t</code> and others, so each variable uses only the memory it needs.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>All three memories</strong></td>
+<td>Flash for fixed text, SRAM for live values, EEPROM for the passcode.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Wireless dashboard</strong></td>
+<td>One computer runs Node-RED. Every other device needs only a browser.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>From the slides</h4>
+<p>Click a slide to make it bigger. The full file is <a href="https://github.com/patelvasukumar/janus/blob/main/ProjectJanus.pptx" target="_blank" rel="noopener">ProjectJanus.pptx</a>.</p>
+<div class="rd-photos"><table>
+  <tr>
+    <td><a href="assets/images/janus/readme/slide-02.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-02.jpg" alt="Slide 2: Two boards, one system"></a></td>
+    <td><a href="assets/images/janus/readme/slide-04.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-04.jpg" alt="Slide 4: Bluetooth commands"></a></td>
+  </tr>
+  <tr>
+    <td><a href="assets/images/janus/readme/slide-06.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-06.jpg" alt="Slide 6: Live temperature change"></a></td>
+    <td><a href="assets/images/janus/readme/slide-07.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-07.jpg" alt="Slide 7: Phone control"></a></td>
+  </tr>
+  <tr>
+    <td><a href="assets/images/janus/readme/slide-08.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-08.jpg" alt="Slide 8: Code in small files"></a></td>
+    <td><a href="assets/images/janus/readme/slide-09.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-09.jpg" alt="Slide 9: Tests in Tinkercad"></a></td>
+  </tr>
+  <tr>
+    <td><a href="assets/images/janus/readme/slide-10.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-10.jpg" alt="Slide 10: Second serial port"></a></td>
+    <td><a href="assets/images/janus/readme/slide-11.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-11.jpg" alt="Slide 11: Fixed-size data types"></a></td>
+  </tr>
+  <tr>
+    <td><a href="assets/images/janus/readme/slide-12.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-12.jpg" alt="Slide 12: Three kinds of memory"></a></td>
+    <td><a href="assets/images/janus/readme/slide-13.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-13.jpg" alt="Slide 13: Wireless dashboard"></a></td>
+  </tr>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-5"><summary><span class="rd-part-t">5. Parts</span><span class="rd-part-s">labelled photo and parts list</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" src="assets/images/janus/parts-labelled.jpg" alt="Photo of the real build with labels for both boards, sensors, displays, keypad, Bluetooth module, fan and battery"></p>
+
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th style="text-align: center;">How many</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino MEGA 2560 (or compatible)</td>
+<td style="text-align: center;">2</td>
+<td>MEGA-1 for the user, MEGA-2 for the room</td>
+</tr>
+<tr>
+<td>HC-08 Bluetooth module</td>
+<td style="text-align: center;">1</td>
+<td>Link to the phone</td>
+</tr>
+<tr>
+<td>4x4 membrane keypad</td>
+<td style="text-align: center;">1</td>
+<td>Passcode and temperature</td>
+</tr>
+<tr>
+<td>LCD1602 display</td>
+<td style="text-align: center;">2</td>
+<td>Messages for the user, room information</td>
+</tr>
+<tr>
+<td>4-digit 7-segment display (common cathode)</td>
+<td style="text-align: center;">2</td>
+<td>Passcode flash, fan timer</td>
+</tr>
+<tr>
+<td>PIR sensor HC-SR501</td>
+<td style="text-align: center;">1</td>
+<td>Movement</td>
+</tr>
+<tr>
+<td>DHT11</td>
+<td style="text-align: center;">1</td>
+<td>Temperature and humidity</td>
+</tr>
+<tr>
+<td>Ultrasonic sensor HC-SR04</td>
+<td style="text-align: center;">1</td>
+<td>Distance to the fan</td>
+</tr>
+<tr>
+<td>Photoresistor</td>
+<td style="text-align: center;">1</td>
+<td>Light level</td>
+</tr>
+<tr>
+<td>DC motor with fan blade</td>
+<td style="text-align: center;">1</td>
+<td>Cooling</td>
+</tr>
+<tr>
+<td>L293D motor driver</td>
+<td style="text-align: center;">1</td>
+<td>Turns the motor on and off</td>
+</tr>
+<tr>
+<td>Breadboard power module and 9 V battery</td>
+<td style="text-align: center;">1</td>
+<td>Separate power for the motor</td>
+</tr>
+<tr>
+<td>Active buzzer, passive buzzer</td>
+<td style="text-align: center;">1 + 1</td>
+<td>Beep at login, melody at safety stop</td>
+</tr>
+<tr>
+<td>Yellow LED, red LED</td>
+<td style="text-align: center;">4 + 4</td>
+<td>Motion, night mode</td>
+</tr>
+<tr>
+<td>Push button</td>
+<td style="text-align: center;">2</td>
+<td>Start/Stop and Reset</td>
+</tr>
+<tr>
+<td>10 kΩ potentiometer</td>
+<td style="text-align: center;">2</td>
+<td>LCD contrast</td>
+</tr>
+<tr>
+<td>220 Ω resistor</td>
+<td style="text-align: center;">9</td>
+<td>Yellow LEDs, LCD backlights, light sensor, Bluetooth</td>
+</tr>
+<tr>
+<td>330 Ω resistor</td>
+<td style="text-align: center;">8</td>
+<td>Red LEDs, two in series for each</td>
+</tr>
+<tr>
+<td>Breadboards and jumper wires</td>
+<td style="text-align: center;"></td>
+<td>2 big and 2 small breadboards</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-6"><summary><span class="rd-part-t">6. Circuit and pins</span><span class="rd-part-s">wiring diagram and pin tables</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><a href="assets/images/janus/circuit.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/circuit.jpg" alt="Fritzing circuit diagram with both Arduino MEGA boards and all parts"></a></p>
+<p>Click the picture to zoom in. You can also open the <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/circuit.png" target="_blank" rel="noopener">full diagram with notes</a> or the <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/FinalProject.fzz" target="_blank" rel="noopener">Fritzing file</a>.</p>
+<p><strong>Before you copy the wiring:</strong></p>
+<ul>
+<li>The pin tables below come from the code. If the drawing and a table are different, follow the table.</li>
+<li><strong>LCD #2:</strong> connect R/W to GND. The drawing shows it on 5 V.</li>
+<li><strong>L293D:</strong> pin 16 needs 5 V. The motor goes to pins 3 and 6. These wires are not finished in the drawing.</li>
+<li><strong>GND:</strong> both boards, the motor driver and the power module must share the same GND.</li>
+<li><strong>Bluetooth:</strong> the drawing shows an HC-05. The real module is an HC-08 and it has the same pin names.</li>
+</ul>
+<h4>MEGA-1 (user)</h4>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Pins on MEGA-1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keypad</td>
+<td>Rows D46, D47, D48, D49. Columns D50, D51, D52, D53</td>
+</tr>
+<tr>
+<td>LCD #1</td>
+<td>RS D22, E D23, D4 to D7 on D24 to D27, R/W to GND</td>
+</tr>
+<tr>
+<td>7-segment #1</td>
+<td>Digits 1 to 4 on D5, D4, D3, D2. Segments A to G on D12, D11, D10, D9, D8, D7, D6</td>
+</tr>
+<tr>
+<td>Active buzzer</td>
+<td>D13</td>
+</tr>
+<tr>
+<td>Start/Stop button (PB1)</td>
+<td>D18 to GND</td>
+</tr>
+<tr>
+<td>Reset button</td>
+<td>D14 to GND</td>
+</tr>
+<tr>
+<td>HC-08 Bluetooth</td>
+<td>TXD to A14, RXD to A15</td>
+</tr>
+<tr>
+<td>I²C to MEGA-2</td>
+<td>SDA D20, SCL D21</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>Node-RED. Leave D0 and D1 empty</td>
+</tr>
+</tbody>
+</table></div>
+<h4>MEGA-2 (room)</h4>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Pins on MEGA-2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIR sensor</td>
+<td>A0</td>
+</tr>
+<tr>
+<td>DHT11</td>
+<td>D13</td>
+</tr>
+<tr>
+<td>Ultrasonic sensor</td>
+<td>TRIG A13, ECHO A14</td>
+</tr>
+<tr>
+<td>Photoresistor</td>
+<td>A8. Photoresistor to 5 V, 220 Ω to GND</td>
+</tr>
+<tr>
+<td>Yellow LEDs</td>
+<td>D53, D52, D51, D50 with 220 Ω each</td>
+</tr>
+<tr>
+<td>Red LEDs</td>
+<td>All four on D35 with 660 Ω each. They turn on when the pin is LOW</td>
+</tr>
+<tr>
+<td>L293D motor driver</td>
+<td>EN1 A7, IN1 A6, IN2 A5</td>
+</tr>
+<tr>
+<td>Passive buzzer</td>
+<td>A15</td>
+</tr>
+<tr>
+<td>LCD #2</td>
+<td>Same pins as LCD #1</td>
+</tr>
+<tr>
+<td>7-segment #2</td>
+<td>Same pins as 7-segment #1</td>
+</tr>
+<tr>
+<td>I²C to MEGA-1</td>
+<td>SDA D20, SCL D21</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-7"><summary><span class="rd-part-t">7. Set it up</span><span class="rd-part-s">step by step</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>1. Get the files</strong></p>
+<p>Click <strong>Code</strong>, then <strong>Download ZIP</strong>. This is the easy way, and it does not download the big video.</p>
+<p>If you use git, you can skip the video like this:</p>
+<pre><code class="language-powershell"># Windows PowerShell
+$env:GIT_LFS_SKIP_SMUDGE = &quot;1&quot;
+git clone https://github.com/patelvasukumar/janus.git
+</code></pre>
+<p><strong>2. Add the libraries</strong></p>
+<p>Copy the three folders inside <code>libraries</code> (<code>DHT11</code>, <code>Keypad</code>, <code>SevSeg</code>) to <code>Documents/Arduino/libraries</code>. Then open the Arduino IDE again. If the IDE asks for <code>LiquidCrystal</code>, install it from the Library Manager.</p>
+<p><strong>3. Upload the code</strong></p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Open this file</th>
+<th>Upload it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MegaMaster/MegaMaster.ino</code></td>
+<td>MEGA-1, the board with the keypad</td>
+</tr>
+<tr>
+<td><code>MegaSlave/MegaSlave.ino</code></td>
+<td>MEGA-2, the board with the sensors</td>
+</tr>
+</tbody>
+</table></div>
+<p>In <strong>Tools &gt; Board</strong>, choose <strong>Arduino Mega or Mega 2560</strong>.</p>
+<p><strong>4. Start the dashboard</strong></p>
+<p>Install <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> on the computer that has the USB cable to MEGA-1. Then run:</p>
+<pre><code class="language-bash">npm install -g node-red
+node-red
+</code></pre>
+<ol>
+<li>Open <code>http://localhost:1880</code>.</li>
+<li>Go to <strong>Menu &gt; Manage palette &gt; Install</strong>. Add <code>node-red-node-serialport</code> and <code>@flowfuse/node-red-dashboard</code>.</li>
+<li>Go to <strong>Menu &gt; Import</strong> and choose <code>Node_RED/Janus_Flows_Node-Red.json</code>.</li>
+<li>Open the node <strong>MEGA-1 USB in</strong>, edit the serial port and change <code>COM7</code> to the port of your MEGA-1.</li>
+<li>Click <strong>Deploy</strong>. Close the Arduino Serial Monitor first, because only one program can use the port.</li>
+<li>Open <code>http://localhost:1880/dashboard/climate</code>.</li>
+</ol>
+<p>From another device on the same Wi-Fi, use the IP address of that computer: <code>http://&lt;computer-ip&gt;:1880/dashboard/climate</code>.</p>
+<p><strong>5. Connect the phone</strong></p>
+<p>Use a Bluetooth terminal app that supports BLE, for example Serial Bluetooth Terminal on Android. Connect to the HC-08 and send <code>HELP</code>.</p>
+<p><strong>6. First start</strong></p>
+<ol>
+<li>Turn on both boards. The title stays on LCD #1 for 15 seconds.</li>
+<li>If LCD #1 says <code>No passcode yet</code>, send <code>SET_PASS:</code> and your own 4 digits from the phone, or use the passcode box on the dashboard.</li>
+<li>Type the passcode and <code>#</code>. Do it two times.</li>
+<li>Type the temperature with 3 digits and <code>#</code>. For example, <code>235#</code> is 23.5 °C.</li>
+<li>Press the Start button.</li>
+</ol></div></details>
+<details class="rd-part" id="rd-part-8"><summary><span class="rd-part-t">8. Commands</span><span class="rd-part-s">phone, dashboard and keypad</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>The same commands work from the phone and from the dashboard.</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th style="text-align: center;">Login first?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>START</code> or <code>ON</code></td>
+<td>Turns the system on</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td><code>STOP</code> or <code>OFF</code></td>
+<td>Turns the system off</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td><code>STATUS</code></td>
+<td>Shows all live values</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td><code>TEMP:235</code></td>
+<td>Sets the target to 23.5 °C (100 to 400)</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td><code>SET_PASS:1234</code></td>
+<td>Saves a new 4-digit passcode</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td><code>RESET</code> or <code>RESTART</code></td>
+<td>Goes back to the first screen. The passcode stays saved</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td><code>HELP</code></td>
+<td>Shows the list of commands</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Login first" means the passcode and the first temperature were entered on the keypad. Small letters also work.</p>
+<p><strong>Answer on the phone after <code>STATUS</code>:</strong></p>
+<pre><code class="language-text">State: ON
+Temp: 23 C  Hum: 28 %
+Target: 18.0 C
+Fan: ON  Night: NO
+Motion: YES  Alert: NO
+Fan time: 12 s
+</code></pre>
+<p><strong>Line that Node-RED gets every second:</strong></p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;telemetry&quot;,&quot;state&quot;:&quot;ON&quot;,&quot;system&quot;:1,&quot;link&quot;:1,&quot;temperature&quot;:23,&quot;humidity&quot;:28,&quot;motor&quot;:1,&quot;night&quot;:0,&quot;motion&quot;:1,&quot;alert&quot;:0,&quot;preferred&quot;:18.0,&quot;target&quot;:18.0,&quot;motorSeconds&quot;:12,&quot;light&quot;:96,&quot;passcodeSet&quot;:1}
+</code></pre>
+<p><strong>Keys on the keypad:</strong> <code>0</code> to <code>9</code> type a digit, <code>*</code> clears, <code>#</code> confirms, <code>A</code> changes the temperature while the system is on.</p></div></details>
+<details class="rd-part" id="rd-part-9"><summary><span class="rd-part-t">9. Code</span><span class="rd-part-s">files, timing and memory</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><pre><code class="language-text">janus/
+├── MegaMaster/                     MEGA-1, the user side
+│   ├── MegaMaster.ino              States, setup() and loop()
+│   ├── Configuration.h             Pins, times and limits
+│   ├── AccessControl.h             Passcode, EEPROM, keypad entry
+│   ├── TemperatureConversion.h     °C to °F
+│   ├── SystemCommunication.h       I²C, JSON and all commands
+│   ├── BluetoothCommunication.h    HC-08
+│   ├── Interrupts.h                Start button and 1 ms timer
+│   └── Reset/reset.h               Reset of both boards
+├── MegaSlave/                      MEGA-2, the room side
+│   ├── MegaSlave.ino               setup() and loop()
+│   ├── Configuration.h             Pins, times and limits
+│   ├── SystemMonitoring.h          PIR, DHT11, LCD #2, fan timer
+│   ├── ClimateControl.h            Target temperature and motor
+│   ├── FanSafetyManagement.h       Distance and melody
+│   ├── NightControl.h              Light sensor and red LEDs
+│   ├── SystemCommunication.h       I²C answers
+│   └── Interrupts.h                1 ms timer
+├── Node_RED/                       Dashboard flow
+└── libraries/                      DHT11, Keypad, SevSeg
+</code></pre>
+<p><strong>How the code stays fast</strong></p>
+<ul>
+<li><code>loop()</code> does not use long <code>delay()</code> calls. Each job checks <code>millis()</code> and runs only when it is time.</li>
+<li>A 1 ms timer interrupt refreshes the 7-segment displays, so the digits do not flicker.</li>
+<li>The Start button uses its own interrupt, so a short press is not lost.</li>
+<li>LCD #2 writes a line only when the text changed.</li>
+</ul>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>How often</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-segment refresh</td>
+<td>1 ms</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>60 ms, only when the fan is needed</td>
+</tr>
+<tr>
+<td>Light level</td>
+<td>250 ms, average of 4 readings</td>
+</tr>
+<tr>
+<td>LCD #2</td>
+<td>400 ms</td>
+</tr>
+<tr>
+<td>I²C and dashboard update</td>
+<td>1 second</td>
+</tr>
+<tr>
+<td>Temperature and humidity</td>
+<td>2 seconds, only when there is motion</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory:</strong> MEGA-1 uses about 20 KB of 256 KB flash and 1.8 KB of 8 KB SRAM. MEGA-2 uses about 15 KB of flash and 1.4 KB of SRAM.</p></div></details>
+<details class="rd-part" id="rd-part-10"><summary><span class="rd-part-t">10. Problems and fixes</span><span class="rd-part-s">what went wrong and why</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>Too much current from one pin</strong></p>
+<p>The 4 red LEDs share one pin. The Tinkercad simulator showed a warning with 220 Ω resistors.</p>
+<p><img loading="lazy" src="assets/images/janus/led-current-fix.jpg" alt="Two simulator pictures. With 220 ohm the simulator warns about 29 mA on one pin. With 660 ohm there is no warning."></p>
+
+<pre><code class="language-text">Current for each LED   = 20 mA / 4 LEDs    = 5 mA
+Resistor for each LED  = (5 V - 2 V) / 5 mA = 600 Ω
+Used                   = 330 Ω + 330 Ω     = 660 Ω
+</code></pre>
+<p><strong>Other problems</strong></p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Why</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCD #2 was flickering</td>
+<td>The screen was cleared in every loop</td>
+<td>Write a line only when its text changed</td>
+</tr>
+<tr>
+<td>Node-RED could not open the port</td>
+<td>The Serial Monitor was using the same port</td>
+<td>Close the Serial Monitor first</td>
+</tr>
+<tr>
+<td>The display timer could disturb the DHT11</td>
+<td>The DHT11 sends its data with very short pulses</td>
+<td>Pause the timer for the 20 ms of the reading</td>
+</tr>
+<tr>
+<td>A missing echo could stop the loop</td>
+<td><code>pulseIn()</code> waits up to 1 second</td>
+<td>Wait 15 ms at most</td>
+</tr>
+<tr>
+<td>Night mode could jump on and off</td>
+<td>The light was near the limit</td>
+<td>Two limits: on below 15, off above 30</td>
+</tr>
+<tr>
+<td>The motor needs more current than a pin can give</td>
+<td>A pin is only for small loads</td>
+<td>L293D driver, separate battery, shared GND</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-11"><summary><span class="rd-part-t">11. Tests</span><span class="rd-part-s">18 of 18 passed</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All tests were done by hand on the real hardware. <strong>18 of 18 passed.</strong></p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Test</th>
+<th style="text-align: center;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Same passcode two times: display flashes 5 s, buzzer beeps 1 s</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Two different passcodes: message and start again</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><code>235#</code> shows 23.5 °C and 74.3 °F</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Wrong keys and short entries are not accepted</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Start button turns the system on and sends the target to MEGA-2</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Movement: yellow LEDs on, LCD #2 shows live values</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>No movement: yellow LEDs off</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Room warmer than the target: fan on, timer counts</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Room cool again: fan off, timer stops</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Hand closer than 20 cm: fan stops, melody plays</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Hand moves away: fan starts again, melody stops</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Object at about 20 cm: no fast switching</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>Dark: red LEDs on, "Night Mode" on LCD #2</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>Dark: the lower night target is used</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>Light again: the user's temperature comes back</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>Dashboard shows every change live</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>Phone commands work together with keypad and I²C</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>Start and reset react at once</td>
+<td style="text-align: center;">Pass</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<details class="rd-part" id="rd-part-12"><summary><span class="rd-part-t">12. Where this idea can help</span><span class="rd-part-s">real life use</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
+<li><strong>Offices and classrooms:</strong> cool a room only when people are inside.</li>
+<li><strong>Machines with moving parts:</strong> stop before a hand gets too close.</li>
+<li><strong>Rooms that are far away:</strong> check the temperature of a storage or server room from another room.</li>
+</ul>
+<p>Janus is a learning project. It is not a certified safety device.</p></div></details>
+<details class="rd-part" id="rd-part-13"><summary><span class="rd-part-t">13. Links and files</span><span class="rd-part-s">LinkedIn, portfolio, slides and report</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What is inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/blob/main/ProjectJanus.pptx" target="_blank" rel="noopener">ProjectJanus.pptx</a></td>
+<td>Slides about the ten extra features</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/blob/main/Project_Janus_Report.docx" target="_blank" rel="noopener">Project_Janus_Report.docx</a></td>
+<td>Full report: design, code, tests</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">Photos, video and diagram folder</a></td>
+<td>Demo video, two photos, circuit picture, Fritzing file</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/blob/main/Node_RED/Janus_Flows_Node-Red.json" target="_blank" rel="noopener">Node-RED flow</a></td>
+<td>The dashboard. Import it in Node-RED</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/tree/main/MegaMaster" target="_blank" rel="noopener">MegaMaster</a> and <a href="https://github.com/patelvasukumar/janus/tree/main/MegaSlave" target="_blank" rel="noopener">MegaSlave</a></td>
+<td>Code for both boards</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/janus/tree/main/libraries" target="_blank" rel="noopener">libraries</a></td>
+<td>The three libraries that the code needs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>More about the project</strong></p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>What is inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">LinkedIn post, part 1</a></td>
+<td>Full system demo</td>
+</tr>
+<tr>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">LinkedIn post, part 2</a></td>
+<td>The hardware, the software and the real life connection</td>
+</tr>
+<tr>
+<td><a href="https://www.linkedin.com/in/vasukumar-patel/details/projects/" target="_blank" rel="noopener">LinkedIn project</a></td>
+<td>Project Janus in the Projects section of the profile</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div>
+<h2>Credits</h2>
+<p>Made by <a href="https://github.com/patelvasukumar" target="_blank" rel="noopener"><strong>Vasu Patel</strong></a> and <strong>Phuong Lam Tran</strong>.</p>
+<p>Thank you to the Algonquin College MakerSpace and its two faculty members for the free HC-08 Bluetooth module.</p>
+<p>Libraries: <a href="https://github.com/Chris--A/Keypad" target="_blank" rel="noopener">Keypad</a> by Mark Stanley and Alexander Brevig, <a href="https://github.com/DeanIsMe/SevSeg" target="_blank" rel="noopener">SevSeg</a> by Dean Reading, <a href="https://github.com/dhrubasaha08/DHT11" target="_blank" rel="noopener">DHT11</a> by Dhruba Saha.</p>
+</div>
+</template>
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg">
     <div class="dlg-top">
@@ -1779,6 +3093,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
         <div id="dlgBody" class="dlg-body"></div>
         <ul id="dlgList"></ul>
         <div id="dlgSections" class="dlg-sections"></div>
+        <div id="dlgReadme" class="readme-wrap" hidden></div>
         <blockquote id="dlgQuote" class="dlg-quote" hidden></blockquote>
         <div class="tags" id="dlgTags"></div>
       </div>
@@ -2076,8 +3391,22 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link: REPO,
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7539871481833431040/', text: 'Open the post on LinkedIn' }
     },
+    vayureadme: {
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
+      meta: 'Full-Stack Web Development', title: 'Vayu: README',
+      desc: 'The full README from the project on GitHub, so you can read it here.',
+      readme: 'tpl-vayu-readme',
+      link: { href: 'https://github.com/patelvasukumar/vayu#readme', text: 'Open it on GitHub' }
+    },
+    janusreadme: {
+      tabs: [{ id: 'janus', label: 'Project Janus', short: 'Janus' }, { id: 'janusreadme', label: 'README', short: 'README' }],
+      meta: 'Embedded Systems · IoT', title: 'Project Janus: README',
+      desc: 'The full README from the project on GitHub, so you can read it here.',
+      readme: 'tpl-janus-readme',
+      link: { href: 'https://github.com/patelvasukumar/janus#readme', text: 'Open it on GitHub' }
+    },
     vayu: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
       image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Vayu: Live Physics Simulation with Three Clients',
       desc: 'A small physics simulation. Each “bouncer” is a ball in a 500 × 500 frame: gravity pulls it down, it bounces, and it loses speed until it stops. The server moves every bouncer once a second, and three different clients show the same simulation live.',
@@ -2111,7 +3440,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/', text: 'Open the post on LinkedIn' }
     },
     vayudocker: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
       videos: [{ label: 'Short film: Vayu in Docker', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
       meta: 'Full-Stack Web Development · Docker', title: 'Vayu in Docker: Run It on Any Computer',
       desc: 'ngrok shared Vayu from my laptop, but when the laptop closed, the app was gone. Now anyone can run the whole app, with its database, on their own computer with one command.',
@@ -2142,7 +3471,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/', text: 'Open the post on LinkedIn' }
     },
     vayuazure: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
       videos: [{ label: 'Short film: Vayu on Azure', src: 'assets/video/vayu-azure.mp4', poster: 'assets/images/vayu-azure-poster.jpg' }],
       meta: 'Full-Stack Web Development · Microsoft Azure', title: 'Vayu on Azure: Keep It Online When the Laptop Is Closed',
       desc: 'ngrok shared Vayu from my laptop and Docker packed the whole setup, but when the lid closed, the link was dead. So I put Vayu on a Linux server in Azure: with Wi-Fi off on my phone and my laptop closed, the ball was still bouncing.',
@@ -2175,7 +3504,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7543114133618184192/', text: 'Open the post on LinkedIn' }
     },
     vayuci: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
       videos: [{ label: 'Short film: Vayu with GitHub Actions', src: 'assets/video/vayu-github-actions.mp4', poster: 'assets/images/vayu-github-actions-poster.jpg' }],
       meta: 'Full-Stack Web Development · GitHub Actions', title: 'Vayu with GitHub Actions: Catch a Bug in 14 Seconds',
       desc: 'After every change, I still tested Vayu by hand, and if I forgot, nobody would know. Now one small file makes GitHub test it on every push. To prove it works, I broke the app on purpose: 14 seconds later the check was red, and the bug never reached the main branch.',
@@ -2206,7 +3535,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/', text: 'Open the post on LinkedIn' }
     },
     vayuk8s: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }, { id: 'vayureadme', label: 'README', short: 'README' }],
       videos: [{ label: 'Short film: Vayu on Kubernetes', src: 'assets/video/vayu-kubernetes.mp4', poster: 'assets/images/vayu-kubernetes-poster.jpg' }],
       meta: 'Full-Stack Web Development · Kubernetes', title: 'Vayu on Kubernetes: Back in 23.6 Seconds',
       desc: 'Vayu was online and tested, but one question was still open: if it crashes at 3 in the morning, who starts it again? I ran it on Kubernetes on my laptop as two pods, one for the web app and one for the database, and then deleted them on purpose. Kubernetes brought both back by itself, and the ball was exactly where I left it.',
@@ -2311,16 +3640,35 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       embeds: [{ label: 'The post on LinkedIn', src: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7531941543838932992' }]
     },
     janus: {
-      image: 'assets/images/project-janus.jpg', videos: [{ label: 'Part 1: Full system demo', src: 'assets/video/janus-part1-demo.mp4', poster: 'assets/images/janus-part1-cover.jpg' }, { label: 'Part 2: Inside the hardware & software', src: 'assets/video/janus-part2-inside.mp4', poster: 'assets/images/janus-part2-cover.jpg' }],
+      tabs: [{ id: 'janus', label: 'Project Janus', short: 'Janus' }, { id: 'janusreadme', label: 'README', short: 'README' }],
+      image: 'assets/images/project-janus.jpg', imageCaption: 'The full build',
+      gallery: [
+        { src: 'assets/images/janus/how-it-talks.jpg', caption: 'How the parts talk' },
+        { src: 'assets/images/janus/motion.jpg', caption: 'Motion: the yellow LEDs turn on' },
+        { src: 'assets/images/janus/fan-running.jpg', caption: 'Too warm: the fan runs' },
+        { src: 'assets/images/janus/safety-stop.jpg', caption: 'Hand too close: safety stop' },
+        { src: 'assets/images/janus/night-mode.jpg', caption: 'Dark: night mode at 22 °C' },
+        { src: 'assets/images/janus/dashboard.jpg', caption: 'Node-RED dashboard over Wi-Fi' },
+        { src: 'assets/images/janus/phone-status.jpg', caption: 'STATUS from the phone over Bluetooth' },
+        { src: 'assets/images/janus/parts-labelled.jpg', caption: 'Every part, labelled' },
+        { src: 'assets/images/janus/circuit.jpg', caption: 'Circuit diagram (Fritzing)' },
+        { src: 'assets/images/janus/led-current-fix.jpg', caption: 'Fixing the LED current' }
+      ],
+      videos: [{ label: 'Part 1: Full system demo', src: 'assets/video/janus-part1-demo.mp4', poster: 'assets/images/janus-part1-cover.jpg' }, { label: 'Part 2: Inside the hardware & software', src: 'assets/video/janus-part2-inside.mp4', poster: 'assets/images/janus-part2-cover.jpg' }],
       meta: 'Embedded Systems · IoT', title: 'Project Janus: IoT Smart Room Monitoring & Control System',
-      desc: 'An IoT smart room monitoring and control system based on real-life building automation. Like the two-faced Roman god Janus, it has two Arduino MEGA 2560 boards working together over I2C: one faces the user and the other faces the room.',
+      desc: 'A wireless room climate controller on two Arduino MEGA 2560 boards, built with my teammate Phuong Lam Tran. The fan runs only when someone is in the room and it is too warm, stops at once if a hand comes closer than 20 cm, and switches to night mode by itself when it gets dark. It works from the keypad, from a phone over Bluetooth, or from any browser on the same Wi-Fi. Like the two-faced Roman god Janus, one board faces the user and the other faces the room.',
       sections: [
         { title: 'Real-life system features', items: [
           'Secure access: a keypad passcode saved in EEPROM, so it survives a power cut.',
           'Occupancy-based climate control: the fan runs only when motion is detected (PIR) and the temperature (DHT11) is above the setpoint.',
-          'Safety interlock: the fan stops and an alarm plays if an object comes within 20 cm of the blade (ultrasonic sensor).',
+          'Safety interlock: the fan stops and a melody plays if an object comes within 20 cm of the blade (ultrasonic sensor).',
           'Night setback: a photoresistor detects darkness and switches to a lower night temperature.',
           'Fail-safe: the room board turns the fan off if the control board stops responding for 5 seconds.'
+        ] },
+        { title: 'How the two boards talk', items: [
+          'MEGA-1 is the I2C master and MEGA-2 is the slave at address 8. Every second, MEGA-1 sends the state and the target, and MEGA-2 answers with 9 values: temperature, humidity, fan, night mode, motion, alert, target, fan seconds and light level.',
+          'MEGA-1 also sends one line of JSON over USB to Node-RED every second.',
+          'A command from the phone and one from the dashboard go through the same code: START, STOP, STATUS, TEMP:235, SET_PASS, RESET and HELP.'
         ] },
         { title: 'Personal modifications and creativity', items: [
           'Phone control over Bluetooth (HC-08) with START, STOP, STATUS, SetTemperature and SetPassword commands.',
@@ -2331,13 +3679,30 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
           'Fixed-size data types and all three memory types (Flash, SRAM, EEPROM) to fit in 8 KB of RAM.',
           'Modular code with header files, and circuits simulated in Tinkercad before building.'
         ] },
+        { title: 'Problems and fixes', items: [
+          'Too much current from one pin: four red LEDs share pin D35, so each gets 5 mA. (5 V − 2 V) / 5 mA = 600 Ω, so each LED got 330 Ω + 330 Ω = 660 Ω, and the simulator warning was gone.',
+          'LCD #2 flickered because it was cleared in every loop. Now a line is written only when its text changes.',
+          'The 1 ms display timer could disturb the DHT11, so it pauses for the 20 ms of each reading.',
+          'A missing echo could stop the loop for up to 1 second, so pulseIn() waits 15 ms at most.',
+          'Night mode could jump on and off near the limit, so it uses two limits: on below 15, off above 30.'
+        ] },
+        { title: 'Tested on the real hardware', items: [
+          '18 of 18 tests passed, all done by hand: passcode, temperature entry, motion, fan, safety stop, night mode, dashboard and phone commands.',
+          'MEGA-1 uses about 20 KB of 256 KB flash and 1.8 KB of 8 KB SRAM. MEGA-2 uses about 15 KB of flash and 1.4 KB of SRAM.'
+        ] },
         { title: 'Engineering highlights', items: [
           'State machine, interrupts and non-blocking millis() timing.',
           'I2C messaging, JSON telemetry, hysteresis and motor driver isolation (L293D).'
+        ] },
+        { title: 'Where this idea can help', items: [
+          'Offices and classrooms: cool a room only when people are inside.',
+          'Machines with moving parts: stop before a hand gets too close.',
+          'Rooms that are far away: check a storage or server room from another room.'
         ] }
       ],
       quote: 'Real systems are not just about features. They need safe power, clear communication and a plan for when something fails.',
-      tags: ['Arduino MEGA 2560', 'I2C', 'Bluetooth', 'Node-RED', 'IoT', 'EEPROM', 'Tinkercad'], link: REPO,
+      tags: ['Arduino MEGA 2560', 'C++', 'I2C', 'Bluetooth', 'Node-RED', 'IoT', 'EEPROM', 'DHT11', 'L293D', 'Tinkercad', 'Fritzing'],
+      link: { href: 'https://github.com/patelvasukumar/janus', text: 'View the code on GitHub' },
       links: [
         { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/', text: 'Part 1 on LinkedIn' },
         { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/', text: 'Part 2 on LinkedIn' }
@@ -2477,9 +3842,8 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     var many = items.length > 1, i = 0;
     var head = document.createElement('div'); head.className = 'mbox-head';
     var h = document.createElement('h4');
-    var hi = document.createElement('span'); hi.className = 'mbox-ico'; hi.setAttribute('aria-hidden', 'true'); hi.innerHTML = kind === 'img' ? IMG_ICO : VID_ICO;
     var ht = document.createElement('span'); ht.className = 'mbox-title';
-    h.appendChild(hi); h.appendChild(ht);
+    h.appendChild(ht);
     var count = document.createElement('span'); count.className = 'mbox-count';
     var nav = document.createElement('div'); nav.className = 'mbox-nav';
     function arrow(cls, label, svg, step) {
@@ -2551,6 +3915,10 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       tb.appendChild(b);
     });
     tb.hidden = !(d.tabs && d.tabs.length);
+    requestAnimationFrame(function () {
+      var act = tb.querySelector('[aria-selected="true"]');
+      if (act && tb.scrollWidth > tb.clientWidth + 1) tb.scrollLeft = act.offsetLeft - (tb.clientWidth - act.offsetWidth) / 2;
+    });
     document.getElementById('dlgMeta').textContent = d.meta;
     document.getElementById('dlgTitle').textContent = d.title;
     document.getElementById('dlgDesc').textContent = d.desc;
@@ -2566,6 +3934,26 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       s.items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; l.appendChild(li); });
       sec.appendChild(l);
     });
+    var rdw = document.getElementById('dlgReadme'); rdw.textContent = '';
+    if (d.readme) {
+      var tpl = document.getElementById(d.readme);
+      if (tpl) rdw.appendChild(tpl.content.cloneNode(true));
+      rdw.querySelectorAll('details.rd-part').forEach(function (part) {
+        var body = part.querySelector('.rd-part-body'), sum = part.querySelector('summary');
+        var cb = document.createElement('button');
+        cb.type = 'button'; cb.className = 'tile-close rd-close';
+        cb.innerHTML = 'Close<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+        cb.setAttribute('aria-label', 'Close ' + part.querySelector('.rd-part-t').textContent);
+        cb.addEventListener('click', function () {
+          part.open = false;
+          sum.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          sum.focus({ preventScroll: true });
+        });
+        body.appendChild(cb);
+      });
+    }
+    rdw.hidden = !d.readme;
+    dlg.classList.toggle('is-readme', !!d.readme);
     var q = document.getElementById('dlgQuote'); q.textContent = d.quote || ''; q.hidden = !d.quote;
     var tg = document.getElementById('dlgTags'); tg.textContent = '';
     (d.tags || []).forEach(function (t) { var s = document.createElement('span'); s.textContent = t; tg.appendChild(s); });
@@ -3020,6 +4408,21 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   });
 })();
 
+/* README tabs: links to a heading open that section and scroll to it */
+(function () {
+  var rdw = document.getElementById('dlgReadme');
+  if (!rdw) return;
+  rdw.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    var t = rdw.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    var part = t.closest('details');
+    if (part) part.open = true;
+    setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  });
+})();
 /* Grades: one level at a time, and View all */
 (function () {
   var tile = document.getElementById('grades-tile'), wrap = document.getElementById('grSlides');
