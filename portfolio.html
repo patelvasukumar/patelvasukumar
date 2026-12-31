@@ -906,6 +906,81 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico.bar-ico-azure img { width: 18px; height: 18px; }
   .bar-icos:has(> .bar-ico:nth-child(3)) .bar-ico.bar-ico-gha img { width: 21px; height: 21px; }
 }
+
+/* Kubernetes certificate */
+.gr-card.ct-k8s { --lv: #326ce5; }
+.ct-logo.ct-logo-k8s { display: grid; place-items: center; background: #ffffff; }
+.ct-logo.ct-logo-k8s img { width: 26px; height: 26px; display: block; }
+.ct-head .ct-logo.ct-logo-k8s img { width: 31px; height: 31px; }
+.feat-ico.feat-ico-k8s { left: 240px; background: #ffffff; box-shadow: 0 0 0 4px color-mix(in srgb, #326ce5 24%, var(--tile)), 0 12px 20px -12px rgba(17, 20, 24, 0.55); }
+.feat-ico.feat-ico-k8s img { width: 35px; height: 35px; display: block; }
+.feat-card:hover .feat-ico.feat-ico-k8s { box-shadow: 0 0 0 4px color-mix(in srgb, #326ce5 34%, var(--tile)), 0 14px 22px -12px rgba(17, 20, 24, 0.6); }
+.bar-ico.bar-ico-k8s, .bar:hover .bar-ico.bar-ico-k8s { background: #ffffff; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #326ce5 30%, transparent); }
+.bar-ico.bar-ico-k8s img { width: 31px; height: 31px; display: block; }
+@media (max-width: 560px) {
+  .bar-icos:has(> .bar-ico:nth-child(5)) { grid-template-columns: repeat(2, 24px); gap: 3px; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) > .bar-ico:nth-child(5) { grid-column: 1 / -1; justify-self: center; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) .bar-ico { width: 24px; height: 24px; border-radius: 7px; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) .bar-ico svg { width: 14px; height: 14px; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) .bar-ico.bar-ico-azure img { width: 16px; height: 16px; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) .bar-ico.bar-ico-gha img { width: 19px; height: 19px; }
+  .bar-icos:has(> .bar-ico:nth-child(5)) .bar-ico.bar-ico-k8s img { width: 20px; height: 20px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico { top: -20px; width: 40px; height: 40px; border-radius: 13px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico svg { width: 21px; height: 21px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-docker { left: 62px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-azure { left: 108px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-azure img { width: 27px; height: 27px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-gha { left: 154px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-gha img { width: 28px; height: 28px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-k8s { left: 200px; }
+  .feat-card:has(.feat-ico-k8s) .feat-ico.feat-ico-k8s img { width: 29px; height: 29px; }
+}
+
+.ct-close { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 0; padding: 8px 14px 8px 16px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--text) 14%, transparent); background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.ct-close svg { width: 16px; height: 16px; }
+.ct-close:hover { background: var(--lv); border-color: var(--lv); color: #ffffff; }
+.ct-close:focus-visible { outline: 2px solid var(--lv); outline-offset: 2px; }
+
+.tile-close { align-self: center; display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 8px 14px 8px 16px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--text) 14%, transparent); background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.tile-close svg { width: 16px; height: 16px; }
+.tile-close:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tile-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Grades: one level at a time */
+.gr-carousel { display: grid; gap: 14px; }
+.gr-bar { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.gr-nav { display: inline-flex; align-items: center; gap: 10px; }
+.gr-arrow { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, opacity 200ms ease; }
+.gr-arrow svg { width: 18px; height: 18px; }
+.gr-arrow:hover:not(:disabled) { transform: scale(1.08); background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.gr-arrow:disabled { opacity: .35; cursor: default; }
+.gr-arrow:focus-visible, .gr-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gr-pos { min-width: 138px; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.gr-pos small { font-weight: 600; font-size: 13px; color: var(--muted); }
+.gr-dots { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.gr-dot { width: 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.gr-dot:hover { transform: scale(1.08); color: var(--text); }
+.gr-dot.on { background: var(--dc, var(--accent)); color: #ffffff; box-shadow: none; }
+.gr-all-btn { margin-left: auto; }
+.gr-slides { touch-action: pan-y; }
+.gr-slides > * { display: none !important; }
+.gr-slides > .is-on { display: grid !important; animation: grIn 300ms cubic-bezier(.2,.8,.2,1); }
+.gr-slides[data-dir="back"] > .is-on { animation-name: grInBack; }
+@keyframes grIn { from { opacity: 0; transform: translateX(18px); } }
+@keyframes grInBack { from { opacity: 0; transform: translateX(-18px); } }
+.gr-all { width: min(1000px, calc(100% - 32px)); }
+.gr-all-in { padding: 28px; display: grid; gap: 18px; }
+.gr-all-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.gr-all-top h3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
+.gr-all-close { justify-self: center; margin-top: 4px; }
+@media (max-width: 560px) {
+  .gr-bar { gap: 10px; }
+  .gr-pos { min-width: 116px; font-size: 14px; }
+  .gr-all-btn { margin-left: 0; }
+  .gr-all-in { padding: 20px 16px; }
+  .gr-all-top h3 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .gr-slides > .is-on { animation: none; } }
 </style>
 </head>
 <body>
@@ -983,7 +1058,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
           <a class="stat-note stat-go" href="https://www.linkedin.com/in/vasukumar-patel/recent-activity/all/" target="_blank" rel="noopener" tabindex="-1">reaching 9,000+ people on LinkedIn <span class="stat-arrow" aria-label="See my posts on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
         </div>
         <div class="stat-slide c-purple" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
-          <span class="big stat-num"><span id="skillCount">200</span><span class="stat-plus">+</span></span>
+          <span class="big stat-num"><span id="skillCount">250</span><span class="stat-plus">+</span></span>
           <span class="stat-pill"><i></i>Skills</span>
           <a class="stat-note stat-go" href="#skills-tile" tabindex="-1">across hardware and software <span class="stat-arrow" aria-label="See all my skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
         </div>
@@ -1039,6 +1114,39 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="tile c4 certs-tile no-tilt" id="certs-tile" data-min-name="certificates">
       <span class="label">Certificates</span><button class="tile-min" type="button" aria-expanded="true" aria-label="Minimize certificates"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="gr-stack">
+        <div class="gr-card ct-card ct-k8s ct-acc">
+          <button class="ct-head" type="button" id="ct-head-k8s" aria-expanded="false" aria-controls="ct-body-k8s"><span class="ct-logo ct-logo-k8s" aria-hidden="true"><img src="assets/images/certificates/kubernetes-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="ct-head-text"><span class="ct-head-title">Learning Kubernetes</span><span class="ct-head-skills"><span class="ct-head-skill">Kubernetes</span><span class="ct-head-skill">Container Orchestration</span><span class="ct-head-skill">DevOps</span></span></span><span class="ct-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="ct-body" id="ct-body-k8s" role="region" aria-labelledby="ct-head-k8s" inert>
+            <div class="ct-body-in">
+              <div class="ct-grid">
+              <div class="ct-info">
+                <ul class="ct-points">
+                  <li><span class="ct-pi pi-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span><span>A hotel for your containers: the cluster is the hotel, each node is a floor, and a pod is a suite whose rooms are your containers.</span></li>
+                  <li><span class="ct-pi pi-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span>A deployment is the order you give the manager, like "always keep 3 suites ready", written once in a YAML file. A service is the reception that sends guests to a suite that is open.</span></li>
+                  <li><span class="ct-pi pi-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Requests and limits are the electricity rule: how much power a suite is promised, and the most it can use.</span></li>
+                  <li><span class="ct-pi pi-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span>The control plane is the manager. I write what I want, and it keeps fixing the difference, even when a whole floor closes. For one small app, Docker Compose is still enough.</span></li>
+                </ul>
+                <div class="actions ct-actions">
+                  <a class="btn" href="https://www.linkedin.com/learning/certificates/1e379756f1dc29649e9ef5d128e3a9b31d9221c8ba94ce9bb3d31ebb9a0c65fb/" target="_blank" rel="noopener"><svg class="btn-ico ct-award" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.6L7 22l5-3 5 3-1.6-8.4" fill="#ef4444"/><circle cx="12" cy="9" r="6.5" fill="#f59e0b"/><circle cx="12" cy="9" r="3.6" fill="#fde68a"/></svg>Show credential</a>
+                  <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7544151137172639744/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read my post</a>
+                </div>
+              </div>
+              <button class="gr-shot ct-shot" type="button" aria-label="Open the certificate full size"><img src="assets/images/certificates/kubernetes.jpg" alt="Learning Kubernetes certificate of completion" width="1280" height="989" loading="lazy" draggable="false"></button>
+              <div class="ct-impl">
+                <div class="ct-impl-head">
+                  <h5>Real-life implementation: Vayu on Kubernetes</h5>
+                  <div class="actions ct-impl-actions">
+                    <a class="btn ghost" href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#ffffff" stroke="#d0d7de"/><g transform="translate(3.6 3.6) scale(.7)"><path fill="#111418" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></g></svg>View the code on GitHub</a>
+                    <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7544315777559019520/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#ffffff" d="M7.1 9.6h2.5v8H7.1zM8.35 5.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zM11.1 9.6h2.4v1.1h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83v4.37h-2.5v-3.87c0-.92-.02-2.11-1.29-2.11-1.29 0-1.49 1.01-1.49 2.04v3.94h-2.5z"/></svg>Read the post on LinkedIn</a>
+                    <button class="btn" type="button" id="openVayuK8s"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M14 3h7v7M21 3l-8.5 8.5"/></svg>Open the project</button>
+                  </div>
+                </div>
+                <video controls preload="none" playsinline poster="assets/images/vayu-kubernetes-poster.jpg" src="assets/video/vayu-kubernetes.mp4" aria-label="Short film: Vayu on Kubernetes"></video>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="gr-card ct-card ct-gha ct-acc">
           <button class="ct-head" type="button" id="ct-head-gha" aria-expanded="false" aria-controls="ct-body-gha"><span class="ct-logo ct-logo-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="ct-head-text"><span class="ct-head-title">Learning GitHub Actions</span><span class="ct-head-skills"><span class="ct-head-skill">GitHub</span><span class="ct-head-skill">CI/CD</span></span></span><span class="ct-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="ct-body" id="ct-body-gha" role="region" aria-labelledby="ct-head-gha" inert>
@@ -1141,67 +1249,77 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </div>
     </div>
     <div class="tile c4 skills-tile no-tilt is-min" id="skills-tile" data-min-name="skills and tools">
-      <span class="label">Skills &amp; tools <span class="label-pill">200+</span></span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+      <span class="label">Skills &amp; tools <span class="label-pill">250+</span></span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand skills and tools"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="skill-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="skillSearch" placeholder="Search skills" aria-label="Search skills" autocomplete="off"><span class="skill-none" id="skillNone" hidden>No matching skills</span></div>
       <div class="skill-grid">
         <div class="skill-group">
           <h4>Languages</h4>
-          <div class="skill-chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">R</span><span class="chip">Assembly (HCS12)</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Batch</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span><span class="chip">JSON</span><span class="chip">TypeScript</span></div>
+          <div class="skill-chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">R</span><span class="chip">Assembly (HCS12)</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Batch</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span><span class="chip">JSON</span><span class="chip">TypeScript</span><span class="chip">YAML</span></div>
         </div>
         <div class="skill-group">
           <h4>Embedded &amp; IoT</h4>
-          <div class="skill-chips"><span class="chip">Arduino</span><span class="chip">Microcontrollers</span><span class="chip">Firmware</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">I2C</span><span class="chip">Serial / UART</span><span class="chip">Interrupts</span><span class="chip">Timers</span><span class="chip">EEPROM</span><span class="chip">Bluetooth (HC-08)</span><span class="chip">Sensors (PIR, Ultrasonic, DHT11, LDR, Thermistor)</span><span class="chip">LCD &amp; 7-Segment Displays</span><span class="chip">Keypads</span><span class="chip">Shift Registers</span><span class="chip">Motor Drivers (L293D)</span><span class="chip">Breadboarding</span><span class="chip">Node-RED</span><span class="chip">HCS12 / Dragon12</span><span class="chip">NVIDIA Jetson</span></div>
+          <div class="skill-chips"><span class="chip">Arduino</span><span class="chip">Microcontrollers</span><span class="chip">Firmware</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">I2C</span><span class="chip">Serial / UART</span><span class="chip">Interrupts</span><span class="chip">Timers</span><span class="chip">EEPROM</span><span class="chip">Bluetooth (HC-08)</span><span class="chip">Sensors (PIR, Ultrasonic, DHT11, LDR, Thermistor)</span><span class="chip">LCD &amp; 7-Segment Displays</span><span class="chip">Keypads</span><span class="chip">Shift Registers</span><span class="chip">Motor Drivers (L293D)</span><span class="chip">Breadboarding</span><span class="chip">Node-RED</span><span class="chip">HCS12 / Dragon12</span><span class="chip">NVIDIA Jetson</span><span class="chip">PWM</span><span class="chip">ADC (Analog Input)</span><span class="chip">Non-Blocking Timing (millis)</span><span class="chip">Finite State Machines</span><span class="chip">SoftwareSerial</span><span class="chip">Hysteresis Control</span><span class="chip">Fail-Safe Design</span><span class="chip">Building Automation</span><span class="chip">Resistor Calculations (Ohm's Law)</span><span class="chip">Memory Optimization (Flash, SRAM, EEPROM)</span><span class="chip">Buzzers &amp; Alarms</span></div>
         </div>
         <div class="skill-group">
           <h4>Backend &amp; APIs</h4>
-          <div class="skill-chips"><span class="chip">FastAPI</span><span class="chip">Jakarta EE 10</span><span class="chip">EJB</span><span class="chip">JAX-RS</span><span class="chip">REST APIs</span><span class="chip">Servlets</span><span class="chip">JDBC</span><span class="chip">Jakarta Persistence (JPA)</span><span class="chip">CDI</span><span class="chip">Bean Validation</span><span class="chip">JTA Transactions</span><span class="chip">SQLAlchemy</span><span class="chip">PHP PDO</span><span class="chip">Java Sockets (Client–Server)</span><span class="chip">Java Serialization</span><span class="chip">Internationalization (i18n)</span><span class="chip">WAR Deployment</span><span class="chip">Full-Stack Development</span><span class="chip">Client–Server Architecture</span><span class="chip">Socket Programming</span></div>
+          <div class="skill-chips"><span class="chip">FastAPI</span><span class="chip">Jakarta EE 10</span><span class="chip">EJB</span><span class="chip">JAX-RS</span><span class="chip">REST APIs</span><span class="chip">Servlets</span><span class="chip">JDBC</span><span class="chip">Jakarta Persistence (JPA)</span><span class="chip">CDI</span><span class="chip">Bean Validation</span><span class="chip">JTA Transactions</span><span class="chip">SQLAlchemy</span><span class="chip">PHP PDO</span><span class="chip">Java Sockets (Client–Server)</span><span class="chip">Java Serialization</span><span class="chip">Internationalization (i18n)</span><span class="chip">WAR Deployment</span><span class="chip">Full-Stack Development</span><span class="chip">Client–Server Architecture</span><span class="chip">Socket Programming</span><span class="chip">Pydantic</span><span class="chip">Uvicorn</span><span class="chip">Gmail API</span><span class="chip">EJB Timers (@Schedule)</span><span class="chip">PHP Sessions</span></div>
         </div>
         <div class="skill-group">
           <h4>Frontend, GUI &amp; Mobile</h4>
-          <div class="skill-chips"><span class="chip">React</span><span class="chip">JSX</span><span class="chip">AngularJS</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">Bootstrap</span><span class="chip">HTML Canvas</span><span class="chip">Jakarta Faces (JSF)</span><span class="chip">JavaFX</span><span class="chip">GluonFX</span><span class="chip">Java Swing</span><span class="chip">AWT</span><span class="chip">Qt (C++)</span><span class="chip">Vite</span><span class="chip">GUI Development</span><span class="chip">User Interface Design</span><span class="chip">Event-Driven Programming</span><span class="chip">Game Development</span></div>
+          <div class="skill-chips"><span class="chip">React</span><span class="chip">JSX</span><span class="chip">AngularJS</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">Bootstrap</span><span class="chip">HTML Canvas</span><span class="chip">Jakarta Faces (JSF)</span><span class="chip">JavaFX</span><span class="chip">GluonFX</span><span class="chip">Java Swing</span><span class="chip">AWT</span><span class="chip">Qt (C++)</span><span class="chip">Vite</span><span class="chip">GUI Development</span><span class="chip">User Interface Design</span><span class="chip">Event-Driven Programming</span><span class="chip">Game Development</span><span class="chip">HTML Forms &amp; Validation</span><span class="chip">HTML5 Audio &amp; Video</span><span class="chip">Responsive Web Design</span><span class="chip">Service Workers</span><span class="chip">Cross-Platform Apps (Android, iOS, Desktop)</span></div>
         </div>
         <div class="skill-group">
           <h4>Databases</h4>
-          <div class="skill-chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Apache Derby</span><span class="chip">Supabase</span><span class="chip">Alembic</span><span class="chip">Database Design</span><span class="chip">ER Modelling</span><span class="chip">Keys &amp; Constraints</span><span class="chip">Joins &amp; Aggregation</span><span class="chip">Views &amp; Indexes</span><span class="chip">Transactions</span><span class="chip">Backup &amp; Restore</span><span class="chip">Relational Databases</span><span class="chip">DBMS</span><span class="chip">Data Modelling</span></div>
+          <div class="skill-chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Apache Derby</span><span class="chip">Supabase</span><span class="chip">Alembic</span><span class="chip">Database Design</span><span class="chip">ER Modelling</span><span class="chip">Keys &amp; Constraints</span><span class="chip">Joins &amp; Aggregation</span><span class="chip">Views &amp; Indexes</span><span class="chip">Transactions</span><span class="chip">Backup &amp; Restore</span><span class="chip">Relational Databases</span><span class="chip">DBMS</span><span class="chip">Data Modelling</span><span class="chip">Neo4j</span><span class="chip">Cypher</span><span class="chip">Subqueries</span><span class="chip">Set Operations (UNION, INTERSECT, EXCEPT)</span><span class="chip">DDL &amp; DML</span></div>
         </div>
         <div class="skill-group">
           <h4>Security</h4>
-          <div class="skill-chips"><span class="chip">Authentication</span><span class="chip">Role-Based Access</span><span class="chip">JWT</span><span class="chip">Password Hashing (PBKDF2)</span><span class="chip">Jakarta Security</span><span class="chip">API Keys</span><span class="chip">Vigenère Cipher</span></div>
+          <div class="skill-chips"><span class="chip">Authentication</span><span class="chip">Role-Based Access</span><span class="chip">JWT</span><span class="chip">Password Hashing (PBKDF2)</span><span class="chip">Jakarta Security</span><span class="chip">API Keys</span><span class="chip">Vigenère Cipher</span><span class="chip">OAuth 2.0</span><span class="chip">Encryption (Fernet)</span><span class="chip">Secrets Management</span></div>
         </div>
         <div class="skill-group">
           <h4>Systems &amp; Low-Level</h4>
-          <div class="skill-chips"><span class="chip">Linux</span><span class="chip">POSIX</span><span class="chip">Signal Handling</span><span class="chip">Memory Management</span><span class="chip">Pointers &amp; Dynamic Memory</span><span class="chip">File I/O</span><span class="chip">Compiler Construction</span><span class="chip">Regular Expressions</span><span class="chip">Shell Scripting</span><span class="chip">Multithreading</span><span class="chip">C++ STL</span><span class="chip">Smart Pointers</span><span class="chip">Generics</span><span class="chip">Low-Level Programming</span><span class="chip">Concurrent Programming</span><span class="chip">Exception Handling</span></div>
+          <div class="skill-chips"><span class="chip">Linux</span><span class="chip">POSIX</span><span class="chip">Signal Handling</span><span class="chip">Memory Management</span><span class="chip">Pointers &amp; Dynamic Memory</span><span class="chip">File I/O</span><span class="chip">Compiler Construction</span><span class="chip">Regular Expressions</span><span class="chip">Shell Scripting</span><span class="chip">Multithreading</span><span class="chip">C++ STL</span><span class="chip">Smart Pointers</span><span class="chip">Generics</span><span class="chip">Low-Level Programming</span><span class="chip">Concurrent Programming</span><span class="chip">Exception Handling</span><span class="chip">Structs</span><span class="chip">Function Pointers</span><span class="chip">Operator Overloading</span><span class="chip">C++ Templates</span><span class="chip">Java Streams &amp; Lambdas</span><span class="chip">Addressing Modes (Assembly)</span><span class="chip">Subroutines &amp; Stack (Assembly)</span><span class="chip">BCD Arithmetic</span><span class="chip">systemd Services</span></div>
         </div>
         <div class="skill-group">
           <h4>Data Structures &amp; Algorithms</h4>
-          <div class="skill-chips"><span class="chip">Linked Lists</span><span class="chip">Stacks &amp; Queues</span><span class="chip">Hash Tables</span><span class="chip">Trees</span><span class="chip">Recursion</span><span class="chip">Sorting</span><span class="chip">Searching</span><span class="chip">Big-O Analysis</span><span class="chip">Algorithm Implementation</span><span class="chip">Java Collections</span></div>
+          <div class="skill-chips"><span class="chip">Linked Lists</span><span class="chip">Stacks &amp; Queues</span><span class="chip">Hash Tables</span><span class="chip">Trees</span><span class="chip">Recursion</span><span class="chip">Sorting</span><span class="chip">Searching</span><span class="chip">Big-O Analysis</span><span class="chip">Algorithm Implementation</span><span class="chip">Java Collections</span><span class="chip">Data Structures</span></div>
         </div>
         <div class="skill-group">
           <h4>Networking</h4>
-          <div class="skill-chips"><span class="chip">TCP/IP</span><span class="chip">OSI Model</span><span class="chip">Subnetting</span><span class="chip">IPv6</span><span class="chip">Static Routing</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">NAT</span><span class="chip">ARP</span><span class="chip">ICMP</span><span class="chip">Ethernet &amp; Switching</span><span class="chip">Wireless Networks</span><span class="chip">Network Protocols</span><span class="chip">Packet Analysis</span></div>
+          <div class="skill-chips"><span class="chip">TCP/IP</span><span class="chip">OSI Model</span><span class="chip">Subnetting</span><span class="chip">IPv6</span><span class="chip">Static Routing</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">NAT</span><span class="chip">ARP</span><span class="chip">ICMP</span><span class="chip">Ethernet &amp; Switching</span><span class="chip">Wireless Networks</span><span class="chip">Network Protocols</span><span class="chip">Packet Analysis</span><span class="chip">Computer Networking</span><span class="chip">HTTP</span><span class="chip">Router Configuration</span><span class="chip">SSH Tunnels</span><span class="chip">Cloudflare Tunnel</span></div>
         </div>
         <div class="skill-group">
           <h4>Software &amp; Platforms</h4>
-          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Microsoft Azure</span><span class="chip">Azure CLI</span><span class="chip">SSH</span><span class="chip">Caddy</span><span class="chip">CI/CD</span></div>
+          <div class="skill-chips"><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">NetBeans</span><span class="chip">Arduino IDE</span><span class="chip">MySQL Workbench</span><span class="chip">pgAdmin</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span><span class="chip">Multisim</span><span class="chip">Tinkercad</span><span class="chip">Fritzing</span><span class="chip">ERDPlus</span><span class="chip">UMLet</span><span class="chip">Draw.io</span><span class="chip">PlantUML</span><span class="chip">VMware</span><span class="chip">WSL</span><span class="chip">Ubuntu</span><span class="chip">GlassFish 7</span><span class="chip">Replit</span><span class="chip">Supabase</span><span class="chip">ngrok</span><span class="chip">Google Drive</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Excel</span><span class="chip">Cloud Computing</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Microsoft Azure</span><span class="chip">Azure CLI</span><span class="chip">SSH</span><span class="chip">Caddy</span><span class="chip">CI/CD</span><span class="chip">Kubernetes</span><span class="chip">Container Orchestration</span><span class="chip">DevOps</span><span class="chip">kubectl</span><span class="chip">curl</span><span class="chip">Vercel</span><span class="chip">Playwright</span><span class="chip">Docker Desktop</span><span class="chip">Health Checks (Readiness Probes)</span><span class="chip">Persistent Volumes</span></div>
         </div>
         <div class="skill-group">
           <h4>Build, Test &amp; Debug</h4>
-          <div class="skill-chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Maven</span><span class="chip">CMake</span><span class="chip">Ninja</span><span class="chip">Make</span><span class="chip">GCC</span><span class="chip">Clang</span><span class="chip">MSVC</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">pytest</span><span class="chip">Javadoc</span><span class="chip">UML</span><span class="chip">JAR Packaging</span><span class="chip">Batch Processing</span></div>
+          <div class="skill-chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Maven</span><span class="chip">CMake</span><span class="chip">Ninja</span><span class="chip">Make</span><span class="chip">GCC</span><span class="chip">Clang</span><span class="chip">MSVC</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">pytest</span><span class="chip">Javadoc</span><span class="chip">UML</span><span class="chip">JAR Packaging</span><span class="chip">Batch Processing</span><span class="chip">Unit Testing</span><span class="chip">Integration Testing</span><span class="chip">Code Coverage (pytest-cov)</span><span class="chip">Git Branching Workflow</span><span class="chip">Bug Documentation</span><span class="chip">Browser Automation</span></div>
         </div>
         <div class="skill-group">
           <h4>Math &amp; Data</h4>
-          <div class="skill-chips"><span class="chip">Web Scraping (Python)</span><span class="chip">Excel Data Automation</span><span class="chip">Numerical Methods</span><span class="chip">Taylor Series</span><span class="chip">Numerical Integration (Simpson, Trapezoid)</span><span class="chip">Regression</span><span class="chip">Statistics</span><span class="chip">Data Visualization (R)</span></div>
+          <div class="skill-chips"><span class="chip">Web Scraping (Python)</span><span class="chip">Excel Data Automation</span><span class="chip">Numerical Methods</span><span class="chip">Taylor Series</span><span class="chip">Numerical Integration (Simpson, Trapezoid)</span><span class="chip">Regression</span><span class="chip">Statistics</span><span class="chip">Data Visualization (R)</span><span class="chip">Euler &amp; Runge–Kutta (ODEs)</span><span class="chip">Error Analysis</span><span class="chip">Data Entry</span><span class="chip">PDF &amp; Word Generation (Python)</span></div>
         </div>
         <div class="skill-group">
           <h4>Ways of working</h4>
-          <div class="skill-chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Design Patterns</span><span class="chip">Flowcharts &amp; Pseudocode</span><span class="chip">Debugging</span><span class="chip">Software Testing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Technical Writing</span><span class="chip">Presentations</span><span class="chip">Software Design</span><span class="chip">MVC Architecture</span><span class="chip">Code Reusability</span><span class="chip">Abstract Classes</span><span class="chip">Technical Documentation</span><span class="chip">Command-Line Applications</span><span class="chip">Team Management</span><span class="chip">Creative Problem Solving</span></div>
+          <div class="skill-chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Design Patterns</span><span class="chip">Flowcharts &amp; Pseudocode</span><span class="chip">Debugging</span><span class="chip">Software Testing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Technical Writing</span><span class="chip">Presentations</span><span class="chip">Software Design</span><span class="chip">MVC Architecture</span><span class="chip">Code Reusability</span><span class="chip">Abstract Classes</span><span class="chip">Technical Documentation</span><span class="chip">Command-Line Applications</span><span class="chip">Team Management</span><span class="chip">Creative Problem Solving</span><span class="chip">Inheritance &amp; Polymorphism</span><span class="chip">Java Interfaces</span></div>
         </div>
       </div>
     </div>
     <div class="tile c4 grades-tile no-tilt is-min" id="grades-tile" data-min-name="grades">
       <span class="label">Grades <span class="label-pill">★ Dean’s List in all levels</span></span><button class="tile-min" type="button" aria-expanded="false" aria-label="Expand grades"><svg class="mi-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><svg class="mi-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
       <div class="gr-lightbox" id="grLightbox" role="dialog" aria-modal="true" aria-label="Grades, full size" hidden><button class="gr-lightbox-close" type="button" aria-label="Close">&times;</button><div class="gr-lightbox-scroll"><img alt=""></div></div>
-      <div class="gr-stack">
+      <div class="gr-carousel">
+        <div class="gr-bar">
+          <div class="gr-nav">
+            <button class="gr-arrow" type="button" id="grPrev" aria-label="Previous level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="gr-pos" id="grPos" aria-live="polite"></span>
+            <button class="gr-arrow" type="button" id="grNext" aria-label="Next level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="gr-dots" id="grDots" role="group" aria-label="Choose a level"></div>
+          <button class="feat-all-btn gr-all-btn" type="button" id="grAllBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>View all</button>
+        </div>
+        <div class="gr-stack gr-slides" id="grSlides">
         <div class="gr-card lv1">
           <h4><span class="gr-num" aria-hidden="true">1</span>Level 1</h4>
           <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-1.webp" alt="Level 1 grades" width="825" height="280" loading="lazy" draggable="false"></button>
@@ -1229,6 +1347,41 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
           </div>
         </div>
       </div>
+      </div>
+      <dialog class="gr-all" id="grAll" aria-labelledby="grAllTitle">
+        <div class="gr-all-in">
+          <div class="gr-all-top"><div><h3 id="grAllTitle">Grades: all levels</h3><span class="label-pill">★ Dean’s List in all levels</span></div><button class="close gr-all-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+          <div class="gr-stack">
+        <div class="gr-card lv1">
+          <h4><span class="gr-num" aria-hidden="true">1</span>Level 1</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-1.webp" alt="Level 1 grades" width="825" height="280" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-card lv2">
+          <h4><span class="gr-num" aria-hidden="true">2</span>Level 2</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-2.webp" alt="Level 2 grades" width="862" height="282" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-card lv3">
+          <h4><span class="gr-num" aria-hidden="true">3</span>Level 3</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-3.webp" alt="Level 3 grades" width="848" height="228" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-card lv4">
+          <h4><span class="gr-num" aria-hidden="true">4</span>Level 4</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-4.webp" alt="Level 4 grades" width="831" height="245" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-card lv5">
+          <h4><span class="gr-num" aria-hidden="true">5</span>Level 5</h4>
+          <button class="gr-shot" type="button" aria-label="Open full size"><img src="assets/images/grades/level-5.webp" alt="Level 5 grades" width="842" height="287" loading="lazy" draggable="false"></button>
+        </div>
+        <div class="gr-soon-row one">
+          <div class="gr-card soon">
+            <h4><span class="gr-num" aria-hidden="true">6</span>Level 6</h4>
+            <span class="soon-badge">Coming soon</span>
+          </div>
+        </div>
+      </div>
+          <button class="tile-close gr-all-close" type="button">Close<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+        </div>
+      </dialog>
     </div>
   </div>
   </section>
@@ -1248,7 +1401,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       </button>
       <button class="feat-card project" type="button" data-project="vayu">
         <span class="feat-img"><img src="assets/images/vayu-cover.jpg" alt="Vayu" loading="lazy"></span>
-        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="feat-ico feat-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="feat-ico feat-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="feat-ico feat-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span>
+        <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="feat-ico feat-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="feat-ico feat-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="feat-ico feat-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="feat-ico feat-ico-k8s" aria-hidden="true"><img src="assets/images/certificates/kubernetes-icon.svg" alt="" width="34" height="34" draggable="false"></span>
           <span class="feat-cat">Full-Stack Web</span>
           <span class="feat-title">Vayu</span>
         </span>
@@ -1422,7 +1575,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="bar-list">
       <button class="bar project" type="button" data-project="vayu">
         <span class="bar-img "><img src="assets/images/vayu-cover.jpg" alt="Vayu demo: bouncers moving live through a public ngrok link" loading="lazy"></span>
-        <span class="bar-icos"><span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="bar-ico bar-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="bar-ico bar-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="bar-ico bar-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span></span>
+        <span class="bar-icos"><span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="6" r="3"/><path d="M3 21h18"/><path d="M3 9c3 0 4 12 7 12s3-7 5-7 2 3 3 3"/></svg></span><span class="bar-ico bar-ico-docker" aria-hidden="true"><img src="assets/images/certificates/docker-icon.png" alt="" width="48" height="48" draggable="false"></span><span class="bar-ico bar-ico-azure" aria-hidden="true"><img src="assets/images/certificates/azure-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="bar-ico bar-ico-gha" aria-hidden="true"><img src="assets/images/certificates/github-actions-icon.svg" alt="" width="34" height="34" draggable="false"></span><span class="bar-ico bar-ico-k8s" aria-hidden="true"><img src="assets/images/certificates/kubernetes-icon.svg" alt="" width="34" height="34" draggable="false"></span></span>
         <span class="bar-title">Vayu: Live Physics Simulation</span>
         <span class="badge star">★ Featured</span>
         <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1924,7 +2077,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7539871481833431040/', text: 'Open the post on LinkedIn' }
     },
     vayu: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
       image: 'assets/images/vayu-cover.jpg', videos: [{ label: 'Demo: the app live on a phone', src: 'assets/video/vayu-demo.mp4', poster: 'assets/images/vayu-cover.jpg' }],
       meta: 'Full-Stack Web Development', title: 'Vayu: Live Physics Simulation with Three Clients',
       desc: 'A small physics simulation. Each “bouncer” is a ball in a 500 × 500 frame: gravity pulls it down, it bounces, and it loses speed until it stops. The server moves every bouncer once a second, and three different clients show the same simulation live.',
@@ -1958,7 +2111,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/', text: 'Open the post on LinkedIn' }
     },
     vayudocker: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
       videos: [{ label: 'Short film: Vayu in Docker', src: 'assets/video/vayu-docker.mp4', poster: 'assets/images/vayu-docker-poster.jpg' }],
       meta: 'Full-Stack Web Development · Docker', title: 'Vayu in Docker: Run It on Any Computer',
       desc: 'ngrok shared Vayu from my laptop, but when the laptop closed, the app was gone. Now anyone can run the whole app, with its database, on their own computer with one command.',
@@ -1989,7 +2142,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/', text: 'Open the post on LinkedIn' }
     },
     vayuazure: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
       videos: [{ label: 'Short film: Vayu on Azure', src: 'assets/video/vayu-azure.mp4', poster: 'assets/images/vayu-azure-poster.jpg' }],
       meta: 'Full-Stack Web Development · Microsoft Azure', title: 'Vayu on Azure: Keep It Online When the Laptop Is Closed',
       desc: 'ngrok shared Vayu from my laptop and Docker packed the whole setup, but when the lid closed, the link was dead. So I put Vayu on a Linux server in Azure: with Wi-Fi off on my phone and my laptop closed, the ball was still bouncing.',
@@ -2022,7 +2175,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7543114133618184192/', text: 'Open the post on LinkedIn' }
     },
     vayuci: {
-      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }],
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
       videos: [{ label: 'Short film: Vayu with GitHub Actions', src: 'assets/video/vayu-github-actions.mp4', poster: 'assets/images/vayu-github-actions-poster.jpg' }],
       meta: 'Full-Stack Web Development · GitHub Actions', title: 'Vayu with GitHub Actions: Catch a Bug in 14 Seconds',
       desc: 'After every change, I still tested Vayu by hand, and if I forgot, nobody would know. Now one small file makes GitHub test it on every push. To prove it works, I broke the app on purpose: 14 seconds later the check was red, and the bug never reached the main branch.',
@@ -2051,6 +2204,38 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       tags: ['GitHub Actions', 'CI/CD', 'YAML', 'Maven', 'JUnit 5', 'Docker', 'GitHub Secrets', 'Pull requests'],
       link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/', text: 'Open the post on LinkedIn' }
+    },
+    vayuk8s: {
+      tabs: [{ id: 'vayu', label: 'Vayu app', short: 'App' }, { id: 'vayudocker', label: 'Vayu in Docker', short: 'Docker' }, { id: 'vayuazure', label: 'Vayu on Azure', short: 'Azure' }, { id: 'vayuci', label: 'Vayu with GitHub Actions', short: 'GitHub' }, { id: 'vayuk8s', label: 'Vayu on Kubernetes', short: 'K8s' }],
+      videos: [{ label: 'Short film: Vayu on Kubernetes', src: 'assets/video/vayu-kubernetes.mp4', poster: 'assets/images/vayu-kubernetes-poster.jpg' }],
+      meta: 'Full-Stack Web Development · Kubernetes', title: 'Vayu on Kubernetes: Back in 23.6 Seconds',
+      desc: 'Vayu was online and tested, but one question was still open: if it crashes at 3 in the morning, who starts it again? I ran it on Kubernetes on my laptop as two pods, one for the web app and one for the database, and then deleted them on purpose. Kubernetes brought both back by itself, and the ball was exactly where I left it.',
+      sections: [
+        { title: 'Two pods', items: [
+          'The web app and the database each run in their own pod, on the Kubernetes that comes with Docker Desktop.',
+          'The Kubernetes files are in the k8s folder of the Vayu repository.'
+        ] },
+        { title: 'Deleting it on purpose', items: [
+          'Web pod: back in 23.6 seconds, and I did nothing.',
+          'Database pod: back in about 2 seconds, and my ball was exactly where I left it.'
+        ] },
+        { title: 'Why it comes back', items: [
+          'I asked for one pod. Kubernetes counts zero, so it starts a new one.',
+          'A new pod starts empty, so the database keeps its data on a disk outside the pod.'
+        ] },
+        { title: 'What 8 GB of memory taught me', items: [
+          'With only 0.8 GB free, Kubernetes itself became too slow to answer. A restart brought everything back, and now I close everything else first.'
+        ] },
+        { title: 'Try it without a project', items: [
+          'Turn on Kubernetes in Docker Desktop, then: kubectl create deployment web --image=nginx',
+          'Watch it with kubectl get pods --watch, delete it from a second terminal with kubectl delete pod -l app=web, and a new pod starts with a new name.',
+          'Clean up with kubectl delete deployment web.'
+        ] }
+      ],
+      quote: 'ngrok shared my app. Docker packed it. Azure gave it a home. GitHub Actions tests it. And Kubernetes brings it back.',
+      tags: ['Kubernetes', 'kubectl', 'Pods', 'Deployments', 'Persistent storage', 'Docker Desktop', 'YAML', 'DevOps'],
+      link: { href: 'https://github.com/patelvasukumar/vayu', text: 'View the code on GitHub' },
+      link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544315777559019520/', text: 'Open the post on LinkedIn' }
     },
     karma: {
       image: 'assets/images/karma-compiler.png',
@@ -2461,6 +2646,17 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
     dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
   });
+  var openVK = document.getElementById('openVayuK8s');
+  if (openVK) openVK.addEventListener('click', function () {
+    lastBtn = openVK;
+    fill('vayuk8s');
+    var pr = openVK.getBoundingClientRect();
+    dlg.classList.toggle('popping', !reduce);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    var dr = dlg.getBoundingClientRect();
+    dlg.style.setProperty('--ox', (pr.left + pr.width / 2 - dr.left) + 'px');
+    dlg.style.setProperty('--oy', (pr.top + pr.height / 2 - dr.top) + 'px');
+  });
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
@@ -2717,6 +2913,19 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     b.addEventListener('click', function (e) { e.stopPropagation(); set(!t.classList.contains('is-min')); });
     t.addEventListener('click', function () { if (t.classList.contains('is-min')) set(false); });
     t._setMin = set;
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'tile-close';
+    close.innerHTML = 'Close<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+    close.setAttribute('aria-label', 'Minimize ' + name);
+    close.addEventListener('click', function (e) {
+      e.stopPropagation();
+      set(true);
+      var top = t.getBoundingClientRect().top;
+      if (top < 80 || top > window.innerHeight - 120) window.scrollTo({ top: window.scrollY + top - 96, behavior: 'smooth' });
+      b.focus({ preventScroll: true });
+    });
+    t.appendChild(close);
   });
   document.querySelectorAll('a[href="#skills-tile"]').forEach(function (a) {
     a.addEventListener('click', function () { var t = document.getElementById('skills-tile'); if (t && t._setMin) t._setMin(false); });
@@ -2783,6 +2992,22 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   }
   items.forEach(function (item) {
     var head = item.querySelector('.ct-head');
+    var grid = item.querySelector('.ct-grid');
+    if (grid) {
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'ct-close';
+      close.innerHTML = 'Close<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+      var name = item.querySelector('.ct-head-title');
+      if (name) close.setAttribute('aria-label', 'Close ' + name.textContent);
+      close.addEventListener('click', function () {
+        var top = head.getBoundingClientRect().top;
+        setOpen(item, false);
+        if (top < 80) window.scrollBy({ top: top - 96, behavior: 'smooth' });
+        head.focus({ preventScroll: true });
+      });
+      grid.appendChild(close);
+    }
     head.addEventListener('click', function () {
       var open = !item.classList.contains('open');
       items.forEach(function (other) { if (other !== item && other.classList.contains('open')) setOpen(other, false); });
@@ -2793,6 +3018,72 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       }, 400);
     });
   });
+})();
+
+/* Grades: one level at a time, and View all */
+(function () {
+  var tile = document.getElementById('grades-tile'), wrap = document.getElementById('grSlides');
+  if (!tile || !wrap) return;
+  var slides = Array.prototype.slice.call(wrap.children), n = slides.length;
+  var prev = document.getElementById('grPrev'), next = document.getElementById('grNext'), pos = document.getElementById('grPos'), dotsBox = document.getElementById('grDots');
+  var names = slides.map(function (sl) { var h = sl.querySelector('h4'); if (!h) return ''; var c = h.cloneNode(true), num = c.querySelector('.gr-num'); if (num) num.remove(); return c.textContent.trim(); });
+  var cur = 0;
+  for (var i = n - 1; i >= 0; i--) { if (!slides[i].querySelector('.soon')) { cur = i; break; } }
+  var dots = slides.map(function (sl, k) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'gr-dot'; d.textContent = String(k + 1); d.setAttribute('aria-label', names[k]);
+    var card = sl.classList.contains('gr-card') ? sl : sl.querySelector('.gr-card');
+    if (card) d.style.setProperty('--dc', getComputedStyle(card).getPropertyValue('--lv'));
+    d.addEventListener('click', function () { show(k); });
+    dotsBox.appendChild(d);
+    return d;
+  });
+  function show(k) {
+    k = Math.max(0, Math.min(n - 1, k));
+    wrap.setAttribute('data-dir', k < cur ? 'back' : 'fwd');
+    cur = k;
+    slides.forEach(function (sl, j) { sl.classList.toggle('is-on', j === cur); sl.setAttribute('aria-hidden', j === cur ? 'false' : 'true'); });
+    dots.forEach(function (d, j) { d.classList.toggle('on', j === cur); d.setAttribute('aria-pressed', j === cur ? 'true' : 'false'); });
+    pos.innerHTML = '';
+    pos.appendChild(document.createTextNode(names[cur] + ' '));
+    var sm = document.createElement('small'); sm.textContent = '· ' + (cur + 1) + ' of ' + n; pos.appendChild(sm);
+    prev.disabled = cur === 0; next.disabled = cur === n - 1;
+    window.dispatchEvent(new Event('resize'));
+  }
+  prev.addEventListener('click', function () { show(cur - 1); });
+  next.addEventListener('click', function () { show(cur + 1); });
+  var x0 = null, y0 = 0, swiped = false;
+  wrap.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; swiped = false; });
+  wrap.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); }
+  });
+  wrap.addEventListener('click', function (e) { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+  show(cur);
+
+  var dlg = document.getElementById('grAll'), btn = document.getElementById('grAllBtn'), box = document.getElementById('grLightbox');
+  if (!dlg || !btn) return;
+  document.body.appendChild(dlg);
+  function open() {
+    if (box) dlg.appendChild(box);
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    window.dispatchEvent(new Event('resize'));
+  }
+  function done() {
+    document.documentElement.style.overflow = '';
+    if (box) document.body.appendChild(box);
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); open(); });
+  dlg.addEventListener('close', done);
+  dlg.querySelector('.gr-all-x').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelector('.gr-all-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  var lbOpen = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lbOpen = !!(box && !box.hidden); }, true);
+  dlg.addEventListener('cancel', function (e) { if (lbOpen || (box && !box.hidden)) { e.preventDefault(); lbOpen = false; } });
 })();
 </script>
 <script>
