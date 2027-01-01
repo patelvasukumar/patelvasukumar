@@ -584,7 +584,10 @@ button.save-tile { border: 0; text-align: left; cursor: pointer; width: 100%; fo
 .qr-box svg rect[fill="black"], .qr-box svg path { fill: #111418; }
 .qr-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 260px; }
 .qr-text .sub { overflow-wrap: anywhere; }
-dialog.a2hs { width: min(440px, calc(100% - 32px)); }
+dialog.install-tile { align-items: center; }
+.install-icon { width: 72px; height: 72px; flex: none; border-radius: 18px; box-shadow: 0 12px 24px -14px rgba(17, 20, 24, 0.55); transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
+.install-tile:hover .install-icon { transform: scale(1.08) rotate(-5deg); }
+.a2hs { width: min(440px, calc(100% - 32px)); }
 .a2hs-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 16.5px; }
 .a2hs-steps svg { width: 18px; height: 18px; vertical-align: -3px; color: #2563eb; }
 .a2hs-icon { width: 64px; height: 64px; border-radius: 16px; align-self: center; box-shadow: 0 10px 22px -14px rgba(0,0,0,.5); }
@@ -796,6 +799,37 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 /* Project pop-up tabs */
 .dlg-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
 .dlg-tabs[hidden] { display: none; }
+/* Project pop-up: Both / Media / Read */
+#dlg .dlg-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta close" "title close" "tabs tabs" "view view"; column-gap: 16px; align-items: start; }
+#dlg .dlg-top > div:first-child { display: contents; }
+#dlg #dlgMeta { grid-area: meta; }
+#dlg #dlgTitle { grid-area: title; }
+#dlg #dlgTabs { grid-area: tabs; justify-self: start; max-width: 100%; }
+#dlg #dlgClose { grid-area: close; }
+.dlg-view { grid-area: view; justify-self: start; display: inline-flex; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.dlg-view[hidden] { display: none; }
+.dlg-view button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+.dlg-view button svg { width: 17px; height: 17px; flex: none; }
+.dlg-view button:hover { color: var(--text); }
+.dlg-view button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.dlg-view button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#dlg.v-media .dlg-info > *, #dlg.v-read .dlg-media > * { display: none !important; }
+.dlg-grid.v-anim .dlg-media > *, .dlg-grid.v-anim .dlg-info > * { animation: v-in 340ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes v-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dlg-grid.v-anim .dlg-media > *, .dlg-grid.v-anim .dlg-info > * { animation: none; } }
+@media (min-width: 960px) {
+  #dlg .dlg-top { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "meta view close" "title view close" "tabs tabs tabs"; }
+  .dlg-view { margin-top: 0; }
+  #dlg.v-media .dlg-grid, #dlg.v-read .dlg-grid { grid-template-columns: minmax(0, 1fr); }
+  #dlg.v-media .dlg-info, #dlg.v-read .dlg-media { display: none; }
+  #dlg.v-media .mbox-stage { height: clamp(260px, 58vh, 640px); }
+  #dlg.v-media .mbox-vid .mbox-stage { height: clamp(280px, 62vh, 680px); }
+  #dlg.v-media .video-item video { max-height: 68vh; }
+  #dlg.v-read .dlg-info { max-width: 900px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .dlg-view button { padding: 7px 12px; font-size: 13px; }
+}
 .dlg-tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
 .dlg-tab:hover { color: var(--text); }
 .dlg-tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
@@ -814,6 +848,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   background: linear-gradient(135deg, var(--mb), var(--mb2)); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--mb2) 90%, #000); }
 .mbox[hidden] { display: none; }
 .mbox.mbox-vid { --mb: #8b5cf6; --mb2: #5b21b6; }
+.mbox.mbox-vid2 { --mb: #f97316; --mb2: #9a3412; }
 .mbox-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; min-height: 38px; }
 .mbox-nav { margin-left: auto; }
 .mbox-head h4 { margin: 0; display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 120px; font-family: var(--font-display); font-size: 17px; line-height: 1.3; color: #ffffff; }
@@ -1037,6 +1072,22 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 .rd h3 { margin-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; scroll-margin-top: 12px; }
 .rd h4 { scroll-margin-top: 12px; }
 .rd-diagram.rd-wide img { max-height: none; width: 100%; }
+.rd-story { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.rd-story.rd-story-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rd-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.rd-duo a { display: block; border-radius: 16px; overflow: hidden; }
+.rd-duo img { width: 100%; border-radius: 0; transition: transform 400ms cubic-bezier(.2,.8,.2,1); }
+.rd-duo a:hover img { transform: scale(1.025); }
+.rd-story-card { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
+.rd-story-card p { margin: 0; }
+.rd-story-pic { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); transition: transform 300ms cubic-bezier(.2,.8,.2,1), box-shadow 300ms ease; }
+.rd-story-pic img { width: 100%; border-radius: 0; }
+.rd-story-pic:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -20px rgba(17, 20, 24, 0.6); }
+.rd-story-t { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin-top: 4px !important; }
+.rd-story-q { color: var(--muted); }
+.rd-story-l { margin-top: auto !important; font-weight: 600; }
+@media (max-width: 860px) { .rd-story { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rd-story { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rd-story.rd-story-3 { grid-template-columns: 1fr; } .rd-duo { gap: 8px; } }
 .rd-video video { display: block; width: 100%; max-height: 70vh; border-radius: 12px; background: #000; }
 .dlg-top > div:first-child { flex: 1 1 auto; min-width: 0; }
 .rd, .rd-part-body { grid-template-columns: minmax(0, 1fr); }
@@ -1519,7 +1570,7 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <div class="feat-head"><span class="feat-star" aria-hidden="true">★</span><h3>Featured</h3><div class="feat-nav"><button class="feat-all-btn" type="button" id="featAllBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>View all</button><button class="feat-btn" type="button" id="featPrev" aria-label="Previous featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="feat-btn" type="button" id="featNext" aria-label="Next featured projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="feat-row">
       <button class="feat-card project" type="button" data-project="janus">
-        <span class="feat-img"><img src="assets/images/featured/project-janus.webp" alt="Project Janus" loading="lazy"></span>
+        <span class="feat-img"><img src="assets/images/featured/project-janus.webp" alt="Project Janus: two boards, one smart room" loading="lazy"></span>
         <span class="feat-body"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0M7.5 13a6.5 6.5 0 0 1 9 0"/><path d="M12 18.2h.01"/></svg></span>
           <span class="feat-cat">Embedded Systems</span>
           <span class="feat-title">Project Janus</span>
@@ -1654,13 +1705,13 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
     <button class="cat-head" type="button" aria-expanded="false" aria-controls="cat-embedded-systems">
       <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M7 12h2v2H7zM12 12h5M12 16h5M7 17.5h2"/><path d="M9.5 5.2a4 4 0 0 1 5 0M7.5 3a7 7 0 0 1 9 0"/></svg></span>
       <span class="cat-text"><span class="cat-title">Embedded Systems</span></span>
-      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/project-janus.jpg" alt="" loading="lazy"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
+      <span class="cat-thumbs" aria-hidden="true"><img src="assets/images/janus/readme/janus-head.webp" alt="" loading="lazy" style="object-position: 50% 55%"><img src="assets/images/project7-cover.jpg" alt="" loading="lazy"><img src="assets/images/project6-cover.jpg" alt="" loading="lazy"></span>
       <svg class="cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
     <div class="cat-panel" id="cat-embedded-systems" hidden>
     <div class="bar-list">
       <button class="bar project" type="button" data-project="janus">
-        <span class="bar-img "><img src="assets/images/project-janus.jpg" alt="Project Janus hardware: two Arduino MEGA boards, keypad, LCDs and fan" loading="lazy"></span>
+        <span class="bar-img "><img src="assets/images/janus/readme/janus-head.webp" alt="Project Janus: two boards, one smart room" loading="lazy" style="object-position: 50% 52%"></span>
         <span class="bar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0M7.5 13a6.5 6.5 0 0 1 9 0"/><path d="M12 18.2h.01"/></svg></span>
         <span class="bar-title">Project Janus: IoT Smart Room Monitoring &amp; Control</span>
         <span class="badge star">★ Featured</span>
@@ -1777,12 +1828,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   <h3 class="all-title">Most Popular</h3>
   <div class="bento">
     <button class="tile post-c1 project c4 has-cover" type="button" data-project="post-remote" style="min-height: 300px">
-      <div class="cover"><img src="assets/images/remote-laptop-cover.jpg" alt="Laptop running with the lid closed" loading="lazy"></div>
+      <div class="cover"><img src="assets/images/posts/remote-laptop.webp" alt="Laptop running with the lid closed" loading="lazy"></div>
       <div class="tile-body">
-      <div class="project-top"><span class="label">How-to · Windows · Productivity</span><span class="meta-pills"><span class="mpill">11.8K+ views</span></span></div>
+      <div class="project-top"><span class="meta-pills"><span class="mpill">11.8K+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(30px, 3.8vw, 48px)">How to control your Windows laptop remotely, even with the lid closed</h3>
-        <p class="desc" style="max-width: 64ch">How I kept working on a group assignment from my phone during breaks at my part-time job, and the four steps to set it up yourself.</p>
       </div>
       <span class="more">Read the post &amp; watch the video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </div>
@@ -1791,12 +1841,11 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
   <h3 class="all-title">My Thoughts</h3>
   <div class="bento">
     <button class="tile post-c2 project c4 has-cover" type="button" data-project="thought-tokens" style="min-height: 300px">
-      <div class="cover"><img src="assets/images/thoughts-tokens-cover.jpg" alt="Chat messages using more and more tokens next to a rising usage curve" loading="lazy"></div>
+      <div class="cover"><img src="assets/images/posts/ai-tokens.webp" alt="Chat messages using more and more tokens next to a rising usage curve" loading="lazy"></div>
       <div class="tile-body">
-      <div class="project-top"><span class="label">Opinion · AI · Software engineering</span><span class="meta-pills"><span class="mpill">620+ views</span></span></div>
+      <div class="project-top"><span class="meta-pills"><span class="mpill">620+ views</span></span></div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <h3 style="font-size: clamp(28px, 3.2vw, 42px)">What if AI models are designed to maximize token consumption?</h3>
-        <p class="desc" style="max-width: 66ch">Looking at the business models of OpenAI and Anthropic, and asking whether financial incentives could shape how AI models behave, the same way engagement shaped social media feeds.</p>
       </div>
       <span class="more">Read my thoughts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </div>
@@ -1831,25 +1880,32 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
       <span class="label-row"><span class="ico brand gh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span><span class="label">GitHub</span></span>
       <span class="big" style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">github.com/patelvasukumar</span>
       <div class="actions">
-        <a class="btn on-dark magnetic" href="https://github.com/patelvasukumar/SharedFolder" target="_blank" rel="noopener"><span class="btn-ico c-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14v-4"/><path d="M8 7h8M8 11h5"/></svg></span>Portfolio repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-        <a class="btn ghost on-dark magnetic" href="https://github.com/patelvasukumar" target="_blank" rel="noopener"><span class="btn-ico c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+        <a class="btn on-dark magnetic" href="https://github.com/patelvasukumar/SharedFolder" target="_blank" rel="noopener">Portfolio repository</a>
+        <a class="btn ghost on-dark magnetic" href="https://github.com/patelvasukumar" target="_blank" rel="noopener">Profile</a>
       </div>
     </div>
     <button class="tile strong c2 save-tile row-tile" type="button" id="saveContact">
       <div class="row-text">
-        <span class="label-row"><span class="ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 10h4M15 14h3"/></svg></span><span class="label">Save my contact</span></span>
+        <span class="label-row"><span class="label">Save my contact</span></span>
         <span class="big" style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1">Add me to your contacts</span>
       </div>
       <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M19 8v6M16 11h6"></path></svg></span>
     </button>
     <button class="tile accent c2 share-tile row-tile" type="button" id="shareProfile">
       <div class="row-text">
-        <span class="label-row"><span class="ico c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="label">Share profile</span></span>
+        <span class="label-row"><span class="label">Share profile</span></span>
         <span class="big" style="font-size: 30px; line-height: 1.1" id="shareText">Share my portfolio with someone</span>
       </div>
       <span class="arrow-circle" aria-hidden="true" style="background: var(--on-accent); color: var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg></span>
     </button>
-    <div class="tile c4 qr-tile">
+    <button class="tile c2 install-tile row-tile" type="button" id="installSite">
+      <div class="row-text">
+        <span class="label-row"><span class="label">Add to home screen</span></span>
+        <span class="big" style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1">Save this site on your phone or desktop</span>
+      </div>
+      <img class="install-icon" src="assets/icons/icon-192.png" alt="" width="72" height="72">
+    </button>
+    <div class="tile c2 qr-tile">
       <div class="qr-box" id="qrBox" role="img" aria-label="QR code that opens this website"></div>
       <div class="qr-text">
         <span class="big qr-site" id="qrUrl"></span>
@@ -1883,144 +1939,257 @@ dialog.feat-group-dlg { width: min(820px, calc(100vw - 32px)); }
 </dialog>
 <template id="tpl-vayu-readme">
 <div class="rd">
-<div class="rd-chips"><span>Java · Jakarta EE 10</span><span>React 19</span><span>JavaFX mobile</span><span>Docker + Kubernetes</span><span>Tested by GitHub Actions</span></div>
-<p class="rd-links"><a href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener">Code on GitHub</a><a href="https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml" target="_blank" rel="noopener">GitHub Actions runs</a></p>
-<p>Vayu is a full-stack Java project built around a small physics simulation. Each <strong>bouncer</strong> is a ball inside a 500 × 500 frame: gravity pulls it down, it bounces off the floor and ceiling, and it loses a little speed on every bounce until it comes to rest.</p>
-<p>The server moves every bouncer once a second and saves the new state to the database. Three different clients show the same simulation live:</p>
+<img class="rd-banner" src="assets/images/vayu/readme/banner.gif" alt="Vayu. A live physics simulation in Java with three clients: web app, React view and mobile app. By Vasu, Lam and Kavya.">
+<p class="rd-lead"><b>A live physics simulation in Java, with three clients.</b><br>The server moves the balls. A web app, a React view and a mobile app show them.</p>
+<div class="rd-chips"><span>Java 17</span><span>Jakarta EE 10</span><span>React 19</span><span>JavaFX 21</span><span>PostgreSQL 17</span><span>Docker + Kubernetes</span><span>Tested by GitHub Actions</span></div>
+<p class="rd-links"><a href="assets/video/vayu-demo.mp4" data-goto="vayu">Demo video</a><a href="#rdv-the-story-in-five-parts">The story in five parts</a><a href="#rdv-run-it">Run it</a><a href="https://github.com/patelvasukumar/vayu" target="_blank" rel="noopener">Code on GitHub</a></p>
+<h2 id="rdv-what-is-it">What is it?</h2>
+<p>Each <strong>bouncer</strong> is a ball in a 500 × 500 frame. Gravity pulls it down, it hits the floor, and every bounce is lower than the last one, until it stops.</p>
 <ul>
-<li>a <strong>JSF web app</strong> for managing bouncers and user accounts</li>
-<li>a <strong>React live view</strong> that animates the bouncers on a canvas</li>
-<li>a <strong>JavaFX mobile app</strong> for Android, iOS and desktop from one code base</li>
+<li>The <strong>server</strong> moves every ball once a second and saves it in the database.</li>
+<li><strong>Three clients</strong> show the same simulation: a JSF web app, a React live view, and a JavaFX mobile app for Android, iOS and desktop.</li>
+<li>Every user <strong>signs in</strong>, and the role decides what the user can open.</li>
+<li>It runs on a laptop, in <strong>Docker</strong>, on a cloud server and on <strong>Kubernetes</strong>.</li>
 </ul>
-<p>The application is secured with Jakarta Security (database users, hashed passwords, three roles), available in <strong>English, Hindi and Vietnamese</strong>, and can be shared over the internet straight from a laptop through an <strong>ngrok tunnel</strong>. It runs with one command in <strong>Docker</strong>, runs on <strong>Kubernetes</strong>, and <strong>GitHub Actions</strong> tests every push to the main branch.</p>
-<p><img loading="lazy" alt="Architecture" src="assets/images/vayu/readme/architecture.jpg"></p>
-<h2>Read more</h2><p><b>Click a title to open it.</b> Each part has a <b>Close</b> button at the end.</p>
-<div class="rd-parts">
-<details class="rd-part" id="rdv-demo"><summary><span class="rd-part-t">1. Demo</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-video"><video controls preload="none" playsinline poster="assets/images/thumbs/part-1-ngrok.gif" src="assets/video/vayu-demo.mp4" aria-label="Vayu demo video"></video></div></div></details>
-<details class="rd-part" id="rdv-team"><summary><span class="rd-part-t">2. Team</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
-<li>Vasu</li>
-<li>Lam</li>
-<li>Kavya</li>
-</ul></div></details>
-<details class="rd-part" id="rdv-features"><summary><span class="rd-part-t">3. Features</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
-<li><strong>Server-side simulation</strong>: an EJB timer (<code>AdvanceTime</code>) runs every second and calls <code>Bouncer.timeStep()</code> on every bouncer. Gravity adds 1 to the vertical speed, speed is capped at ±10, and each bounce takes 1 off the speed.</li>
-<li><strong>RESTful API</strong>: full CRUD on <code>/resources/bouncers</code> in JSON, including PATCH for partial updates and proper status codes (201 with a <code>Location</code> header, 400, 404, 405).</li>
-<li><strong>JSF pages</strong>: create, view, edit and list bouncers, plus separate user administration pages for admins.</li>
-<li><strong>React live view</strong>: signs in with Basic authentication, polls the API every 500 ms and animates the bouncers smoothly on a canvas. Bouncers can be created, edited and deleted from the same page. React and Babel load in the browser, so there is no Node build step.</li>
-<li><strong>Mobile client</strong>: a JavaFX app built with GluonFX. It signs in, polls the API every second and shows the bouncers as an animated preview and as a list.</li>
-<li><strong>Security</strong>: users live in the <code>APPUSER</code> table with PBKDF2-hashed passwords and are checked by a database identity store. Access depends on the user's group (see <a href="#rdv-roles">Roles</a>). A default <code>admin</code> account is created on first start.</li>
-<li><strong>Three languages</strong>: English, Hindi and Vietnamese through resource bundles, with a language selector on the home page.</li>
-<li><strong>Survives a database restart</strong>: if the database is not reachable, <code>AdvanceTime</code> writes "Database is not ready. Trying again in one second." to the log and tries again, so the simulation continues by itself when the database is back.</li>
-<li><strong>Tests</strong>: 17 JUnit tests for the movement rules and 15 Selenium browser tests for the pages, the access rules and the language selector.</li>
-</ul></div></details>
-<details class="rd-part" id="rdv-tech-stack"><summary><span class="rd-part-t">4. Tech stack</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
-<thead>
-<tr>
-<th>Part</th>
-<th>Technology</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Server</td>
-<td>Jakarta EE 10 on GlassFish 7: EJB, JPA, JAX-RS, CDI, Bean Validation, Jakarta Security</td>
-</tr>
-<tr>
-<td>Database</td>
-<td>PostgreSQL 17 in Docker and Kubernetes, or the default GlassFish database without Docker. The app uses <code>java:comp/DefaultDataSource</code> in both cases, and the tables are created on first deploy</td>
-</tr>
-<tr>
-<td>Web UI</td>
-<td>Jakarta Faces (Facelets) and React 19 (JSX compiled in the browser by Babel)</td>
-</tr>
-<tr>
-<td>Mobile</td>
-<td>JavaFX 21 and GluonFX for native Android and iOS builds</td>
-</tr>
-<tr>
-<td>Tests</td>
-<td>JUnit 5 and Selenium 4 with Chrome</td>
-</tr>
-<tr>
-<td>Build</td>
-<td>Maven, NetBeans</td>
-</tr>
-<tr>
-<td>Containers</td>
-<td>Docker (two-stage image) and Docker Compose</td>
-</tr>
-<tr>
-<td>Orchestration</td>
-<td>Kubernetes: Deployment, StatefulSet, Services, Secret, persistent volume, readiness probes, memory limits</td>
-</tr>
-<tr>
-<td>Tunnel</td>
-<td>ngrok (Cloudflare Tunnel tried as an alternative)</td>
-</tr>
-<tr>
-<td>CI</td>
-<td>GitHub Actions: runs the unit tests, builds the Docker image and checks that the app starts, on every push</td>
-</tr>
-</tbody>
-</table></div></div></details>
-<details class="rd-part" id="rdv-project-structure"><summary><span class="rd-part-t">5. Project structure</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><pre><code>Vayu/
-├── vayu-web/            Jakarta EE web application
-│   └── src/main/java/com/vayu/web/
-│       ├── entity/          Bouncer and AppUser JPA entities
-│       ├── business/        EJB facades and the default admin account
-│       ├── game/            AdvanceTime: runs the simulation every second
-│       ├── rest/            BouncerFacadeREST: the RESTful API
-│       └── presentation/    JSF backing beans (bouncers, users, sign-in, language)
-├── vayu-mobile/         JavaFX mobile client (Android, iOS, desktop)
-├── Dockerfile           Builds the web app and puts it into a GlassFish image
-├── docker/              GlassFish database settings used by the Dockerfile
-├── compose.yaml         Runs the web app and PostgreSQL with Docker Compose
-├── .env.example         Example of the .env file that holds the database password
-├── k8s/                 Kubernetes files: namespace.yaml, db.yaml, web.yaml
-├── .github/workflows/   vayu.yml: the GitHub Actions workflow
-├── ngrok/               start-ngrok.bat: opens an ngrok tunnel to port 8080
-├── CloudFlared/         start-tunnel.bat: opens a Cloudflare quick tunnel to port 8080
-├── vayu.drawio          Architecture diagram (vayu.drawio.png is the exported image)
-└── TunnelImage.png      How the tunnel works
-</code></pre></div></details>
-<details class="rd-part" id="rdv-getting-started"><summary><span class="rd-part-t">6. Getting started</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>There are three ways to run the web application:</p>
-<div class="rd-scroll"><table>
-<thead>
-<tr>
-<th>Way</th>
-<th>You need</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#rdv-run-with-docker-easiest">Docker</a> (easiest)</td>
-<td>Git and Docker</td>
-</tr>
-<tr>
-<td><a href="#rdv-run-on-kubernetes">Kubernetes</a></td>
-<td>Git and Docker Desktop with Kubernetes turned on</td>
-</tr>
-<tr>
-<td><a href="#rdv-run-without-docker">Without Docker</a></td>
-<td>JDK 17, Maven, GlassFish 7 and NetBeans (optional)</td>
-</tr>
-</tbody>
+<p><em>Vayu</em> (वायु) is the Sanskrit word for wind.</p>
+<div class="rd-photos"><table>
+  <tr>
+    <td width="64%"><img loading="lazy" src="assets/images/vayu/readme/live-view.gif" alt="The React live view. Five balls fall, hit the floor and bounce lower each time, while the table shows their position and speed."><br><b>React live view.</b> The balls move and the table changes with them. Played 4 times faster.</td>
+    <td width="36%"><img loading="lazy" src="assets/images/vayu/readme/phone-app.gif" alt="A hand holds an Android phone with the Vayu app. Three balls fall and bounce in the frame, and the list changes with their position and speed."><br><b>Mobile app.</b> The same simulation on an Android phone. The balls bounce and the list changes with them. Shown 10 times faster.</td>
+  </tr>
 </table></div>
-<p>The browser tests also need Chrome, and native mobile builds need Gluon GraalVM.</p>
-<h3 id="rdv-run-with-docker-easiest">Run with Docker (easiest)</h3>
-<p>You only need Git and Docker. No JDK, Maven or GlassFish.</p>
+<p>
+  <img loading="lazy" src="assets/images/vayu/readme/system-overview.png" alt="System overview. The JSF web app, the React live view and the JavaFX mobile app talk to one GlassFish 7 server. The server checks the sign-in, moves every ball once a second and saves it in PostgreSQL 17. It has run on a laptop with ngrok, in Docker, on Azure and on Kubernetes.">
+</p>
+<h2 id="rdv-the-story-in-five-parts">The story in five parts</h2>
+<p>The app worked on one laptop. Then every answer brought a new question.</p>
+<div class="rd-story"><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/vayu-demo.mp4" data-goto="vayu"><img loading="lazy" src="assets/images/thumbs/part-1-ngrok.gif" alt="One link, any phone. Vayu on an Android phone, opened through a public link"></a><p class="rd-story-t"><b>1. ngrok</b></p><p class="rd-story-q">How can a phone on another network open it?</p><p>With a tunnel. One public link, no router settings.</p><p class="rd-story-l"><a href="assets/video/vayu-demo.mp4" data-goto="vayu">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/vayu-docker.mp4" data-goto="vayudocker"><img loading="lazy" src="assets/images/thumbs/part-2-docker.gif" alt="Poster: It works on any machine. A laptop with Vayu and a Docker container"></a><p class="rd-story-t"><b>2. Docker</b></p><p class="rd-story-q">How can another person run it?</p><p>With one command. The database is included.</p><p class="rd-story-l"><a href="assets/video/vayu-docker.mp4" data-goto="vayudocker">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/vayu-azure.mp4" data-goto="vayuazure"><img loading="lazy" src="assets/images/thumbs/part-3-azure.gif" alt="Poster: Laptop closed, app still running. An Azure server and a phone"></a><p class="rd-story-t"><b>3. Azure</b></p><p class="rd-story-q">What if the laptop is closed?</p><p>A Linux server keeps it online, with HTTPS.</p><p class="rd-story-l"><a href="assets/video/vayu-azure.mp4" data-goto="vayuazure">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7543114133618184192/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/vayu-github-actions.mp4" data-goto="vayuci"><img loading="lazy" src="assets/images/thumbs/part-4-github-actions.gif" alt="Poster: I broke Vayu. GitHub caught it. Failed in 14 seconds, 10 of 17 tests failed"></a><p class="rd-story-t"><b>4. GitHub Actions</b></p><p class="rd-story-q">Did a change break something?</p><p>Gravity was broken on purpose. The check was red in 14 seconds.</p><p class="rd-story-l"><a href="assets/video/vayu-github-actions.mp4" data-goto="vayuci">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/vayu-kubernetes.mp4" data-goto="vayuk8s"><img loading="lazy" src="assets/images/thumbs/part-5-kubernetes.gif" alt="Poster: I deleted my own app. 23.6 seconds later, it was back"></a><p class="rd-story-t"><b>5. Kubernetes</b></p><p class="rd-story-q">Who starts it again after a crash?</p><p>Kubernetes. The app was back in 23.6 seconds.</p><p class="rd-story-l"><a href="assets/video/vayu-kubernetes.mp4" data-goto="vayuk8s">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7544315777559019520/" target="_blank" rel="noopener">Post</a></p></div></div>
+<p>Click a picture to watch the video.</p>
+<div class="rd-parts"><details class="rd-part" id="rdv-run-it"><summary><span class="rd-part-t">Run it with one command</span><span class="rd-part-s">you need only Git and Docker</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>You need only Git and Docker. No Java, Maven or GlassFish.</p>
 <pre><code class="language-bash">git clone https://github.com/patelvasukumar/vayu.git
 cd vayu
 cp .env.example .env
 docker compose up --build
 </code></pre>
-<p>Open http://localhost:8080/vayu/ and sign in as <code>admin</code> / <code>admin</code>.</p>
+<ol>
+<li>Open http://localhost:8080/vayu/react/index.html</li>
+<li>Sign in as <code>admin</code> / <code>admin</code>.</li>
+<li>Press <strong>Create</strong>. Your first ball starts to fall.</li>
+</ol>
+<p>The home page is http://localhost:8080/vayu/. Change the admin password before you share the app with other people.</p></div></details></div>
+<h2>Read more</h2>
+<p><b>Click a title to open it.</b> Each part has a <b>Close</b> button at the end.</p>
+<div class="rd-parts"><details class="rd-part" id="rdv-part-1"><summary><span class="rd-part-t">1. What it does</span><span class="rd-part-s">features in one table</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simulation on the server</strong></td>
+<td>A timer runs every second. It reads every ball, moves it one step and saves it.</td>
+</tr>
+<tr>
+<td><strong>REST API</strong></td>
+<td>Create, read, change and delete bouncers with JSON. <code>PATCH</code> changes only the values you send.</td>
+</tr>
+<tr>
+<td><strong>JSF pages</strong></td>
+<td>Create, view, edit, list and delete bouncers. Admins also manage the users.</td>
+</tr>
+<tr>
+<td><strong>React live view</strong></td>
+<td>Reads the API every 0.5 second and moves the balls smoothly on a canvas. You can also create, edit and delete bouncers there.</td>
+</tr>
+<tr>
+<td><strong>Mobile app</strong></td>
+<td>Reads the API every second. It shows a moving picture and a list with position, size and speed.</td>
+</tr>
+<tr>
+<td><strong>Sign-in and roles</strong></td>
+<td>Users are in the database, and passwords are saved as PBKDF2 hashes. Each role opens only its own pages.</td>
+</tr>
+<tr>
+<td><strong>Three languages</strong></td>
+<td>English, Hindi and Vietnamese on the home page, the user pages and the <strong>Create Bouncer</strong> page, with its error messages.</td>
+</tr>
+<tr>
+<td><strong>Database restart</strong></td>
+<td>If the database is down, the timer tries again every second. The balls continue when the database is back.</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>17 unit tests for the movement rules and 15 browser tests for pages, roles and languages.</td>
+</tr>
+</tbody>
+</table></div></div></details><details class="rd-part" id="rdv-part-2"><summary><span class="rd-part-t">2. How it works</span><span class="rd-part-s">the movement rules and two diagrams</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><h4>One step of one ball</h4>
+<p><code>AdvanceTime</code> runs every second and calls <code>timeStep()</code> on every bouncer.</p>
+<p class="rd-diagram"><img loading="lazy" src="assets/images/vayu/readme/one-step.png" alt="Flowchart of one step of one ball. Every second: if the ball is on the floor with speed 0, it stays there. If not, gravity adds 1 to the speed, 10 at most, and the ball moves by its speed. If it hit the floor or the ceiling, it turns around and loses 1 speed. Then it is saved in the database."></p>
+
+<p>These small rules are enough for a ball that falls, bounces and comes to rest:</p>
+<p><img loading="lazy" src="assets/images/vayu/readme/one-ball.png" alt="Line chart of one ball dropped from the top. It reaches its top speed of 10 pixels a second after 10 seconds, hits the floor after 55 seconds, then bounces 36, 21, 10 and 3 pixels high and stops after 100 seconds."></p>
+
+<h4>How the parts talk</h4>
+<p>The clients never move a ball. They only ask the server where it is, so every client shows the same simulation.</p>
+<p class="rd-diagram rd-wide"><img loading="lazy" src="assets/images/vayu/readme/sequence.png" alt="Sequence diagram. Every second the GlassFish server reads all bouncers from the database and saves the new positions. Every 0.5 second the React view sends GET /resources/bouncers and gets a JSON list. Every second the mobile app does the same."></p>
+
+<p>The server moves a ball only once a second. Between two answers, the React view and the mobile app slide each ball toward its new place, so the movement looks smooth.</p></div></details><details class="rd-part" id="rdv-part-3"><summary><span class="rd-part-t">3. Sign-in and roles</span><span class="rd-part-s">who can open what</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What the user can open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdmGroup</code></td>
+<td>Everything, including the user pages</td>
+</tr>
+<tr>
+<td><code>JSFGroup</code></td>
+<td>The bouncer pages of the web app</td>
+</tr>
+<tr>
+<td><code>APIGroup</code></td>
+<td>The REST API, the React live view and the mobile app</td>
+</tr>
+<tr>
+<td><code>GuestGroup</code></td>
+<td>Only the home page</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>Stop: <code>docker compose down</code></li>
-<li>Stop and delete all data: <code>docker compose down -v</code></li>
+<li>On the first start the app creates one user: <code>admin</code> / <code>admin</code>. It does this only when there are no users.</li>
+<li>Admins add users and change passwords in the user pages.</li>
+<li>The app uses Basic authentication, so the browser, React and the mobile app all sign in the same way. Use HTTPS when the app is on the internet. ngrok and the Azure setup below both give you HTTPS.</li>
+</ul></div></details><details class="rd-part" id="rdv-part-4"><summary><span class="rd-part-t">4. REST API</span><span class="rd-part-s">all requests and an example</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>Address: <code>http://localhost:8080/vayu/resources/bouncers</code>. Sign in with a user from <code>APIGroup</code> or <code>AdmGroup</code>.</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/bouncers</code></td>
+<td>All bouncers</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/bouncers/{id}</code></td>
+<td>One bouncer, or 404</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/bouncers/count</code></td>
+<td>How many bouncers there are, as plain text</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/bouncers</code></td>
+<td>Creates a bouncer and answers 201 with a <code>Location</code> header. Do not send an id. Missing values get defaults</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Changes only the values you send</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Replaces all values. Missing values go back to the defaults</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/bouncers</code></td>
+<td>Not allowed, 405</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/bouncers/{id}</code></td>
+<td>Deletes a bouncer and answers 204</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Create a ball at the top of the frame:</strong></p>
+<pre><code class="language-bash">curl -u admin:admin -H &quot;Content-Type: application/json&quot; \
+     -d '{&quot;x&quot;:250,&quot;y&quot;:0,&quot;ySpeed&quot;:0,&quot;size&quot;:30}' \
+     http://localhost:8080/vayu/resources/bouncers
+</code></pre>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code></td>
+<td>0 to 500</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>0 (top) to 500 (floor)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>ySpeed</code></td>
+<td>-10 (up) to 10 (down)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>1 or more</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div></div></details><details class="rd-part" id="rdv-part-5"><summary><span class="rd-part-t">5. Run it with Docker</span><span class="rd-part-s">what the command does, stop and clean up</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><code>docker compose up --build</code> starts two containers:</p>
+<ul>
+<li><strong>db:</strong> PostgreSQL 17. The data is in a volume, so it stays when the container is deleted.</li>
+<li><strong>web:</strong> GlassFish 7 with Vayu. It waits until the database is healthy.</li>
 </ul>
-<h3 id="rdv-run-on-kubernetes">Run on Kubernetes</h3>
-<p>Vayu runs as two pods: one for the web app and one for the database.</p>
+<p>The <code>Dockerfile</code> has two stages. The first stage builds the app with Maven. The second stage copies only the finished app into the GlassFish image, together with the PostgreSQL driver.</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start in the background</td>
+<td><code>docker compose up -d --build</code></td>
+</tr>
+<tr>
+<td>See the log</td>
+<td><code>docker compose logs -f web</code></td>
+</tr>
+<tr>
+<td>Stop and keep the data</td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr>
+<td>Stop and <strong>delete all data</strong></td>
+<td><code>docker compose down -v</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The password:</strong> <code>.env</code> holds the database password and is in <code>.gitignore</code>, so it does not go to GitHub. Use only letters and numbers in it.</p>
+<p><strong>Skip the big video:</strong> the repository has a 93 MB demo video in Git LFS. To clone without it:</p>
+<pre><code class="language-powershell"># Windows PowerShell
+$env:GIT_LFS_SKIP_SMUDGE = &quot;1&quot;
+git clone https://github.com/patelvasukumar/vayu.git
+</code></pre></div></details><details class="rd-part" id="rdv-part-6"><summary><span class="rd-part-t">6. Run it on Kubernetes</span><span class="rd-part-s">two pods, step by step</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>Vayu runs as two pods: one for the web app and one for the database.</p>
 <p class="rd-diagram rd-wide"><img loading="lazy" src="assets/images/vayu/readme/k8s-diagram.png" alt="Diagram: the browser reaches the web Service, the web pod talks to the database Service and the database pod with its 1 GB volume, and both pods read the vayu-secret Secret, all inside the Kubernetes namespace vayu"></p>
 
 <div class="rd-scroll"><table>
@@ -2045,35 +2214,34 @@ docker compose up --build
 </tr>
 </tbody>
 </table></div>
-<h4 id="rdv-1-turn-on-kubernetes">1. Turn on Kubernetes</h4>
-<p>In Docker Desktop, open <strong>Settings &gt; Kubernetes</strong>, select <strong>Enable Kubernetes</strong>, choose <strong>Kubeadm</strong> (the one used to test these files) and select <strong>Apply</strong>.</p>
+<p><strong>1. Turn on Kubernetes</strong></p>
+<p>In Docker Desktop, open <strong>Settings &gt; Kubernetes</strong>, select <strong>Enable Kubernetes</strong>, choose <strong>Kubeadm</strong> (these files were tested with it) and select <strong>Apply</strong>.</p>
 <p>On a computer with 8 GB of memory, close other programs first. Port 8080 must be free, so stop the Docker version with <code>docker compose down</code>.</p>
-<h4 id="rdv-2-build-the-image">2. Build the image</h4>
+<p><strong>2. Build the image</strong></p>
 <pre><code class="language-bash">git clone https://github.com/patelvasukumar/vayu.git
 cd vayu
 docker build -t vayu:1.1 .
 </code></pre>
-<h4 id="rdv-3-save-the-database-password-in-a-secret">3. Save the database password in a Secret</h4>
+<p><strong>3. Save the database password in a Secret</strong></p>
 <pre><code class="language-bash">cp .env.example .env
 </code></pre>
-<p>Change the password in <code>.env</code> (use only letters and numbers), then run:</p>
+<p>Change the password in <code>.env</code> (only letters and numbers), then run:</p>
 <pre><code class="language-bash">kubectl config use-context docker-desktop
 kubectl apply -f k8s/namespace.yaml
 kubectl create secret generic vayu-secret -n vayu --from-env-file=.env
 </code></pre>
-<p>The <code>.env</code> file is in <code>.gitignore</code>, so the password never goes to GitHub.</p>
-<h4 id="rdv-4-start-vayu">4. Start Vayu</h4>
+<p><strong>4. Start Vayu</strong></p>
 <pre><code class="language-bash">kubectl apply -f k8s/
 kubectl get pods -n vayu --watch
 </code></pre>
 <p>When both pods show <code>1/1</code> and <code>Running</code>, open http://localhost:8080/vayu/ and sign in as <code>admin</code> / <code>admin</code>.</p>
-<h4 id="rdv-5-delete-a-pod-and-watch-it-come-back">5. Delete a pod and watch it come back</h4>
-<p>Keep the <code>--watch</code> window open and run these in a second terminal, one at a time:</p>
+<p><strong>5. Delete a pod and watch it come back</strong></p>
+<p>Keep the <code>--watch</code> window open. Run these in a second terminal, one at a time:</p>
 <pre><code class="language-bash">kubectl delete pod -l app=web -n vayu
 kubectl delete pod db-0 -n vayu
 </code></pre>
-<p>Kubernetes starts a new pod each time. In a test on an 8 GB laptop, the web pod was ready again after 23.6 seconds. The database pod came back in about 2 seconds with the same name, the same volume and the same bouncers.</p>
-<h4 id="rdv-stop">Stop</h4>
+<p>Kubernetes starts a new pod each time. In a test on a laptop with 8 GB of memory, the web pod was ready again after <strong>23.6 seconds</strong>. The database pod came back in about 2 seconds, with the same name, the same volume and the same bouncers.</p>
+<p><strong>Stop and start</strong></p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
@@ -2091,21 +2259,21 @@ kubectl delete pod db-0 -n vayu
 <td><code>kubectl scale deployment/web statefulset/db --replicas=1 -n vayu</code></td>
 </tr>
 <tr>
-<td>Delete everything, <strong>including the data</strong></td>
+<td><strong>Delete everything, and the data</strong></td>
 <td><code>kubectl delete namespace vayu</code></td>
 </tr>
 </tbody>
 </table></div>
-<h4 id="rdv-why-it-is-built-this-way">Why it is built this way</h4>
+<p><strong>Why it is built this way</strong></p>
 <ul>
-<li><strong>Two pods, not one</strong>: the web app can be deleted or updated without stopping the database.</li>
-<li><strong>StatefulSet for the database</strong>: a new database pod always gets the name <code>db-0</code> and the same volume, so the data stays when the pod is deleted.</li>
-<li><strong>The web pod waits</strong>: an init container checks the database every 2 seconds, and GlassFish starts only when the database answers.</li>
-<li><strong>Readiness probes</strong>: Kubernetes checks both pods every 5 seconds and sends requests only to a pod that is ready.</li>
-<li><strong>Memory limits</strong>: 1200 MB for the web pod and 300 MB for the database, so one pod cannot take all the memory.</li>
-<li><strong>Only one web pod</strong>: <code>AdvanceTime</code> runs inside every web pod, so two web pods would move each bouncer twice every second. Keep <code>replicas: 1</code>. The <code>Recreate</code> strategy also stops the old pod before an update starts the new one.</li>
+<li><strong>Two pods, not one.</strong> The web app can be deleted or updated while the database keeps running.</li>
+<li><strong>StatefulSet for the database.</strong> A new database pod always gets the name <code>db-0</code> and the same volume, so the data stays.</li>
+<li><strong>The web pod waits.</strong> A small init container checks the database every 2 seconds. GlassFish starts only when the database answers.</li>
+<li><strong>Readiness probes.</strong> Kubernetes checks both pods every 5 seconds and sends requests only to a pod that is ready.</li>
+<li><strong>Memory limits.</strong> 1200 MB for the web pod and 300 MB for the database, so one pod cannot take all the memory.</li>
+<li><strong>Only one web pod.</strong> The timer runs inside the web pod, so two web pods would move each ball twice every second. Keep <code>replicas: 1</code>. The <code>Recreate</code> strategy also stops the old pod before an update starts the new one.</li>
 </ul>
-<h4 id="rdv-if-something-does-not-work">If something does not work</h4>
+<p><strong>If something does not work</strong></p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
@@ -2132,110 +2300,190 @@ kubectl delete pod db-0 -n vayu
 </tr>
 <tr>
 <td><code>TLS handshake timeout</code></td>
-<td>The computer is probably out of memory. Close other programs or restart Docker Desktop</td>
+<td>The computer probably has no free memory. Close other programs or restart Docker Desktop</td>
 </tr>
 </tbody>
-</table></div>
-<h3 id="rdv-run-without-docker">Run without Docker</h3>
+</table></div></div></details><details class="rd-part" id="rdv-part-7"><summary><span class="rd-part-t">7. Run it without Docker</span><span class="rd-part-s">GlassFish and NetBeans</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>You need JDK 17, Maven and GlassFish 7. NetBeans is optional.</p>
 <ol>
-<li>Open <code>vayu-web</code> in NetBeans and run it on GlassFish 7, or build it with <code>mvn package</code> and deploy the WAR file from <code>vayu-web/target</code>.</li>
+<li>Open <code>vayu-web</code> in NetBeans and run it on GlassFish 7. Or build it with <code>mvn package</code> and deploy the WAR file from <code>vayu-web/target</code>.</li>
 <li>Open http://localhost:8080/vayu/</li>
-<li>Sign in as <code>admin</code> / <code>admin</code>. This account is only created when there are no users yet. Add your own users in the user administration pages and change the admin password, especially before sharing the app through a tunnel.</li>
-<li>The React live view is at http://localhost:8080/vayu/react/index.html</li>
+<li>Sign in as <code>admin</code> / <code>admin</code>.</li>
 </ol>
-<h3 id="rdv-roles">Roles</h3>
+<p>The React live view is at http://localhost:8080/vayu/react/index.html. React and Babel load in the browser, so there is no Node build step.</p>
+<p>Here the app uses the default database of GlassFish. The code is the same, because it asks the server for <code>java:comp/DefaultDataSource</code>. The tables are created on the first start.</p></div></details><details class="rd-part" id="rdv-part-8"><summary><span class="rd-part-t">8. Share it with a tunnel</span><span class="rd-part-s">ngrok, and why not cloudflared</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" src="assets/images/vayu/readme/tunnel.jpg" alt="Two home networks. A direct request from the friend's router to your router is dropped. With a tunnel server in the middle, both laptops connect outward and it works."></p>
+
+<p>The app runs on a laptop, on port 8080. A phone on the same Wi-Fi can open it with the local address of the laptop, for example <code>192.168.1.25:8080</code>. A phone on another network cannot, because that address exists only inside the home network. The router drops the request.</p>
+<p>A <strong>tunnel server</strong> solves this:</p>
+<ol>
+<li>A small program on the laptop opens an <strong>outgoing</strong> connection to the tunnel server and keeps it open.</li>
+<li>The tunnel server gives you a public HTTPS address.</li>
+<li>A request to that address travels back through the open connection to <code>localhost:8080</code>.</li>
+</ol>
+<p>No router or firewall settings change.</p>
+<p><strong>Use ngrok</strong></p>
+<ol>
+<li>Make a free account at <a href="https://ngrok.com" target="_blank" rel="noopener">ngrok.com</a>. Put <code>ngrok.exe</code> in the <code>ngrok</code> folder.</li>
+<li>Connect it to your account one time: <code>ngrok config add-authtoken &lt;your-token&gt;</code></li>
+<li>Start Vayu and <strong>change the admin password</strong>. With the tunnel open, anyone with the link can reach the sign-in.</li>
+<li>Run <code>ngrok\start-ngrok.bat</code>.</li>
+<li>Share <code>https://your-name.ngrok-free.dev/vayu/</code>. In the mobile app, use the same address without the last <code>/</code>.</li>
+</ol>
+<p>With a free account, a browser first shows a warning page. Click <strong>Visit Site</strong>. The mobile app does not show this page.</p>
+<p><strong>Why ngrok and not cloudflared</strong></p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
-<th>Group</th>
-<th>Access</th>
+<th></th>
+<th>ngrok, free plan</th>
+<th>cloudflared, quick tunnel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>AdmGroup</code></td>
-<td>Everything, including user administration</td>
+<td>Account</td>
+<td>Free account</td>
+<td>Not needed</td>
 </tr>
 <tr>
-<td><code>JSFGroup</code></td>
-<td>Bouncer JSF pages</td>
+<td>Address</td>
+<td>The same after every restart</td>
+<td>A new one after every restart</td>
 </tr>
 <tr>
-<td><code>APIGroup</code></td>
-<td>RESTful API, React live view and mobile client</td>
+<td>Your own name</td>
+<td>Paid plans only</td>
+<td>Needs an account and your own domain</td>
+</tr>
+<tr>
+<td>Warning page in the browser</td>
+<td>Yes</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="rdv-rest-api">REST API</h3>
-<p>Base URL: <code>http://localhost:8080/vayu/resources/bouncers</code> (Basic authentication, <code>APIGroup</code> or <code>AdmGroup</code>)</p>
+<p>The address decided it. With cloudflared, every restart made a new link. Then the link had to be shared again and typed into the mobile app again. To try cloudflared, put <code>cloudflared.exe</code> in the <code>CloudFlared</code> folder and run <code>start-tunnel.bat</code>.</p></div></details><details class="rd-part" id="rdv-part-9"><summary><span class="rd-part-t">9. Put it on a cloud server</span><span class="rd-part-s">Azure, with a name and HTTPS</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>Vayu ran on a small Linux server in Azure: 2 CPUs, 4 GB of memory, Ubuntu 24.04. It was a test, and the server is deleted now, so there is no live link. These are the steps.</p>
+<p class="rd-diagram rd-wide"><img loading="lazy" src="assets/images/vayu/readme/azure.png" alt="Diagram: a phone or browser connects over HTTPS on port 443 to Caddy on the Azure Linux server. Caddy passes the request to Vayu on GlassFish at web:8080, and Vayu uses PostgreSQL. All three run with Docker Compose."></p>
+
+<p><strong>1. Make the server</strong></p>
+<pre><code class="language-bash">az group create --name vayu-rg --location northcentralus
+az vm create --resource-group vayu-rg --name vayu-vm --image Ubuntu2404 \
+  --size Standard_B2als_v2 --admin-username &lt;you&gt; --generate-ssh-keys
+</code></pre>
+<p>Everything is in one resource group, so one command can delete it all later.</p>
+<p><strong>2. Start Vayu on the server</strong></p>
+<p>Connect with <code>ssh &lt;you&gt;@&lt;server-ip&gt;</code> and <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener">install Docker</a>. Then run:</p>
+<pre><code class="language-bash">git clone https://github.com/patelvasukumar/vayu.git
+cd vayu
+echo &quot;DB_PASSWORD=$(openssl rand -hex 16)&quot; &gt; .env
+docker compose up -d --build
+</code></pre>
+<p>The build took 72 seconds.</p>
+<p><strong>3. Change the admin password before the app is public</strong></p>
+<p>Azure blocks port 8080, so nobody else can open the app yet. An SSH tunnel lets only you in:</p>
+<pre><code class="language-bash">ssh -L 8081:localhost:8080 &lt;you&gt;@&lt;server-ip&gt;
+</code></pre>
+<p>Open http://localhost:8081/vayu/ on your computer, sign in and change the password.</p>
+<p><strong>4. Add a name and HTTPS</strong></p>
+<p>Give the IP address a DNS name and open ports 80 and 443:</p>
+<pre><code class="language-bash">az network public-ip update --resource-group vayu-rg --name vayu-vmPublicIP --dns-name &lt;name&gt;
+az vm open-port --resource-group vayu-rg --name vayu-vm --port 80,443
+</code></pre>
+<p>On the server, start again with the second Compose file. It adds Caddy in front of Vayu and closes port 8080:</p>
+<pre><code class="language-bash">echo &quot;SITE_NAME=&lt;name&gt;.northcentralus.cloudapp.azure.com&quot; &gt;&gt; .env
+docker compose -f compose.yaml -f compose.azure.yaml up -d
+</code></pre>
+<p>Caddy gets the HTTPS certificate and renews it by itself. The Java code does not change.</p>
+<p><strong>5. Delete everything when you finish</strong></p>
+<pre><code class="language-bash">az group delete --name vayu-rg
+</code></pre>
+<p>Turning the server off is not enough, because the disk and the IP address can still cost money.</p></div></details><details class="rd-part" id="rdv-part-10"><summary><span class="rd-part-t">10. Tests and GitHub Actions</span><span class="rd-part-s">what runs on every push</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>On every push and pull request to the main branch, <a href="https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml" target="_blank" rel="noopener">GitHub Actions</a> runs two jobs:</p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
-<th>Method</th>
-<th>Path</th>
+<th>Job</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GET</td>
-<td><code>/bouncers</code></td>
-<td>List all bouncers</td>
+<td><strong>Test Vayu</strong></td>
+<td>Runs the 17 unit tests on a clean computer</td>
 </tr>
 <tr>
-<td>GET</td>
-<td><code>/bouncers/{id}</code></td>
-<td>Get one bouncer (404 if it does not exist)</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/bouncers/count</code></td>
-<td>Number of bouncers, as plain text</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/bouncers</code></td>
-<td>Create a bouncer. The body must not contain an id; missing values get defaults. Returns 201 with a <code>Location</code> header</td>
-</tr>
-<tr>
-<td>PATCH</td>
-<td><code>/bouncers/{id}</code></td>
-<td>Update only the values that are sent</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/bouncers/{id}</code></td>
-<td>Replace all values; missing values go back to their defaults</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/bouncers</code></td>
-<td>Not allowed (405)</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/bouncers/{id}</code></td>
-<td>Delete a bouncer (204)</td>
+<td><strong>Build and start Vayu</strong></td>
+<td>Builds the Docker image, starts Vayu with its database and asks the REST API for the bouncers. No answer means a red check</td>
 </tr>
 </tbody>
 </table></div>
-<p>Example:</p>
-<pre><code class="language-bash">curl -u admin:admin -H &quot;Content-Type: application/json&quot; \
-     -d '{&quot;x&quot;:250,&quot;y&quot;:0,&quot;ySpeed&quot;:0,&quot;size&quot;:30}' \
-     http://localhost:8080/vayu/resources/bouncers
+<p>The second job starts only when the tests pass. The database password comes from GitHub Secrets.</p>
+<p><strong>Does it really catch a bug?</strong> As a test, gravity was changed from <code>1</code> to <code>-1</code>, so the balls fell up, and sent as <a href="https://github.com/patelvasukumar/vayu/pull/1" target="_blank" rel="noopener">pull request #1</a>. After 14 seconds <a href="https://github.com/patelvasukumar/vayu/actions/runs/52698302085" target="_blank" rel="noopener">the check was red</a>: 10 of 17 tests failed, and the change never reached the main branch.</p>
+<p><strong>Run the tests yourself</strong></p>
+<p>Unit tests, in <code>vayu-web</code>:</p>
+<pre><code class="language-bash">mvn test
 </code></pre>
-<h3 id="rdv-tests">Tests</h3>
-<ul>
-<li>Unit tests: <code>mvn test</code> in <code>vayu-web</code></li>
-<li>Browser tests (application running, Chrome installed): <code>mvn verify -DskipITs=false</code> in <code>vayu-web</code>. Add <code>-Dheadless=true</code> to hide the browser, or <code>-DbaseUrl=&lt;address&gt;</code> to test another server.</li>
-</ul>
-<h3 id="rdv-mobile-client">Mobile client</h3>
-<ul>
-<li>Desktop: <code>mvn javafx:run</code> in <code>vayu-mobile</code></li>
-<li>Android (Linux host with Gluon GraalVM): <code>mvn -Pandroid gluonfx:build gluonfx:package</code></li>
-<li>iOS (macOS host with Xcode and Gluon GraalVM): <code>mvn -Pios gluonfx:build gluonfx:package</code></li>
-</ul>
-<p>On the sign-in screen, enter the server address and a user from <code>APIGroup</code> or <code>AdmGroup</code>:</p>
+<p>Browser tests, in <code>vayu-web</code>. Vayu must be running, and Chrome must be installed:</p>
+<pre><code class="language-bash">mvn verify &quot;-DskipITs=false&quot; &quot;-DbaseUrl=http://localhost:8080/vayu&quot; &quot;-Dheadless=true&quot;
+</code></pre>
+<p>The browser tests sign in with these users. Create them in the user pages first:</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>User</th>
+<th>Password</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin</code></td>
+<td><code>admin</code></td>
+<td><code>AdmGroup</code></td>
+</tr>
+<tr>
+<td><code>jsfuser</code></td>
+<td><code>jsfpass</code></td>
+<td><code>JSFGroup</code></td>
+</tr>
+<tr>
+<td><code>apiuser</code></td>
+<td><code>apipass</code></td>
+<td><code>APIGroup</code></td>
+</tr>
+<tr>
+<td><code>guestuser</code></td>
+<td><code>guestpass</code></td>
+<td><code>GuestGroup</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>They are only for tests on your own computer. To use other users, add for example <code>"-DjsfUser=..."</code> and <code>"-DjsfPassword=..."</code>.</p></div></details><details class="rd-part" id="rdv-part-11"><summary><span class="rd-part-t">11. Mobile app</span><span class="rd-part-s">Android, iOS and desktop</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>One JavaFX code base, built with GluonFX. Run these in <code>vayu-mobile</code>:</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Command</th>
+<th>You need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td><code>mvn javafx:run</code></td>
+<td>JDK 17 and Maven</td>
+</tr>
+<tr>
+<td>Android</td>
+<td><code>mvn -Pandroid gluonfx:build gluonfx:package</code></td>
+<td>Linux and Gluon GraalVM</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td><code>mvn -Pios gluonfx:build gluonfx:package</code></td>
+<td>macOS, Xcode and Gluon GraalVM</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the sign-in screen, type the server address and a user from <code>APIGroup</code> or <code>AdmGroup</code>:</p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
@@ -2245,7 +2493,7 @@ kubectl delete pod db-0 -n vayu
 </thead>
 <tbody>
 <tr>
-<td>Desktop on the same computer</td>
+<td>Desktop, same computer</td>
 <td><code>http://localhost:8080/vayu</code></td>
 </tr>
 <tr>
@@ -2254,143 +2502,330 @@ kubectl delete pod db-0 -n vayu
 </tr>
 <tr>
 <td>Phone on the same Wi-Fi</td>
-<td><code>http://&lt;computer's local IP&gt;:8080/vayu</code></td>
+<td><code>http://&lt;computer-ip&gt;:8080/vayu</code></td>
 </tr>
 <tr>
-<td>Phone anywhere</td>
-<td>The ngrok address, for example <code>https://your-name.ngrok-free.dev/vayu</code></td>
+<td>Phone on any network</td>
+<td><code>https://your-name.ngrok-free.dev/vayu</code></td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rdv-sharing-the-app-over-the-internet-with-a-tunnel-server"><summary><span class="rd-part-t">7. Sharing the app over the internet with a tunnel server</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" alt="How the tunnel works" src="assets/images/vayu/readme/tunnel.jpg"></p>
-<p>The application runs on a laptop on port 8080. A phone on the same Wi-Fi can reach it through the laptop's local IP address (for example <code>192.168.1.25:8080</code>), but someone on a different network cannot. The local IP only exists inside the home network, and when a request arrives from outside, the router drops it because it does not know which device inside the network it is for. Opening a port on the router (port forwarding) can work, but it is often not possible on shared or public Wi-Fi, and it exposes the laptop directly to the internet.</p>
-<p>A <strong>tunnel server</strong> solves this:</p>
-<ol>
-<li>A small program on the laptop (<code>ngrok</code> or <code>cloudflared</code>) opens an <strong>outgoing</strong> connection to the tunnel provider's server and keeps it open.</li>
-<li>The provider gives the tunnel a public HTTPS address.</li>
-<li>When someone opens that address, the request goes to the tunnel server, travels back through the connection the laptop already opened, and reaches GlassFish on <code>localhost:8080</code>.</li>
-</ol>
-<p>Both sides only make outgoing connections, so no router or firewall settings change, and the public address gets HTTPS automatically.</p>
-<h3 id="rdv-ngrok-used-in-this-project">ngrok (used in this project)</h3>
-<ol>
-<li>Create a free account at <a href="https://ngrok.com" target="_blank" rel="noopener">ngrok.com</a>, download ngrok for Windows and put <code>ngrok.exe</code> in the <code>ngrok</code> folder.</li>
-<li>Connect it to your account once: <code>ngrok config add-authtoken &lt;your-token&gt;</code> (the token is on the ngrok dashboard).</li>
-<li>Start the application in GlassFish, then run <code>ngrok\start-ngrok.bat</code>. It runs <code>ngrok http 8080</code>.</li>
-<li>ngrok prints a forwarding line such as <code>https://your-name.ngrok-free.dev -&gt; http://localhost:8080</code>. Share <code>https://your-name.ngrok-free.dev/vayu/</code> for the web app, and use <code>https://your-name.ngrok-free.dev/vayu</code> as the server address in the mobile app.</li>
-</ol>
-<p>On the free plan, people opening the link in a browser first see an ngrok warning page and need to click <strong>Visit Site</strong>. The mobile app is not affected because it is not a browser.</p>
-<h3 id="rdv-cloudflare-tunnel-tried-first">Cloudflare Tunnel (tried first)</h3>
-<p>Download <code>cloudflared.exe</code> from Cloudflare into the <code>CloudFlared</code> folder and run <code>CloudFlared\start-tunnel.bat</code>. It runs <code>cloudflared tunnel --url http://localhost:8080</code>, which starts a Cloudflare <strong>quick tunnel</strong>. No account is needed, and it prints a random address such as <code>https://random-words.trycloudflare.com</code>.</p>
-<h3 id="rdv-why-ngrok-instead-of-cloudflared">Why ngrok instead of cloudflared</h3>
-<div class="rd-scroll"><table>
+</table></div></div></details><details class="rd-part" id="rdv-part-12"><summary><span class="rd-part-t">12. Problems and fixes</span><span class="rd-part-s">what went wrong and why</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
 <thead>
 <tr>
-<th></th>
-<th>ngrok (free plan)</th>
-<th>cloudflared quick tunnel</th>
+<th>Problem</th>
+<th>Why</th>
+<th>Fix</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Account</td>
-<td>Free account needed</td>
-<td>Not needed</td>
+<td>The first start with PostgreSQL failed with more than a thousand lines of logs</td>
+<td>The last <code>Caused by</code> had the answer: the app sent the wrong database password</td>
+<td>The container now writes the password from <code>.env</code> into the GlassFish settings at every start</td>
 </tr>
 <tr>
-<td>Address</td>
-<td>One fixed address per account (<code>something.ngrok-free.dev</code>) that stays the same after every restart</td>
-<td>A new random <code>trycloudflare.com</code> address every time it starts</td>
+<td>The timer failed when the database restarted</td>
+<td>The database was away for a moment, and the old connections were dead</td>
+<td>The timer now catches the error and tries again in one second. GlassFish checks each connection before it uses it</td>
 </tr>
 <tr>
-<td>Choosing your own name</td>
-<td>Paid plans only</td>
-<td>Needs a named tunnel, a Cloudflare account and your own domain</td>
+<td>Two web pods would make the balls too fast</td>
+<td>The timer runs inside every web pod</td>
+<td>One web pod only, and the old one stops before a new one starts</td>
 </tr>
 <tr>
-<td>Browser warning page</td>
-<td>Yes</td>
-<td>No</td>
+<td>The React view got a web page and not JSON through ngrok</td>
+<td>ngrok shows a warning page first</td>
+<td>The React view sends the header <code>ngrok-skip-browser-warning</code></td>
+</tr>
+<tr>
+<td>The link changed after every restart</td>
+<td>A cloudflared quick tunnel makes a new address each time</td>
+<td>ngrok, which keeps the same address</td>
+</tr>
+<tr>
+<td>The Azure server refused the SSH key</td>
+<td>Another group on the laptop could read the key file, so SSH ignored it</td>
+<td>Only one account can read the file now</td>
+</tr>
+<tr>
+<td>Kubernetes became too slow to answer</td>
+<td>The laptop had only 0.8 GB of free memory</td>
+<td>Close other programs first, and set a memory limit for each pod</td>
+</tr>
+</tbody>
+</table></div></div></details><details class="rd-part" id="rdv-part-13"><summary><span class="rd-part-t">13. Code</span><span class="rd-part-s">technology and folders</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td>Jakarta EE 10 on GlassFish 7: EJB, JPA, JAX-RS, CDI, Bean Validation, Jakarta Security</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL 17, or the default GlassFish database without Docker</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>Jakarta Faces (Facelets) and React 19</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>JavaFX 21 and GluonFX</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>JUnit 5 and Selenium 4 with Chrome</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Maven</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>Docker Compose, Kubernetes, Caddy for HTTPS, ngrok for a public link</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>GitHub Actions</td>
 </tr>
 </tbody>
 </table></div>
-<p>The address was the deciding point. With cloudflared, every stop and restart produced a new URL. During a demo the new link had to be shared again, the server address in the mobile app had to be typed again, and anyone holding the old link could no longer reach the app. ngrok's free plan gives one address that stays the same no matter how many times the tunnel restarts, so the link only has to be shared once. The trade-off is that ngrok picks the name, and choosing a custom one needs a paid plan.</p></div></details>
-</div></div>
+<pre><code class="language-text">vayu/
+├── vayu-web/                 Jakarta EE web application
+│   └── src/main/
+│       ├── java/com/vayu/web/
+│       │   ├── entity/           Bouncer (the movement rules) and AppUser
+│       │   ├── game/             AdvanceTime, the timer
+│       │   ├── business/         Database work and the first admin user
+│       │   ├── rest/             The REST API
+│       │   └── presentation/     Code behind the JSF pages
+│       └── webapp/
+│           ├── bouncer/          Bouncer pages
+│           ├── appuser/          User pages
+│           └── react/            React live view
+├── vayu-mobile/              JavaFX mobile app
+├── Dockerfile                Builds the app and puts it into GlassFish
+├── docker/                   GlassFish database settings
+├── compose.yaml              Vayu and PostgreSQL
+├── compose.azure.yaml        Adds Caddy and HTTPS on a server
+├── .env.example              Example file for the database password
+├── k8s/                      Kubernetes files
+├── .github/workflows/        GitHub Actions
+├── ngrok/, CloudFlared/      Scripts that open a tunnel
+└── docs/images/              Pictures for this page
+</code></pre></div></details><details class="rd-part" id="rdv-part-14"><summary><span class="rd-part-t">14. Links and files</span><span class="rd-part-s">videos and posts</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Video</th>
+<th>LinkedIn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. ngrok: a public link for the app</td>
+<td><a href="assets/video/vayu-demo.mp4" data-goto="vayu">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536870453915607040/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>2. Docker: the whole setup in one command</td>
+<td><a href="assets/video/vayu-docker.mp4" data-goto="vayudocker">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7542674320288808960/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>3. Azure: online when the laptop is closed</td>
+<td><a href="assets/video/vayu-azure.mp4" data-goto="vayuazure">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7543114133618184192/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>4. GitHub Actions: a bug caught in 14 seconds</td>
+<td><a href="assets/video/vayu-github-actions.mp4" data-goto="vayuci">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7544028312507990016/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>5. Kubernetes: back in 23.6 seconds</td>
+<td><a href="assets/video/vayu-kubernetes.mp4" data-goto="vayuk8s">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7544315777559019520/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>What is inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/patelvasukumar/vayu/blob/main/Demo.mp4" target="_blank" rel="noopener">Demo.mp4</a></td>
+<td>The full demo video as a file, 93 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml" target="_blank" rel="noopener">GitHub Actions runs</a></td>
+<td>Every check of this project</td>
+</tr>
+</tbody>
+</table></div></div></details></div>
+<h2>Credits</h2>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Work in this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/patelvasukumar" target="_blank" rel="noopener"><strong>Vasu</strong></a></td>
+<td>Simulation and REST API, users and roles, tunnel, Docker, Azure, GitHub Actions, Kubernetes</td>
+</tr>
+<tr>
+<td><strong>Lam</strong></td>
+<td>React live view, English, Hindi and Vietnamese</td>
+</tr>
+<tr>
+<td><strong>Kavya</strong></td>
+<td>Mobile app, unit tests and browser tests</td>
+</tr>
+</tbody>
+</table></div>
+</div>
 </template>
 <template id="tpl-janus-readme">
 <div class="rd">
-<img class="rd-banner" src="assets/images/janus/readme/banner.jpg" alt="Project Janus. Multi-sensor monitoring and control system using Arduino MEGA, with Bluetooth mobile control and wireless Wi-Fi monitoring. By Vasu Patel and Phuong Lam Tran.">
-<p class="rd-lead"><b>A wireless room climate controller built on two Arduino MEGA boards.</b><br>Use it from the keypad, from a phone over Bluetooth, or from any browser on the same Wi-Fi.</p>
+<div class="rd-duo"><a href="assets/video/janus-part3-3d.mp4" data-goto="janus"><img src="assets/images/janus/readme/janus-head.webp" alt="Project Janus, moving picture. A glass head turns. The left half is orange and the right half is blue. Wires grow around it and write Project Janus. Two boards, one smart room."></a><a href="assets/video/janus-part3-3d.mp4" data-goto="janus"><img src="assets/images/janus/readme/janus-wires.webp" alt="Project Janus, moving picture. Orange and blue wires draw two faces around two Arduino MEGA boards. One face sees you, one face sees the room."></a></div>
+<p class="rd-lead"><b>A real-life IoT system for a smart room. Wireless, and controlled from your phone.</b><br>Give it power, connect your phone over Bluetooth, and control the room. No laptop needed.</p>
 <div class="rd-chips"><span>2 × Arduino MEGA 2560</span><span>C++</span><span>Bluetooth + Wi-Fi</span><span>Node-RED</span><span>18 of 18 tests passed</span></div>
-<p class="rd-links"><a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">Demo video</a><a href="https://github.com/patelvasukumar/janus/blob/main/ProjectJanus.pptx" target="_blank" rel="noopener">Slides</a><a href="https://github.com/patelvasukumar/janus/blob/main/Project_Janus_Report.docx" target="_blank" rel="noopener">Report</a><a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/circuit.png" target="_blank" rel="noopener">Circuit</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">LinkedIn post, part 1</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">LinkedIn post, part 2</a><a href="https://www.linkedin.com/in/vasukumar-patel/details/projects/" target="_blank" rel="noopener">LinkedIn project</a></p>
-<h2>What is it?</h2>
-<p>Janus watches a room and controls a fan.</p>
+<p class="rd-links"><a href="assets/video/janus-part3-3d.mp4" data-goto="janus">3D video</a><a href="assets/video/janus-part1-demo.mp4" data-goto="janus">Real demo</a><a href="https://github.com/patelvasukumar/janus/blob/main/ProjectJanus.pptx" target="_blank" rel="noopener">Slides</a><a href="https://github.com/patelvasukumar/janus/blob/main/Project_Janus_Report.docx" target="_blank" rel="noopener">Report</a><a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/circuit.png" target="_blank" rel="noopener">Circuit</a></p>
+<p class="rd-links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">LinkedIn post, part 1</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">LinkedIn post, part 2</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7544856739087806464/" target="_blank" rel="noopener">LinkedIn post, part 3</a><a href="https://www.linkedin.com/in/vasukumar-patel/details/projects/" target="_blank" rel="noopener">LinkedIn project</a></p>
+<h2 id="rd-what-is-it">What is it?</h2>
+<p><strong>Janus is a real, working IoT system for a smart room.</strong> Its sensors watch the room, it decides what to do, and it acts by itself. You control it from your phone.</p>
+<p><strong>It only needs power.</strong> Plug the two boards into two phone chargers and log in on the keypad. From then on, your phone is the remote control. No laptop, and no cable to the phone.</p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Use it from</th>
+<th>Connection</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Your phone</strong></td>
+<td>Bluetooth</td>
+<td>Start, stop or restart it, ask for the live status, change the temperature, set the passcode</td>
+</tr>
+<tr>
+<td><strong>Any browser</strong></td>
+<td>Wi-Fi</td>
+<td>Watch the live data from another room, and control it too. Several people can watch at the same time. One computer runs the dashboard</td>
+</tr>
+<tr>
+<td><strong>The keypad and screen</strong></td>
+<td>On the board</td>
+<td>Log in and type the first temperature</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What it does by itself:</strong></p>
 <ul>
-<li>The fan runs only when <strong>someone is in the room</strong> and the room is <strong>too warm</strong>.</li>
-<li>If a hand comes <strong>closer than 20 cm</strong>, the fan stops at once and a melody plays.</li>
-<li>When it gets dark, the system changes to <strong>night mode</strong> by itself.</li>
-<li>You can change the temperature from your phone or laptop <strong>while it is running</strong>. No restart.</li>
+<li>It cools the room only when <strong>someone is there</strong> and it is <strong>too warm</strong>.</li>
+<li>It stops the fan when a hand is <strong>closer than 20 cm</strong>, and plays a melody.</li>
+<li>It changes to <strong>night mode</strong> when the room gets dark.</li>
+<li>It turns everything off if the two boards lose contact for 5 seconds.</li>
 </ul>
-<p>One board looks at the user. The other board looks at the room. That is why the project has the name of Janus, the Roman god with two faces.</p>
+<p>You can change the temperature <strong>while it is running</strong>. No reset and no restart.</p>
+<p><strong>In real life,</strong> smart buildings cool only the rooms where people are, and machines stop before an accident. Janus does the same in one room.</p>
+<p><strong>Why the name?</strong> Janus is the Roman god of doors, and he has two faces. One board faces you, the other board faces the room. Bluetooth and Wi-Fi are the doors that let your phone and the dashboard in.</p>
 <p>
   <img loading="lazy" src="assets/images/janus/how-it-talks.jpg" alt="System overview. The keypad, a phone over Bluetooth and a web browser over Wi-Fi talk to MEGA-1. MEGA-1 talks to MEGA-2 over I2C every second. MEGA-2 reads the sensors and runs the fan, LEDs, melody and LCD.">
 </p>
+<h2 id="rd-the-project-in-three-videos">The project in three videos</h2>
+<div class="rd-story rd-story-3"><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/janus-part1-demo.mp4" data-goto="janus"><img loading="lazy" src="assets/images/janus/readme/video-1-demo.jpg" alt="The real system on a table: two Arduino boards, a keypad, two screens, a yellow fan and a phone"></a><p class="rd-story-t"><b>1. The real demo</b> (13:24)</p><p class="rd-story-q">Does it work?</p><p>Yes. See the login, the fan, night mode, the phone and the dashboard.</p><p class="rd-story-l"><a href="assets/video/janus-part1-demo.mp4" data-goto="janus">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/janus-part2-inside.mp4" data-goto="janus"><img loading="lazy" src="assets/images/janus/readme/video-2-inside.jpg" alt="The two boards from above with all wires, sensors, displays and the battery"></a><p class="rd-story-t"><b>2. Hardware and software</b> (8:11)</p><p class="rd-story-q">What is inside?</p><p>The boards, the sensors and the ideas in the code.</p><p class="rd-story-l"><a href="assets/video/janus-part2-inside.mp4" data-goto="janus">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">Post</a></p></div><div class="rd-story-card"><a class="rd-story-pic" href="assets/video/janus-part3-3d.mp4" data-goto="janus"><img loading="lazy" src="assets/images/janus/readme/video-3-3d.jpg" alt="The same system in 3D. Two phone chargers give the power and it glows inside the cables"></a><p class="rd-story-t"><b>3. Inside the wires, in 3D</b> (9:01)</p><p class="rd-story-q">How does the data move?</p><p>Follow one message from the phone, through the wires, to the fan.</p><p class="rd-story-l"><a href="assets/video/janus-part3-3d.mp4" data-goto="janus">Video</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7544856739087806464/" target="_blank" rel="noopener">Post</a></p></div></div>
+<p>Click a picture to watch the video.</p>
 <h2>Read more</h2>
-<p><strong>Click a title to open it.</strong> Each part has a <strong>Close</strong> button at the end.</p>
-<div class="rd-parts">
-<details class="rd-part" id="rd-part-1"><summary><span class="rd-part-t">1. See it working</span><span class="rd-part-s">photos and demo video</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All pictures are from the real build.</p>
+<p><b>Click a title to open it.</b> Each part has a <b>Close</b> button at the end.</p>
+<div class="rd-parts"><details class="rd-part" id="rd-part-1"><summary><span class="rd-part-t">1. See it working</span><span class="rd-part-s">the real system, step by step</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All photos show the real system. First you control it without a cable, then it works by itself.</p>
 <div class="rd-photos"><table>
   <tr>
-    <td><img loading="lazy" src="assets/images/janus/motion.jpg" alt="Four yellow LEDs are on and LCD 2 shows Set 30.0 and Room Temp 23"><br><b>Motion.</b> Someone is in the room. The yellow LEDs turn on and LCD #2 shows the room temperature.</td>
-    <td><img loading="lazy" src="assets/images/janus/fan-running.jpg" alt="The yellow fan is spinning"><br><b>Fan.</b> The room is warmer than the target, so the fan runs.</td>
+    <td><img loading="lazy" src="assets/images/janus/phone-status.jpg" alt="Phone terminal app with the answer to the STATUS command"><br><b>1. Your phone, over Bluetooth.</b> Send <code>STATUS</code> and the answer comes back: temperature, humidity, fan and movement. No laptop.</td>
+    <td><img loading="lazy" src="assets/images/janus/dashboard.jpg" alt="Node-RED dashboard with temperature 23, humidity 28, fan on, history chart and four buttons"><br><b>2. Any browser, over Wi-Fi.</b> The dashboard shows live values, a history chart and four buttons. The second device needs no cable and nothing to install.</td>
   </tr>
   <tr>
-    <td><img loading="lazy" src="assets/images/janus/safety-stop.jpg" alt="A hand is in front of the distance sensor"><br><b>Safety stop.</b> A hand is too close. The fan stops and the melody plays.</td>
-    <td><img loading="lazy" src="assets/images/janus/night-mode.jpg" alt="Four red LEDs are on and LCD 2 shows Night Mode 22"><br><b>Night mode.</b> It is dark. The red LEDs turn on and the target becomes 22 °C.</td>
+    <td><img loading="lazy" src="assets/images/janus/motion.jpg" alt="Four yellow LEDs are on and LCD 2 shows Set 30.0 and Room Temp 23"><br><b>3. You walk in.</b> The motion sensor sees you. The yellow LEDs turn on and the screen shows the room temperature.</td>
+    <td><img loading="lazy" src="assets/images/janus/fan-running.jpg" alt="The yellow fan is spinning"><br><b>4. The room is too warm.</b> The fan starts by itself. When the room is cool again, or when everybody leaves, it stops.</td>
   </tr>
   <tr>
-    <td><img loading="lazy" src="assets/images/janus/dashboard.jpg" alt="Node-RED dashboard with temperature 23, humidity 28, fan on, history chart and four buttons"><br><b>Dashboard.</b> Live values, a history chart and four buttons in the browser.</td>
-    <td><img loading="lazy" src="assets/images/janus/phone-status.jpg" alt="Phone terminal app with the answer to the STATUS command"><br><b>Phone.</b> The answer to the <code>STATUS</code> command over Bluetooth.</td>
+    <td><img loading="lazy" src="assets/images/janus/safety-stop.jpg" alt="A hand is in front of the distance sensor"><br><b>5. A hand comes too close.</b> The fan stops before it can hurt a finger, and a melody plays.</td>
+    <td><img loading="lazy" src="assets/images/janus/night-mode.jpg" alt="Four red LEDs are on and LCD 2 shows Night Mode 22"><br><b>6. It gets dark.</b> Night mode starts. The red LEDs turn on and the target becomes 22 °C.</td>
   </tr>
 </table></div>
 
-<p><strong>Demo video:</strong> <a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">open the video folder</a>. The video file is big, so download it to watch it.</p>
-<p><strong>Videos on LinkedIn:</strong></p>
-<ul>
-<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">Part 1: Full system demo</a></li>
-<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">Part 2: Inside the hardware and software</a></li>
-</ul></div></details>
-<details class="rd-part" id="rd-part-2"><summary><span class="rd-part-t">2. What it does</span><span class="rd-part-s">all modes in one table</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<p><strong>Videos:</strong> all three are in <a href="#rd-the-project-in-three-videos">The project in three videos</a>.</p></div></details><details class="rd-part" id="rd-part-2"><summary><span class="rd-part-t">2. What it does</span><span class="rd-part-s">from your phone, and by itself</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><h4>How you use it</h4>
+<ol>
+<li><strong>Give it power.</strong> Two phone chargers run the two boards. The fan motor has its own 9 V battery.</li>
+<li><strong>Log in on the keypad.</strong> Type your 4-digit passcode two times.</li>
+<li><strong>Type the temperature.</strong> <code>235</code> and <code>#</code> means 23.5 °C.</li>
+<li><strong>Send <code>START</code> from your phone</strong>, or press the Start button. Now it works by itself.</li>
+</ol>
+<p>You set the passcode one time, from your phone. It stays saved when the power goes off.</p>
+<h4>What you can do from your phone</h4>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Send this over Bluetooth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn it on or off</td>
+<td><code>START</code> or <code>STOP</code></td>
+</tr>
+<tr>
+<td>See what is happening now</td>
+<td><code>STATUS</code></td>
+</tr>
+<tr>
+<td>Change the temperature while it runs</td>
+<td><code>TEMP:200</code> for 20.0 °C</td>
+</tr>
+<tr>
+<td>Set a new passcode</td>
+<td><code>SET_PASS:</code> and 4 digits</td>
+</tr>
+<tr>
+<td>Go back to the first screen</td>
+<td><code>RESTART</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The dashboard can send the same commands. The phone and the laptop work <strong>at the same time</strong>, because Bluetooth has its own serial port.</p>
+<h4>What it does by itself</h4>
+<div class="rd-scroll"><table>
 <thead>
 <tr>
 <th>Mode</th>
-<th>When it starts</th>
+<th>When</th>
 <th>What happens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Login</strong></td>
-<td>Power on</td>
-<td>Type the 4-digit passcode two times on the keypad. It must be the saved one. Then display #1 flashes for 5 seconds and the buzzer beeps for 1 second.</td>
-</tr>
-<tr>
-<td><strong>Temperature</strong></td>
-<td>Login is OK</td>
-<td>Type 3 digits and <code>#</code>. For example, <code>235</code> means 23.5 °C. LCD #1 shows it in °C and °F. The range is 10.0 to 40.0 °C.</td>
-</tr>
-<tr>
-<td><strong>Start</strong></td>
-<td>Start button, phone or dashboard</td>
-<td>MEGA-1 tells MEGA-2 to turn on and sends the target temperature.</td>
-</tr>
-<tr>
 <td><strong>Motion</strong></td>
-<td>The PIR sensor sees movement</td>
+<td>Someone is in the room</td>
 <td>The 4 yellow LEDs turn on. Temperature and humidity are read every 2 seconds.</td>
 </tr>
 <tr>
 <td><strong>Cooling</strong></td>
-<td>Motion, and the room is warmer than the target</td>
+<td>Someone is there and it is warmer than the target</td>
 <td>The fan runs. Display #2 counts the running time in seconds.</td>
 </tr>
 <tr>
@@ -2406,11 +2841,19 @@ kubectl delete pod db-0 -n vayu
 <tr>
 <td><strong>Lost link</strong></td>
 <td>MEGA-2 hears nothing from MEGA-1 for 5 seconds</td>
-<td>MEGA-2 turns the fan, the LEDs, the melody and its LCD off.</td>
+<td>The fan, the LEDs, the melody and LCD #2 turn off.</td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-3"><summary><span class="rd-part-t">3. How it works</span><span class="rd-part-s">three simple diagrams</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><h4>When does the fan run?</h4>
+</table></div>
+<h4>What is special inside</h4>
+<ul>
+<li><strong>Safe pins:</strong> four LEDs share one pin, with the right resistors.</li>
+<li><strong>Small memory, used well:</strong> every number gets the smallest data type that fits.</li>
+<li><strong>Three memories:</strong> Flash for fixed text, SRAM for live values, EEPROM for the passcode.</li>
+<li><strong>Code in small files:</strong> every job has its own header file.</li>
+<li><strong>Tested first:</strong> circuits were tried in Tinkercad before the real wiring.</li>
+</ul>
+<p>All ten points from the slides are in <a href="#rd-part-4">part 4</a>.</p></div></details><details class="rd-part" id="rd-part-3"><summary><span class="rd-part-t">3. How it works</span><span class="rd-part-s">three simple diagrams</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><h4>When does the fan run?</h4>
 <p class="rd-diagram"><img loading="lazy" src="assets/images/janus/readme/diagram-1.png" alt="Flowchart: when does the fan run"></p>
 
 <h4>How do the parts talk?</h4>
@@ -2421,14 +2864,14 @@ kubectl delete pod db-0 -n vayu
 <h4>How does the login work?</h4>
 <p class="rd-diagram"><img loading="lazy" src="assets/images/janus/readme/diagram-3.png" alt="Flowchart: how the login works"></p>
 
-<p>The passcode is saved in EEPROM, so it is still there after a power cut or a reset.</p></div></details>
-<details class="rd-part" id="rd-part-4"><summary><span class="rd-part-t">4. Ten extra features</span><span class="rd-part-s">with the slides</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>These ten things make the project more than a simple fan controller.</p>
+<p>The passcode is saved in EEPROM, so it is still there after a power cut or a reset.</p></div></details><details class="rd-part" id="rd-part-4"><summary><span class="rd-part-t">4. Ten extra features</span><span class="rd-part-s">with the slides</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>These ten things make the project more than a simple fan controller. Click a time to see that part in the 3D video.</p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
 <th></th>
 <th>Feature</th>
 <th>In short</th>
+<th style="text-align: center;">3D video</th>
 </tr>
 </thead>
 <tbody>
@@ -2436,51 +2879,61 @@ kubectl delete pod db-0 -n vayu
 <td>1</td>
 <td><strong>Bluetooth link</strong></td>
 <td>An HC-08 module on MEGA-1 receives commands and sends answers.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=80" target="_blank" rel="noopener">1:20</a></td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong>Four LEDs on one pin</strong></td>
 <td>The 4 red LEDs share pin D35 and stay under the safe current.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=122" target="_blank" rel="noopener">2:02</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>Live temperature change</strong></td>
 <td>New target from the phone, the dashboard or key <code>A</code>. No restart.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=153" target="_blank" rel="noopener">2:33</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td><strong>Phone control</strong></td>
 <td>Start, stop, reset and check the system without a laptop.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=180" target="_blank" rel="noopener">3:00</a></td>
 </tr>
 <tr>
 <td>5</td>
 <td><strong>Code in small files</strong></td>
 <td>Each job has its own <code>.h</code> file, so it is easy to find and change.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=201" target="_blank" rel="noopener">3:21</a></td>
 </tr>
 <tr>
 <td>6</td>
 <td><strong>Tested in Tinkercad first</strong></td>
 <td>Circuits were simulated before the real wiring.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=222" target="_blank" rel="noopener">3:42</a></td>
 </tr>
 <tr>
 <td>7</td>
 <td><strong>Second serial port</strong></td>
 <td><code>SoftwareSerial</code> makes a port on A14 and A15 for Bluetooth. USB stays free for Node-RED, so the phone and the laptop work at the same time.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=245" target="_blank" rel="noopener">4:05</a></td>
 </tr>
 <tr>
 <td>8</td>
 <td><strong>Fixed-size data types</strong></td>
 <td><code>uint8_t</code>, <code>int16_t</code> and others, so each variable uses only the memory it needs.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=269" target="_blank" rel="noopener">4:29</a></td>
 </tr>
 <tr>
 <td>9</td>
 <td><strong>All three memories</strong></td>
 <td>Flash for fixed text, SRAM for live values, EEPROM for the passcode.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=304" target="_blank" rel="noopener">5:04</a></td>
 </tr>
 <tr>
 <td>10</td>
 <td><strong>Wireless dashboard</strong></td>
 <td>One computer runs Node-RED. Every other device needs only a browser.</td>
+<td style="text-align: center;"><a href="assets/video/janus-part3-3d.mp4#t=335" target="_blank" rel="noopener">5:35</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -2507,8 +2960,7 @@ kubectl delete pod db-0 -n vayu
     <td><a href="assets/images/janus/readme/slide-12.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-12.jpg" alt="Slide 12: Three kinds of memory"></a></td>
     <td><a href="assets/images/janus/readme/slide-13.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/readme/slide-13.jpg" alt="Slide 13: Wireless dashboard"></a></td>
   </tr>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-5"><summary><span class="rd-part-t">5. Parts</span><span class="rd-part-s">labelled photo and parts list</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" src="assets/images/janus/parts-labelled.jpg" alt="Photo of the real build with labels for both boards, sensors, displays, keypad, Bluetooth module, fan and battery"></p>
+</table></div></div></details><details class="rd-part" id="rd-part-5"><summary><span class="rd-part-t">5. Parts</span><span class="rd-part-s">labelled photo and parts list</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><img loading="lazy" src="assets/images/janus/parts-labelled.jpg" alt="Photo of the real build with labels for both boards, sensors, displays, keypad, Bluetooth module, fan and battery"></p>
 
 <div class="rd-scroll"><table>
 <thead>
@@ -2615,8 +3067,7 @@ kubectl delete pod db-0 -n vayu
 <td>2 big and 2 small breadboards</td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-6"><summary><span class="rd-part-t">6. Circuit and pins</span><span class="rd-part-s">wiring diagram and pin tables</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><a href="assets/images/janus/circuit.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/circuit.jpg" alt="Fritzing circuit diagram with both Arduino MEGA boards and all parts"></a></p>
+</table></div></div></details><details class="rd-part" id="rd-part-6"><summary><span class="rd-part-t">6. Circuit and pins</span><span class="rd-part-s">wiring diagram and pin tables</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><a href="assets/images/janus/circuit.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/janus/circuit.jpg" alt="Fritzing circuit diagram with both Arduino MEGA boards and all parts"></a></p>
 <p>Click the picture to zoom in. You can also open the <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/circuit.png" target="_blank" rel="noopener">full diagram with notes</a> or the <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/FinalProject.fzz" target="_blank" rel="noopener">Fritzing file</a>.</p>
 <p><strong>Before you copy the wiring:</strong></p>
 <ul>
@@ -2727,10 +3178,9 @@ kubectl delete pod db-0 -n vayu
 <td>SDA D20, SCL D21</td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-7"><summary><span class="rd-part-t">7. Set it up</span><span class="rd-part-s">step by step</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>1. Get the files</strong></p>
-<p>Click <strong>Code</strong>, then <strong>Download ZIP</strong>. This is the easy way, and it does not download the big video.</p>
-<p>If you use git, you can skip the video like this:</p>
+</table></div></div></details><details class="rd-part" id="rd-part-7"><summary><span class="rd-part-t">7. Set it up</span><span class="rd-part-s">step by step</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>1. Get the files</strong></p>
+<p>Click <strong>Code</strong>, then <strong>Download ZIP</strong>. This is the easy way, and it does not download the two big videos (1.4 GB).</p>
+<p>If you use git, you can skip the videos like this:</p>
 <pre><code class="language-powershell"># Windows PowerShell
 $env:GIT_LFS_SKIP_SMUDGE = &quot;1&quot;
 git clone https://github.com/patelvasukumar/janus.git
@@ -2780,8 +3230,7 @@ node-red
 <li>Type the passcode and <code>#</code>. Do it two times.</li>
 <li>Type the temperature with 3 digits and <code>#</code>. For example, <code>235#</code> is 23.5 °C.</li>
 <li>Press the Start button.</li>
-</ol></div></details>
-<details class="rd-part" id="rd-part-8"><summary><span class="rd-part-t">8. Commands</span><span class="rd-part-s">phone, dashboard and keypad</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>The same commands work from the phone and from the dashboard.</p>
+</ol></div></details><details class="rd-part" id="rd-part-8"><summary><span class="rd-part-t">8. Commands</span><span class="rd-part-s">phone, dashboard and keypad</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>The same commands work from the phone and from the dashboard.</p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
@@ -2840,8 +3289,7 @@ Fan time: 12 s
 <p><strong>Line that Node-RED gets every second:</strong></p>
 <pre><code class="language-json">{&quot;type&quot;:&quot;telemetry&quot;,&quot;state&quot;:&quot;ON&quot;,&quot;system&quot;:1,&quot;link&quot;:1,&quot;temperature&quot;:23,&quot;humidity&quot;:28,&quot;motor&quot;:1,&quot;night&quot;:0,&quot;motion&quot;:1,&quot;alert&quot;:0,&quot;preferred&quot;:18.0,&quot;target&quot;:18.0,&quot;motorSeconds&quot;:12,&quot;light&quot;:96,&quot;passcodeSet&quot;:1}
 </code></pre>
-<p><strong>Keys on the keypad:</strong> <code>0</code> to <code>9</code> type a digit, <code>*</code> clears, <code>#</code> confirms, <code>A</code> changes the temperature while the system is on.</p></div></details>
-<details class="rd-part" id="rd-part-9"><summary><span class="rd-part-t">9. Code</span><span class="rd-part-s">files, timing and memory</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><pre><code class="language-text">janus/
+<p><strong>Keys on the keypad:</strong> <code>0</code> to <code>9</code> type a digit, <code>*</code> clears, <code>#</code> confirms, <code>A</code> changes the temperature while the system is on.</p></div></details><details class="rd-part" id="rd-part-9"><summary><span class="rd-part-t">9. Code</span><span class="rd-part-s">files, timing and memory</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><pre><code class="language-text">janus/
 ├── MegaMaster/                     MEGA-1, the user side
 │   ├── MegaMaster.ino              States, setup() and loop()
 │   ├── Configuration.h             Pins, times and limits
@@ -2904,9 +3352,9 @@ Fan time: 12 s
 </tr>
 </tbody>
 </table></div>
-<p><strong>Memory:</strong> MEGA-1 uses about 20 KB of 256 KB flash and 1.8 KB of 8 KB SRAM. MEGA-2 uses about 15 KB of flash and 1.4 KB of SRAM.</p></div></details>
-<details class="rd-part" id="rd-part-10"><summary><span class="rd-part-t">10. Problems and fixes</span><span class="rd-part-s">what went wrong and why</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>Too much current from one pin</strong></p>
-<p>The 4 red LEDs share one pin. The Tinkercad simulator showed a warning with 220 Ω resistors.</p>
+<p><strong>Memory:</strong> MEGA-1 uses about 20 KB of 256 KB flash and 1.8 KB of 8 KB SRAM. MEGA-2 uses about 15 KB of flash and 1.4 KB of SRAM.</p></div></details><details class="rd-part" id="rd-part-10"><summary><span class="rd-part-t">10. Problems and fixes</span><span class="rd-part-s">what went wrong and why</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p><strong>Too much current from one pin</strong></p>
+<p>The 4 red LEDs share one pin. The Tinkercad simulator showed a warning with 220 Ω resistors: 29 mA, and the recommended limit is 20 mA.</p>
+<p>By the simple formula it is even more: 4 × (5 V - 2 V) / 220 Ω = 54 mA. The absolute limit of one pin is 40 mA. A real pin gives less than the formula, because its voltage drops when the current is high.</p>
 <p><img loading="lazy" src="assets/images/janus/led-current-fix.jpg" alt="Two simulator pictures. With 220 ohm the simulator warns about 29 mA on one pin. With 660 ohm there is no warning."></p>
 
 <pre><code class="language-text">Current for each LED   = 20 mA / 4 LEDs    = 5 mA
@@ -2954,8 +3402,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 <td>L293D driver, separate battery, shared GND</td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-11"><summary><span class="rd-part-t">11. Tests</span><span class="rd-part-s">18 of 18 passed</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All tests were done by hand on the real hardware. <strong>18 of 18 passed.</strong></p>
+</table></div></div></details><details class="rd-part" id="rd-part-11"><summary><span class="rd-part-t">11. Tests</span><span class="rd-part-s">18 of 18 passed</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><p>All tests were done by hand on the real hardware. <strong>18 of 18 passed.</strong></p>
 <div class="rd-scroll"><table>
 <thead>
 <tr>
@@ -3056,14 +3503,12 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 <td style="text-align: center;">Pass</td>
 </tr>
 </tbody>
-</table></div></div></details>
-<details class="rd-part" id="rd-part-12"><summary><span class="rd-part-t">12. Where this idea can help</span><span class="rd-part-s">real life use</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
+</table></div></div></details><details class="rd-part" id="rd-part-12"><summary><span class="rd-part-t">12. Where this idea can help</span><span class="rd-part-s">real life use</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><ul>
 <li><strong>Offices and classrooms:</strong> cool a room only when people are inside.</li>
 <li><strong>Machines with moving parts:</strong> stop before a hand gets too close.</li>
 <li><strong>Rooms that are far away:</strong> check the temperature of a storage or server room from another room.</li>
 </ul>
-<p>Janus is a learning project. It is not a certified safety device.</p></div></details>
-<details class="rd-part" id="rd-part-13"><summary><span class="rd-part-t">13. Links and files</span><span class="rd-part-s">LinkedIn, portfolio, slides and report</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
+<p>Janus is a learning project. It is not a certified safety device.</p></div></details><details class="rd-part" id="rd-part-13"><summary><span class="rd-part-t">13. Links and files</span><span class="rd-part-s">videos, LinkedIn, portfolio, slides and report</span><span class="rd-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rd-part-body"><div class="rd-scroll"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -3081,7 +3526,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 </tr>
 <tr>
 <td><a href="https://github.com/patelvasukumar/janus/tree/main/Photoes%26Video%26Diagram" target="_blank" rel="noopener">Photos, video and diagram folder</a></td>
-<td>Demo video, two photos, circuit picture, Fritzing file</td>
+<td>Two photos, circuit picture, Fritzing file and two big video files: <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/Janus.mp4" target="_blank" rel="noopener">demo</a> (986 MB) and <a href="https://github.com/patelvasukumar/janus/blob/main/Photoes%26Video%26Diagram/Project_Janus_3D.mp4" target="_blank" rel="noopener">3D</a> (371 MB)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/patelvasukumar/janus/blob/main/Node_RED/Janus_Flows_Node-Red.json" target="_blank" rel="noopener">Node-RED flow</a></td>
@@ -3097,6 +3542,33 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 </tr>
 </tbody>
 </table></div>
+<p><strong>Videos</strong></p>
+<div class="rd-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Watch</th>
+<th>LinkedIn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. The real demo</td>
+<td><a href="assets/video/janus-part1-demo.mp4" data-goto="janus">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>2. Hardware and software</td>
+<td><a href="assets/video/janus-part2-inside.mp4" data-goto="janus">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+<tr>
+<td>3. Inside the wires, in 3D</td>
+<td><a href="assets/video/janus-part3-3d.mp4" data-goto="janus">Watch</a></td>
+<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7544856739087806464/" target="_blank" rel="noopener">Post</a></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>More about the project</strong></p>
 <div class="rd-scroll"><table>
 <thead>
@@ -3107,20 +3579,11 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 </thead>
 <tbody>
 <tr>
-<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/" target="_blank" rel="noopener">LinkedIn post, part 1</a></td>
-<td>Full system demo</td>
-</tr>
-<tr>
-<td><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/" target="_blank" rel="noopener">LinkedIn post, part 2</a></td>
-<td>The hardware, the software and the real life connection</td>
-</tr>
-<tr>
 <td><a href="https://www.linkedin.com/in/vasukumar-patel/details/projects/" target="_blank" rel="noopener">LinkedIn project</a></td>
 <td>Project Janus in the Projects section of the profile</td>
 </tr>
 </tbody>
-</table></div></div></details>
-</div>
+</table></div></div></details></div>
 <h2>Credits</h2>
 <p>Made by <a href="https://github.com/patelvasukumar" target="_blank" rel="noopener"><strong>Vasu Patel</strong></a> and <strong>Phuong Lam Tran</strong>.</p>
 <p>Thank you to the Algonquin College MakerSpace and its two faculty members for the free HC-08 Bluetooth module.</p>
@@ -3135,6 +3598,11 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
         <h3 id="dlgTitle"></h3>
         <div id="dlgTabs" class="dlg-tabs" role="tablist" aria-label="Parts of this project" hidden></div>
       </div>
+      <div class="dlg-view" id="dlgView" role="group" aria-label="What to show" hidden>
+        <button type="button" data-v="both" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M12 4v16"></path></svg><span>Both</span></button>
+        <button type="button" data-v="media" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg><span>Media</span></button>
+        <button type="button" data-v="read" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h13"></path></svg><span>Read</span></button>
+      </div>
       <button class="close" type="button" id="dlgClose" aria-label="Close project details">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
@@ -3143,6 +3611,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
       <div class="dlg-media" id="dlgMedia">
         <section id="dlgImgBox" class="mbox mbox-img" aria-label="Images" hidden></section>
         <section id="dlgVidBox" class="mbox mbox-vid" aria-label="Videos" hidden></section>
+        <section id="dlgVid2Box" class="mbox mbox-vid mbox-vid2" aria-label="More videos" hidden></section>
         <div id="dlgEmbed" class="embed-wrap" hidden></div>
       </div>
       <div class="dlg-info" id="dlgInfo">
@@ -3162,15 +3631,10 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
 <dialog id="a2hs" class="a2hs" aria-labelledby="a2hsTitle">
   <div class="dlg">
     <div class="dlg-top">
-      <h3 id="a2hsTitle">Add my site to your home screen</h3>
+      <h3 id="a2hsTitle">Add to home screen</h3>
       <button class="close" type="button" id="a2hsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
-    <p style="color: var(--muted)">My contact is saved. One more step puts this site on your home screen like an app:</p>
-    <ol class="a2hs-steps">
-      <li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 12v8h14v-8"></path></svg> in your browser.</li>
-      <li>Choose <b>Add to Home Screen</b>.</li>
-      <li>Tap <b>Add</b>.</li>
-    </ol>
+    <ol class="a2hs-steps" id="a2hsSteps"></ol>
     <img class="a2hs-icon" src="assets/icons/icon-192.png" alt="The icon you will see on your home screen">
   </div>
 </dialog>
@@ -3377,7 +3841,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
       ],
       quote: 'Do not clean bad data later. Stop it at the door.',
       tags: ['C++17', 'Qt 6', 'Regex', 'JSON', 'CMake', 'OOP', 'Smart pointers'],
-      link: REPO,
+      link: { href: 'https://github.com/patelvasukumar/setu', text: 'View the code on GitHub' },
       link2: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7542328751095861248/', text: 'Open the post on LinkedIn' }
     },
     quizmp: {
@@ -3713,6 +4177,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
         { src: 'assets/images/janus/led-current-fix.jpg', caption: 'Fixing the LED current' }
       ],
       videos: [{ label: 'Part 1: Full system demo', src: 'assets/video/janus-part1-demo.mp4', poster: 'assets/images/janus-part1-cover.jpg' }, { label: 'Part 2: Inside the hardware & software', src: 'assets/video/janus-part2-inside.mp4', poster: 'assets/images/janus-part2-cover.jpg' }],
+      videos2: [{ label: 'Part 3: Inside the wires, in 3D', src: 'assets/video/janus-part3-3d.mp4', poster: 'assets/images/janus-part3-cover.jpg' }],
       meta: 'Embedded Systems · IoT', title: 'Project Janus: IoT Smart Room Monitoring & Control System',
       desc: 'A wireless room climate controller on two Arduino MEGA 2560 boards, built with my teammate Phuong Lam Tran. The fan runs only when someone is in the room and it is too warm, stops at once if a hand comes closer than 20 cm, and switches to night mode by itself when it gets dark. It works from the keypad, from a phone over Bluetooth, or from any browser on the same Wi-Fi. Like the two-faced Roman god Janus, one board faces the user and the other faces the room.',
       sections: [
@@ -3763,7 +4228,8 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
       link: { href: 'https://github.com/patelvasukumar/janus', text: 'View the code on GitHub' },
       links: [
         { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531556398535712768/', text: 'Part 1 on LinkedIn' },
-        { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/', text: 'Part 2 on LinkedIn' }
+        { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7531566650865725441/', text: 'Part 2 on LinkedIn' },
+        { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7544856739087806464/', text: 'Part 3 on LinkedIn' }
       ],
     },
     p7: {
@@ -3966,7 +4432,7 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
     var tb = document.getElementById('dlgTabs'); tb.textContent = '';
     (d.tabs || []).forEach(function (t) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'dlg-tab'; b.setAttribute('role', 'tab');
+      b.type = 'button'; b.className = 'dlg-tab'; b.dataset.tab = t.id; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', t.id === id ? 'true' : 'false');
       if (t.short) { var tl = document.createElement('span'); tl.className = 't-long'; tl.textContent = t.label; var tsh = document.createElement('span'); tsh.className = 't-short'; tsh.textContent = t.short; b.appendChild(tl); b.appendChild(tsh); } else { b.textContent = t.label; }
       b.addEventListener('click', function () { if (t.id !== id) fill(t.id); });
@@ -4034,6 +4500,8 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
     var vids = (d.videos || []).map(function (v) { return { src: v.src, poster: v.poster, caption: v.label || '' }; });
     mediaSlider(document.getElementById('dlgImgBox'), imgs, 'img', 'Images', d.title);
     mediaSlider(document.getElementById('dlgVidBox'), vids, 'vid', 'Videos', d.title);
+    var vids2 = (d.videos2 || []).map(function (v) { return { src: v.src, poster: v.poster, caption: v.label || '' }; });
+    mediaSlider(document.getElementById('dlgVid2Box'), vids2, 'vid', 'Videos', d.title);
     var em = document.getElementById('dlgEmbed'); em.textContent = '';
     var list = d.embeds || (d.embed ? [{ label: '', src: d.embed }] : []);
     list.forEach(function (v) {
@@ -4044,7 +4512,8 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
       box.appendChild(f); em.appendChild(box);
     });
     em.hidden = !list.length;
-    dlg.classList.toggle('no-media', !imgs.length && !vids.length && !list.length);
+    dlg.classList.toggle('no-media', !imgs.length && !vids.length && !vids2.length && !list.length);
+    setView(view);
     dlg.scrollTop = 0; document.getElementById('dlgMedia').scrollTop = 0; document.getElementById('dlgInfo').scrollTop = 0;
   }
   projects.forEach(function (p) {
@@ -4106,7 +4575,28 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
   function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlgClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
-  dlg.addEventListener('close', function () { var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; if (!dlg.open) document.querySelectorAll('#dlgVidBox video').forEach(function (v) { v.pause(); }); if (lastBtn) lastBtn.focus(); });
+  var viewBar = document.getElementById('dlgView'), view = 'both', viewTimer;
+  function setView(v, byUser) {
+    view = v;
+    var two = !dlg.classList.contains('no-media');
+    viewBar.hidden = !two;
+    dlg.classList.toggle('v-media', two && v === 'media');
+    dlg.classList.toggle('v-read', two && v === 'read');
+    viewBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+    if (!byUser) return;
+    if (v === 'read') {
+      document.querySelectorAll('#dlgMedia video').forEach(function (x) { x.pause(); });
+      document.querySelectorAll('#dlgEmbed iframe').forEach(function (f) { f.src = f.src; });
+    }
+    var g = dlg.querySelector('.dlg-grid');
+    g.classList.remove('v-anim'); void g.offsetWidth; g.classList.add('v-anim');
+    clearTimeout(viewTimer); viewTimer = setTimeout(function () { g.classList.remove('v-anim'); }, 420);
+    dlg.scrollTop = 0; document.getElementById('dlgMedia').scrollTop = 0; document.getElementById('dlgInfo').scrollTop = 0;
+  }
+  viewBar.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-v'), true); });
+  });
+  dlg.addEventListener('close', function () { setView('both'); var em = document.getElementById('dlgEmbed'); em.textContent = ''; em.hidden = true; if (!dlg.open) document.querySelectorAll('#dlgMedia video').forEach(function (v) { v.pause(); }); if (lastBtn) lastBtn.focus(); });
 
     var cats = document.querySelectorAll('.cat');
   cats.forEach(function (cat) {
@@ -4201,31 +4691,16 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || isIOS;
 
-  function buildVCard(photo) {
-    var lines = [
+  function buildVCard() {
+    return [
       'BEGIN:VCARD', 'VERSION:3.0',
-      'N:Patel;Vasu;;;', 'FN:Vasu Patel', 'TITLE:Engineer',
+      'N:Patel;Vasu;;;', 'FN:Vasu Patel',
       'EMAIL;TYPE=INTERNET:patelvasukumar@gmail.com',
-      'URL;TYPE=Portfolio:' + siteUrl,
       'item1.URL:https://www.linkedin.com/in/vasukumar-patel/', 'item1.X-ABLabel:LinkedIn',
-      'item2.URL:https://github.com/patelvasukumar', 'item2.X-ABLabel:GitHub'
-    ];
-    if (photo) lines.push('PHOTO;ENCODING=b;TYPE=JPEG:' + photo);
-    lines.push('END:VCARD');
-    return lines.join('\r\n');
-  }
-  function getPhoto(cb) {
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var c = document.createElement('canvas'), sz = 240, s = Math.min(img.naturalWidth, img.naturalHeight);
-        c.width = sz; c.height = sz;
-        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 4, s, s, 0, 0, sz, sz);
-        cb(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
-      } catch (e) { cb(null); }
-    };
-    img.onerror = function () { cb(null); };
-    img.src = 'assets/images/photo.jpg';
+      'item2.URL:https://vasupatel.vercel.app/', 'item2.X-ABLabel:Portfolio',
+      'item3.URL:https://github.com/patelvasukumar', 'item3.X-ABLabel:GitHub',
+      'END:VCARD'
+    ].join('\r\n');
   }
   function downloadVCard(text) {
     var blob = new Blob([text], { type: 'text/vcard;charset=utf-8' });
@@ -4237,19 +4712,45 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
   var saveBtn = document.getElementById('saveContact');
   if (saveBtn) {
     saveBtn.addEventListener('click', function () {
-      var promptNow = installEvt;
-      getPhoto(function (photo) {
-        downloadVCard(buildVCard(photo));
-        showToast('Contact card downloaded');
-        if (isStandalone) return;
-        if (promptNow) { promptNow.prompt(); installEvt = null; }
-        else if (isIOS) {
-          var d = document.getElementById('a2hs');
-          setTimeout(function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }, 900);
-        }
-      });
+      downloadVCard(buildVCard());
+      showToast('Contact card downloaded');
     });
-    document.getElementById('a2hsClose').addEventListener('click', function () { var d = document.getElementById('a2hs'); if (d.close) d.close(); else d.removeAttribute('open'); });
+  }
+
+  var installBtn = document.getElementById('installSite');
+  if (installBtn) {
+    var a2hs = document.getElementById('a2hs');
+    var shareIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 12v8h14v-8"></path></svg>';
+    var guides = {
+      ios: ['Add to home screen', ['Tap the <b>Share</b> button ' + shareIco + ' in your browser.', 'Choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.']],
+      android: ['Add to home screen', ['Tap the browser menu <b>&#8942;</b>.', 'Choose <b>Add to Home screen</b> or <b>Install app</b>.', 'Tap <b>Install</b> or <b>Add</b>.']],
+      mac: ['Add to your Dock', ['In the menu bar, click <b>File</b>.', 'Choose <b>Add to Dock</b>.', 'Click <b>Add</b>.']],
+      firefox: ['Add to your desktop', ['Make the Firefox window smaller so you can see your desktop.', 'Drag the icon at the left of the address bar onto your desktop.']],
+      desktop: ['Add to your desktop', ['Open the browser menu <b>&#8942;</b> or <b>&#8943;</b>.', 'Chrome: <b>Cast, save, and share</b> &rarr; <b>Install page as app</b>. Edge: <b>Apps</b> &rarr; <b>Install this site as an app</b>.', 'Click <b>Install</b>.']]
+    };
+    function deviceKind() {
+      var ua = navigator.userAgent;
+      if (isIOS) return 'ios';
+      if (/Android/i.test(ua)) return 'android';
+      if (/Firefox\//.test(ua)) return 'firefox';
+      if (/Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) return 'mac';
+      return 'desktop';
+    }
+    installBtn.addEventListener('click', function () {
+      if (isStandalone) { showToast('Already on your home screen'); return; }
+      if (installEvt) {
+        var e = installEvt; installEvt = null;
+        e.prompt();
+        return;
+      }
+      var g = guides[deviceKind()];
+      document.getElementById('a2hsTitle').textContent = g[0];
+      document.getElementById('a2hsSteps').innerHTML = g[1].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      if (a2hs.showModal) a2hs.showModal(); else a2hs.setAttribute('open', '');
+    });
+    window.addEventListener('appinstalled', function () { installEvt = null; showToast('Added to your home screen'); });
+    document.getElementById('a2hsClose').addEventListener('click', function () { if (a2hs.close) a2hs.close(); else a2hs.removeAttribute('open'); });
+    a2hs.addEventListener('click', function (e) { if (e.target === a2hs && a2hs.close) a2hs.close(); });
   }
 
   var ot = document.getElementById('othersToggle'), op = document.getElementById('othersPanel');
@@ -4474,6 +4975,12 @@ Used                   = 330 Ω + 330 Ω     = 660 Ω
   var rdw = document.getElementById('dlgReadme');
   if (!rdw) return;
   rdw.addEventListener('click', function (e) {
+    var g = e.target.closest('a[data-goto]');
+    if (g) {
+      var tabBtn = document.querySelector('#dlgTabs [data-tab="' + g.getAttribute('data-goto') + '"]');
+      if (tabBtn) { e.preventDefault(); tabBtn.click(); }
+      return;
+    }
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     e.preventDefault();
